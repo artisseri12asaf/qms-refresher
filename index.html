@@ -2683,6 +2683,44 @@ html[data-home="true"] #navRow2 .navGroup:first-child{border-top:0}
 .heroRotIn{display:block; position:absolute; left:0; top:0; width:100%; height:100%; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.65,0,.25,1)}
 .heroRotF{display:block; position:absolute; left:0; top:0; width:100%; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden}
 @media (prefers-reduced-motion: reduce){ .heroRotIn{transition:none} .heroRotF:not(:first-child){display:none} }
+
+/* 3.30.0 plan tags hidden; a locked feature still opens the upgrade pop-up */
+.plTag{display:none !important}
+.plExtra{margin-top:14px; display:grid; gap:10px} .plExtra .plBox{border:1px solid var(--q-line,#d5ded9); border-radius:12px; padding:12px 14px; background:var(--q-card,#fff)} .plExtra h4{margin:0 0 4px; font-size:15px} .plExtra p{margin:0 0 8px; font-size:14px; line-height:1.45} .plExtra .plNote{font-size:13px; color:var(--muted)}
+
+/* 3.30.0 suggested inspection button and continue pop-up */
+.suggBtn{display:grid; gap:2px; text-align:left; width:100%; margin-top:10px; padding:12px 14px; border:1.5px solid var(--q-accent,#1f8a4c); border-radius:12px; background:rgba(31,138,76,.08); color:inherit; font:inherit; cursor:pointer}
+.suggBtn small{font-size:12px; color:var(--muted)} .suggBtn b{font-size:16px} .suggBtn span{font-size:13px; opacity:.85} .suggBtn:hover{background:rgba(31,138,76,.15)}
+.pSugg{max-width:560px; margin:14px auto 0}
+.contBox p{margin:0 0 4px} .contBox .contT{font-weight:800; font-size:17px; margin-bottom:12px}
+
+.hlpGloss{display:block; width:100%; margin:8px 0 4px; padding:9px 12px; border:1px solid var(--q-line,#d5ded9); border-radius:10px; background:transparent; color:inherit; font:inherit; font-weight:700; text-align:left; cursor:pointer} .hlpGloss:hover{background:rgba(31,138,76,.1)}
+.hlpDef{border:1px solid var(--q-line,#d5ded9); border-radius:10px; padding:10px 12px; margin:6px 0} .hlpDef p{margin:4px 0 6px; font-size:14px; line-height:1.4}
+
+/* 3.30.0 phone header: full title wraps, hat no longer overlaps the user icon */
+@media (max-width:700px){
+ .brand2 .bTitle{min-width:0; flex:1 1 auto} .brand2 .bTitle b{font-size:14px !important; line-height:1.15 !important; white-space:normal !important; overflow:visible !important; text-overflow:clip !important; display:block !important}
+ .brand2 .bTitle small{display:none !important}
+ .helpHat{margin-left:10px} .qHeroTools{gap:20px} .qHeroTools .heroAbout{white-space:nowrap; padding:7px 10px; font-size:14px} .qHeroTools .helpHat{margin:0 8px}
+}
+
+.bdgGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin:6px 0 14px}
+.bdg{display:grid; justify-items:center; gap:2px; text-align:center; padding:10px 6px; border:1px solid var(--q-line,#d5ded9); border-radius:12px; filter:grayscale(1); opacity:.6}
+.bdg.on{filter:none; opacity:1; background:rgba(31,138,76,.06)} .bdg b{font-size:13px; line-height:1.2} .bdg small{font-size:12px; color:var(--muted)}
+
+.recBtns{display:grid; gap:8px; margin:4px 0 10px} .recBtns .cta{text-align:left}
+.recSheet{border:3px solid #0C1A15; outline:1px solid #0B7F3A; outline-offset:-8px; padding:22px 26px; background:#fff; color:#1B2420; display:grid; gap:14px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.recTop{display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:10px; border-bottom:2px solid #0C1A15} .recTop img{height:54px; width:auto}
+.recKick{text-align:right; font:700 11px/1.2 system-ui; letter-spacing:.14em; text-transform:uppercase; color:#0B7F3A} .recKick b{display:block; margin-top:5px; font-size:17px; letter-spacing:.02em; color:#0C1A15; text-transform:none}
+.recMid{text-align:center; display:grid; gap:8px; justify-items:center} .recWho span{color:#566159; font-size:14px; display:block; margin-bottom:4px}
+.recName{display:inline-block; min-width:220px; font-size:30px; font-weight:600; border-bottom:1.5px solid #cfd8d3; padding:0 24px 4px; outline:none}
+.recBig{font-size:24px; font-weight:700; color:#0B7F3A} .recSub{font-size:14px; color:#3c4650; max-width:640px; margin:2px 0}
+.recMeta{display:flex; flex-wrap:wrap; justify-content:center; gap:28px} .recMeta small{display:block; font-size:12px; color:#566159} .recMeta b{font-size:15px}
+.recFoot{border-top:1px solid #cfd8d3; padding-top:8px; font-size:10px; line-height:1.4; color:#566159}
+.recRows{width:100%; display:grid; gap:6px; text-align:left} .recRow{display:grid; grid-template-columns:minmax(120px,1.2fr) 1fr 44px 70px; gap:8px; align-items:center; font-size:13px} .recBar{height:8px; background:#e6ece8; position:relative} .recBar i{position:absolute; left:0; top:0; bottom:0; background:#0B7F3A}
+.recActs{width:100%; text-align:left} .recActs h4{margin:6px 0 4px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#0B7F3A} .recAct{border-left:3px solid #0B7F3A; background:#f1f6f3; padding:6px 9px; margin:5px 0; font-size:13px}
+@media (max-width:640px){ .recName{font-size:22px; min-width:0; padding:0 10px 4px} .recTop img{height:42px} .recRow{grid-template-columns:1fr 1fr 40px} .recRow small{display:none} }
+@media print{ @page{size:A4 landscape; margin:10mm} body.recPrinting > *{display:none !important} body.recPrinting #ovl{display:block !important; position:static !important; background:#fff !important} body.recPrinting #ovl .mbox{position:static !important; box-shadow:none !important; max-height:none !important; overflow:visible !important; border:0 !important; width:auto !important} body.recPrinting #ovl .mhead, body.recPrinting .recNote, body.recPrinting .qzAct{display:none !important} body.recPrinting .recSheet{break-inside:avoid} }
 </style>
 </head>
 <body>
@@ -2818,7 +2856,7 @@ function renderNav(active){
   const grp=(lab,keys)=>el("div",{class:"navGroup","data-g":lab}, lab==="Practice"?el("a",{class:"navLab navLabLink",href:"#practice",title:"Practice: all four ways to train"},lab):el("span",{class:"navLab"},lab), el("div",{class:"navRowG c"+keys.length}, ...keys.map(k=>navBtn(NK[k]))));
   if(!window.NAVSEARCH) window.NAVSEARCH=searchWidget();
   { const ni=NAVSEARCH.querySelector("input"), nb=NAVSEARCH.querySelector(".qres"); if(ni && document.activeElement!==ni){ ni.value=""; nb.innerHTML=""; nb.classList.remove("open"); } }
-  r2.append(grp("Explore",["iso","mdr","qmsr","map","dates"]), el("div",{class:"navGroup navSearchG","data-g":"Search"}, el("span",{class:"navLab"},"Search"), el("div",{class:"navSearchRow"}, NAVSEARCH, el("button",{class:"glossBtn",type:"button",title:"Glossary and abbreviations","aria-label":"Open the glossary and abbreviations",onclick:openGlossary}, ico("gloss"), el("span",{},"Glossary")))), grp("Practice",["random","dilemmas","audit","gdp"]), grp("Tools",["daily","stats","risk","projects"]));
+  r2.append(grp("Explore",["iso","mdr","qmsr","map","dates"]), el("div",{class:"navGroup navSearchG","data-g":"Search"}, el("span",{class:"navLab"},"Search"), el("div",{class:"navSearchRow"}, NAVSEARCH)), grp("Practice",["random","dilemmas","audit","gdp"]), grp("Tools",["daily","stats","risk","projects"]));
   phoneBar(active);
   heroTop(true); document.documentElement.dataset.home=String(active==="home"||active==="explore"); { const hs=document.getElementById("heroSearch"); if(hs&&(active==="home"||active==="explore")) hs.prepend(NAVSEARCH); } document.documentElement.dataset.chs=CH.some(x=>x.id===active)?"1":"0";
   requestAnimationFrame(()=>{ navMiniBuild(); topBar(); });
@@ -3055,7 +3093,7 @@ function renderPractice(){ const m=document.getElementById("main"); m.innerHTML=
   const g=el("div",{class:"pxGrid"});
   pxCards().forEach(([k,t,d,time,href,line,pre])=>g.append(el("a",{class:"card pxCard px-"+k,href,onclick:()=>{ if(pre) pre(); }},
     el("span",{class:"pxIco",html:PX_ICO[k]}), el("div",{class:"pxTxt"}, el("h3",{},t), el("p",{},d), el("div",{class:"pxMeta"}, el("span",{},time), el("small",{},line))), el("span",{class:"pxGo","aria-hidden":"true"},"Start ›"))));
-  m.append(g); }
+  m.append(g); { const sb=audSuggestBtn("pSugg"); if(sb) m.append(sb); } }
 /* ===== 3.27.4 Home headline: rotating box (one sentence at a time) ===== */
 const HERO_LINES=["Learn the requirements","Enhance your knowledge","Take a short quiz","Explore real-life dilemmas","Participate in a simulated FDA inspection","Experience real warning letters cases","Upgrade your technical documentation","Improve your statistical techniques","Analyze risks using practical tools","View upcoming regulatory updates"];
 function heroRot(){
@@ -3078,10 +3116,77 @@ function heroRot(){
   setTimeout(step,3000);
   return box;
 }
+/* ===== 3.30.0 Badges: 14 QMS topics (pass at 85%) and inspection counts ===== */
+const BADGE_COUNTS=[1,5,10,20,50], INSP_N_KEY="qah-insp-n-v1";
+function inspCount(){ try{ const v=localStorage.getItem(INSP_N_KEY); if(v!==null) return +v||0; return audAllIds().filter(id=>state["aud-"+id]).length; }catch(e){ return 0; } }
+function inspCountInc(){ try{ const v=localStorage.getItem(INSP_N_KEY); const n=v===null?audAllIds().filter(id=>state["aud-"+id]).length:(+v||0)+1; localStorage.setItem(INSP_N_KEY,String(n)); }catch(e){} }
+const BADGE_CODE={supplier:"PC",complaint:"CM",capa:"CP",design:"DC",validation:"PP",nc:"NC",risk:"RM",docs:"DR",mgmt:"MR",field:"CR",sterility:"ST",labeling:"LU",calibration:"CE",software:"SW"};
+function badgeTopics(){ const T={}; Object.values(AUD_SCEN).forEach(S=>{ T[S.topic]=T[S.topic]||{k:S.topic,label:S.ttitle,done:false}; const r=state["aud-"+S.id]; if(r&&r.pass) T[S.topic].done=true; }); return Object.values(T); }
+function badgeCounts(){ const n=inspCount(); return BADGE_COUNTS.map(c=>({k:"n"+c,n:c,done:n>=c,have:Math.min(n,c)})); }
+function badgeSummary(){ const t=badgeTopics(), c=badgeCounts(); return {got:t.filter(x=>x.done).length+c.filter(x=>x.done).length,total:t.length+c.length}; }
+function badgeSvg(txt,done,kind){ const col=kind==="n"?["#c08a1e","#f3d98a"]:["#1f8a4c","#bfe6cf"]; return '<svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><path d="M32 3 58 12v22c0 17-11 29-26 35C17 63 6 51 6 34V12z" fill="'+(done?col[1]:"#e4e7e5")+'" stroke="'+(done?col[0]:"#9aa5a0")+'" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-size="'+(String(txt).length>2?20:26)+'" font-weight="800" fill="'+(done?col[0]:"#8b9692")+'" font-family="system-ui,sans-serif">'+txt+'</text></svg>'; }
+function openBadges(){ const sm=badgeSummary(), box=el("div",{class:"bdgBox"});
+  box.append(el("p",{class:"src"},sm.got+" of "+sm.total+" badges earned. Grey badges are still pending."));
+  box.append(el("h4",{class:"profH"},"QMS topics"), el("p",{class:"src"},"Pass a topic inspection at 85% or more."));
+  const g1=el("div",{class:"bdgGrid"}); badgeTopics().forEach(t=>g1.append(el("div",{class:"bdg"+(t.done?" on":"")}, el("span",{html:badgeSvg(BADGE_CODE[t.k]||t.label.slice(0,2).toUpperCase(),t.done,"t")}), el("b",{},t.label), el("small",{},t.done?"Earned":"Pending")))); box.append(g1);
+  box.append(el("h4",{class:"profH"},"Inspections completed"), el("p",{class:"src"},"Any completed inspection counts, whatever the score."));
+  const g2=el("div",{class:"bdgGrid"}); badgeCounts().forEach(c=>g2.append(el("div",{class:"bdg"+(c.done?" on":"")}, el("span",{html:badgeSvg(String(c.n),c.done,"n")}), el("b",{},c.n+(c.n===1?" inspection":" inspections")), el("small",{},c.done?"Earned":c.have+" of "+c.n)))); box.append(g2);
+  modal("Badges",box); }
+/* ===== 3.30.0 Records on request: course certificate, learning report, QMS-topic certificate ===== */
+const REC_DISC="Training simulation. This record is generated on the holder\u2019s own device and is self-reported; it is not an accredited certification, not legal or regulatory advice, and not an official FDA, EC or ISO document. No affiliation with FDA, the European Commission or ISO. Qraft claims no ownership of, and acquires no rights in, any non-public, confidential or company data the holder may have used while training; no such data is collected or stored by Qraft.";
+function recLogo(){ try{ const i=document.querySelector(".qLogo img"); return i?i.src:""; }catch(e){ return ""; } }
+function recName(){ const n=(profGet().nick||"").trim(); return n||"Your name"; }
+function recShell(kind,title,body,meta){ const nm=el("div",{class:"recName",contenteditable:"true",spellcheck:"false","aria-label":"Name on the record"},recName());
+  const logo=recLogo(); const sh=el("div",{class:"recSheet rec-"+kind},
+    el("div",{class:"recTop"}, logo?el("img",{src:logo,alt:"Qraft. Crafting Quality, Engineering Excellence"}):el("b",{},"Qraft"), el("div",{class:"recKick"}, el("span",{},"Crafting Quality, Engineering Excellence"), el("b",{},title))),
+    el("div",{class:"recMid"}, kind==="report"?el("div",{class:"recWho"},el("span",{},"Prepared for "),nm):el("div",{class:"recWho"},el("span",{},"This record shows that "),nm), ...body),
+    el("div",{class:"recMeta"}, ...meta.map(([k,v])=>el("div",{},el("small",{},k),el("b",{},v)))),
+    el("div",{class:"recFoot"},REC_DISC));
+  return sh; }
+function recView(sh){ const box=el("div",{class:"recWrap"}, el("p",{class:"src recNote"},"Draft wording for review. Tap the name to edit it before printing."), sh,
+    el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ document.body.classList.add("recPrinting"); setTimeout(()=>{ try{ window.print(); }catch(e){} document.body.classList.remove("recPrinting"); },60); }},"Print or save as PDF"), el("button",{class:"linkBtn",type:"button",onclick:openRecords},"Back to records")));
+  modal("Record",box); const mb=document.querySelector("#ovl .mbox"); if(mb) mb.classList.add("recBox"); }
+function recCourse(c){ recView(recShell("course","Certificate of course completion",[el("div",{class:"recBig"},c.title),el("p",{class:"recSub"},"completed this Qraft training course on the holder\u2019s own device. Course results are not recorded; completion only.")],[["Course","Course "+c.n],["Date completed",c.date||crsToday()],["Issued",crsToday()]])); }
+function recTopic(t){ const best=Object.values(AUD_SCEN).filter(S=>S.topic===t.k).map(S=>state["aud-"+S.id]).filter(r=>r&&r.pass).sort((a,b)=>b.pct-a.pct)[0]||{};
+  recView(recShell("topic","QMS topic certificate",[el("div",{class:"recBig"},t.label),el("p",{class:"recSub"},"passed a simulated inspection on this QMS topic at the 85% mark or higher.")],[["Topic",t.label],["Score",(best.pct!==undefined?best.pct+"%":"85% or more")],["Date",best.d?dmy(best.d):crsToday()]])); }
+function recReport(days){ const t0=Date.now()-days*864e5, A=actGet().filter(e=>e.t>=t0), PS=procScores(), RC=recheckItems().slice(0,5);
+  const byProc=PROCS.map(([k,l])=>{ const e=A.filter(x=>x.p===k&&x.m!=="c"); const n=e.length, ok=e.reduce((s,x)=>s+(x.ok?1:0),0); return [l,n,n?Math.round(ok/n*100):null]; });
+  const rows=el("div",{class:"recRows"}, ...byProc.map(([l,n,p])=>el("div",{class:"recRow"},el("span",{},l),el("span",{class:"recBar"},el("i",{style:"width:"+(p||0)+"%"})),el("b",{},p===null?"–":p+"%"),el("small",{},n+" answers"))));
+  const acts=el("div",{class:"recActs"}, el("h4",{},"Suggested re-training"), ...(RC.length?RC.map(r=>el("div",{class:"recAct"},el("b",{},r.txt||"Review"))):[el("p",{class:"recSub"},"No re-training items right now.")]));
+  const sm=badgeSummary();
+  recView(recShell("report","Periodic learning report",[el("p",{class:"recSub"},"Practice activity on this device in the last "+days+" days, by QMS area. Percentages count answers in Quick quiz, chapter questions, Real-life Dilemmas and Inspection mode."),rows,acts],[["Period","Last "+days+" days"],["Inspections completed",String(inspCount())],["Badges",sm.got+" of "+sm.total],["Issued",crsToday()]])); }
+function openRecords(){ const box=el("div",{class:"recPick"}); box.append(el("p",{class:"src"},"Records are made on request, on this device. They are self-reported training records, not accredited certificates. Wording is a draft pending legal review."));
+  const courses=crsAll().filter(c=>c.best!==undefined);
+  box.append(el("h4",{class:"profH"},"Course certificate"), courses.length?el("div",{class:"recBtns"},...courses.map(c=>el("button",{class:"cta alt",type:"button",onclick:()=>recCourse(c)},"Course "+c.n+": "+c.title))):el("p",{class:"src"},"Complete a Training Course to unlock this."));
+  const tops=badgeTopics().filter(t=>t.done);
+  box.append(el("h4",{class:"profH"},"QMS topic certificate"), tops.length?el("div",{class:"recBtns"},...tops.map(t=>el("button",{class:"cta alt",type:"button",onclick:()=>recTopic(t)},t.label))):el("p",{class:"src"},"Pass a topic inspection at 85% to unlock this."));
+  box.append(el("h4",{class:"profH"},"Periodic learning report"), el("div",{class:"recBtns"}, el("button",{class:"cta alt",type:"button",onclick:()=>recReport(30)},"Last 30 days"), el("button",{class:"cta alt",type:"button",onclick:()=>recReport(90)},"Last 90 days")));
+  modal("My records",box); }
+/* ===== 3.30.0 Continue where you left off; suggested inspection ===== */
+const LAST_KEY="qah-last-v1", SESS_ID=Date.now();
+function lastSave(){ try{ const id=(location.hash||"").slice(1)||"home"; if(id==="home"||id==="me") return;
+  setTimeout(()=>{ try{ if(((location.hash||"").slice(1)||"home")!==id) return; const h=document.querySelector("#main h1, #main h2, #main .chHead h2"); const t=((h&&h.textContent)||id).replace(/\s+/g," ").trim().slice(0,80);
+    localStorage.setItem(LAST_KEY,JSON.stringify({h:id,t,at:Date.now(),s:SESS_ID})); }catch(e){} },900); }catch(e){} }
+window.addEventListener("hashchange",lastSave);
+function continuePrompt(tries){ try{ if(sessionStorage.getItem("qah-cont-shown")) return; const L=JSON.parse(localStorage.getItem(LAST_KEY)||"null");
+  if(!L||!L.h||L.s===SESS_ID) return; if(((location.hash||"").slice(1)||"home")!=="home") return;
+  if(document.getElementById("ovl")||document.getElementById("splash")){ if((tries||0)<4) setTimeout(()=>continuePrompt((tries||0)+1),3000); return; }
+  sessionStorage.setItem("qah-cont-shown","1");
+  const box=el("div",{class:"contBox"}, el("p",{}, "You were last in "), el("p",{class:"contT"}, L.t||L.h),
+    el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ closeModal(); location.hash="#"+L.h; }},"Continue where I left off"), el("button",{class:"linkBtn",type:"button",onclick:closeModal},"Not now")));
+  modal("Welcome back",box); }catch(e){} }
+function audSuggest(){ const done=id=>!!state["aud-"+id];
+  let c=AUD_CASES.find(x=>!done(x.id)&&profForYou(x))||AUD_CASES.find(x=>!done(x.id)); if(c) return {t:"c",id:c.id,title:c.name,lab:"Study case"};
+  const R=AUD_REAL.find(x=>!done(x.id)); if(R) return {t:"r",id:R.id,title:R.title,lab:"Real Event"};
+  const S=Object.values(AUD_SCEN).find(x=>!done(x.id)); if(S) return {t:"t",id:S.id,title:S.title,lab:"QMS topic"};
+  const ids=audAllIds().filter(id=>state["aud-"+id]).sort((a,b)=>state["aud-"+a].pct-state["aud-"+b].pct), id=ids[0]||AUD_CASES[0].id;
+  const cs=AUD_CASES.find(x=>x.id===id); if(cs) return {t:"c",id,title:cs.name,lab:"Study case"}; const rr=AUD_REAL.find(x=>x.id===id); if(rr) return {t:"r",id,title:rr.title,lab:"Real Event"}; const ss=AUD_SCEN[id]; return {t:"t",id,title:ss?ss.title:id,lab:"QMS topic"}; }
+function audStartSuggested(){ const g=audSuggest(); location.hash="audit"; setTimeout(()=>audStart(g.t==="c"?audNew(g.id):g.t==="r"?audNewReal(g.id):audNewTopic(g.id)),350); }
+function audSuggestBtn(cls){ let g; try{ g=audSuggest(); }catch(e){ return null; } return el("button",{class:"suggBtn "+(cls||""),type:"button",onclick:audStartSuggested}, el("small",{},"Not sure where to begin?"), el("b",{},"Start the suggested inspection"), el("span",{},g.lab+": "+g.title)); }
 function homeStart(){ const box=el("div",{class:"hStart"}, el("b",{class:"hStartT"},"Start practicing"));
   const g=el("div",{class:"hStartG"});
   pxCards().forEach(([k,t,,time,href,,pre])=>g.append(el("a",{class:"hStartB px-"+k,href,onclick:()=>{ if(pre) pre(); }}, el("span",{class:"pxIco",html:PX_ICO[k]}), el("span",{}, el("b",{},t), el("small",{},time)))));
-  box.append(g); return box; }
+  box.append(g); { const sb=audSuggestBtn("hSugg"); if(sb) box.append(sb); } return box; }
 
 /* Quick quiz: Quick quiz in sets of 10 */
 function renderRandom(){
@@ -4306,18 +4411,19 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="3.27.5", APPDATE="29-NOV-2026";
+const APPVER="3.30.0", APPDATE="29-NOV-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Important", "This application is intended for training simulation purposes only. It is provided without warranty. Results from its tools require human review, verification and approval. Not legal or regulatory advice. Not an official FDA, EC or ISO document. No affiliation with FDA, the European Commission or ISO. Always check the linked official source before citing anything in a formal regulatory or customer response."]];
 function renderFooter(){
   const f=document.getElementById("siteFoot"); if(!f) return; f.innerHTML="";
   const id=(location.hash||"").slice(1)||"home", full=id==="home";
-  const rk=["risk","rmtool","rmtools"].includes(id); const items=LEGAL.filter(([h])=>h==="Risk Management Approach"?rk:(full||h==="Copyright"||h==="Important"));
-  f.append(el("div",{class:"legalBody"+(full?" full":"")}, ...items.map(([h,t])=>el("p",{class:h==="Important"?"imp":""}, el("b",{},h+". "), t)),
+  const rk=["risk","rmtool","rmtools"].includes(id); const items=LEGAL.filter(([h])=>h==="Risk Management Approach"?rk:(h==="Copyright"||h==="Important"));
+  f.append(el("div",{class:"legalBody"}, ...items.map(([h,t])=>el("p",{class:h==="Important"?"imp":""}, el("b",{},h+". "), t)),
     full?el("div",{class:"legalLinks"},
       el("button",{class:"legalBtn",type:"button",onclick:()=>openLegal("tc")}, ico("agree"), el("span",{},"Terms & Conditions")),
-      el("button",{class:"legalBtn",type:"button",onclick:()=>openLegal("pp")}, ico("shield"), el("span",{},"Privacy Policy"))):""),
+      el("button",{class:"legalBtn",type:"button",onclick:()=>openLegal("pp")}, ico("shield"), el("span",{},"Privacy Policy")),
+      el("button",{class:"legalBtn",type:"button",onclick:()=>{ const b=el("div",{class:"legalBody"}, ...LEGAL.filter(([h])=>h!=="Risk Management Approach").map(([h,t])=>el("p",{class:h==="Important"?"imp":""}, el("b",{},h+". "), t))); modal("All notices",b); }}, ico("agree"), el("span",{},"All notices"))):""),
     el("p",{class:"footLine"}, el("span",{},VERLINE), " ", el("span",{},COPYLINE)));
 }
 /* ---------- 3.2.0 Terms & Conditions, Privacy Policy, Contact us ---------- */
@@ -4654,7 +4760,7 @@ function needRoute(id){ if(typeof SQF!=="undefined"&&SQF[id]) return needForm(id
 function needAud(st){ const id=st&&st.c&&st.c.id; if(st.kind==="topic") return "premium"; if(st.kind==="real") return AUD_REAL[0]&&AUD_REAL[0].id===id?"free":"premium"; return AUD_CASES[0]&&AUD_CASES[0].id===id?"free":"premium"; }
 function planTag(need){ return need==="free"?null:el("span",{class:"plTag "+need+(planCan(need)?"":" locked"),title:PLAN_NAMES[need]+" plan"},(planCan(need)?"":"🔒 ")+PLAN_NAMES[need]); }
 function planWallBody(need,what){ return el("div",{class:"plWall"}, el("div",{class:"plWallIco"},"🔒"), el("h3",{},what+" is part of "+PLAN_NAMES[need]),
-  el("p",{},need==="premium"?"Premium opens every question, dilemma, inspection, course, 25 QMS forms, the sampling tools, the other statistical tools and the risk tools.":"All inclusive adds every QMS form, Change Impact, Projects and the quarterly regulatory watch."),
+  el("p",{},need==="premium"?"Premium ($9.90 a month or $79.90 a year) opens every question, dilemma, inspection, course, 25 QMS forms, the sampling tools, the other statistical tools and the risk tools.":"All inclusive (about $25 a month) adds every QMS form, the Record check, Change Impact, Projects and the quarterly regulatory watch."),
   el("button",{class:"cta",type:"button",onclick:()=>{ closeModal(); setTimeout(planSheet,60); }},"See the plans")); }
 function planWall(need,what){ modal("Upgrade",planWallBody(need,what)); }
 function planGateRoute(id){ const need=needRoute(id); if(planCan(need)) return false;
@@ -4693,13 +4799,17 @@ function profForYou(c){ const p=profGet(); const rx=DEV_RX[p.device]; return !!(
 
 /* administrator check and plan table */
 async function admCheck(v){ try{ const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("qraft-admin|"+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")===ADMIN_H; }catch(e){ return false; } }
+function planExtras(){ return el("div",{class:"plExtra"},
+  el("div",{class:"plBox"}, el("h4",{},"Teams"), el("p",{},"Team plan: $149 a year for up to 6 members, or $199 a year for up to 10 members. It includes the forms and Record check level.")),
+  el("div",{class:"plBox"}, el("h4",{},"Services"), el("p",{},"Mock inspections and assessments for your site or team are priced separately, on request."), el("button",{class:"cta",type:"button",onclick:()=>{ try{ closeModal(); }catch(e){} setTimeout(openContact,60); }},"Contact us")),
+  el("p",{class:"plNote"},"Payments are not open yet: while the app is in preview, everything is available. Prices are shown for planning.")); }
 function planTable(rec){ const rows=[["Chapters, QMS Requirements Traceability, Regulatory Timeline, search, glossary","✓","✓","✓"],["Quick quiz","10 a day","All","All"],["Real-life Dilemmas","3 a day","All","All"],
   ["Inspection mode","1 study case + 1 Real Event","All 160","All 160"],["Training Courses","GDP + 2 courses","All 11","All 11"],["Today's suggestion","✓","✓","✓"],["QMS Assistant forms","5","25","All"],
-  ["Sample Size Tool (incoming inspection, design verification)","–","✓","✓"],["Other statistics, risk tools","–","✓","✓"],["Change Impact, Projects","–","–","✓"],["Quarterly regulatory watch","–","–","✓"]];
+  ["Sample Size Tool (incoming inspection, design verification)","–","✓","✓"],["Other statistics, risk tools","–","✓","✓"],["Change Impact, Projects","–","–","✓"],["Quarterly regulatory watch","–","–","✓"],["Price","Free","$9.90 a month or $79.90 a year","About $25 a month (forms and Record check level)"]];
   const t=el("table",{class:"plTable"}); const cols=["free","premium","all"];
   t.append(el("thead",{},el("tr",{}, el("th",{},""), ...cols.map(k=>el("th",{class:k+(rec===k?" rec":"")}, PLAN_NAMES[k], rec===k?el("small",{},"Recommended"):"")))));
   const tb=el("tbody",{}); rows.forEach(r=>tb.append(el("tr",{}, el("td",{},r[0]), ...r.slice(1).map((v,j)=>el("td",{class:cols[j]+(rec===cols[j]?" rec":"")},v))))); t.append(tb);
-  return el("div",{class:"plTableW"},t); }
+  return el("div",{}, el("div",{class:"plTableW"},t), planExtras()); }
 
 /* user icon: first letter of the nickname */
 function profInitial(p){ const n=((p||profGet()).nick||"").trim(); return n?n[0].toUpperCase():""; }
@@ -4800,7 +4910,7 @@ function renderMyStats(){ const m=document.getElementById("main"); m.innerHTML="
   const mk=p.market?({us:"US",eu:"EU",both:"US + EU",other:"Other markets"})[p.market]:null, lv=({"3":"Beginner","4":"Proficient","all":"Expert"})[profLevel(p)];
   const head=el("div",{class:"msHead"}, el("div",{class:"qKick"},["My statistics",p.done?lv:null,mk].filter(Boolean).join(" · ")), el("h2",{class:"msH"},p.nick?"Welcome back, "+p.nick:"Your statistics"), el("p",{class:"msSub"},v.prev?"Last visit "+dmy(v.prev):"First visit today"));
   const scored=S.filter(x=>x.score!==null).sort((a,b)=>a.score-b.score);
-  const acts=el("div",{class:"msActs"}, el("button",{class:"cta",type:"button",onclick:()=>planSheet("q")},p.done?"Edit profile":"Set up my profile"), el("button",{class:"cta alt",type:"button",onclick:()=>planSheet("res")},"Plans and administrator"), typeof openPerf==="function"?el("button",{class:"cta alt",type:"button",onclick:openPerf},"Detailed performance"):"", el("button",{class:"linkBtn msReset",type:"button",onclick:()=>statsReset()},"Reset statistics"));
+  const acts=el("div",{class:"msActs"}, el("button",{class:"cta",type:"button",onclick:()=>planSheet("q")},p.done?"Edit profile":"Set up my profile"), el("button",{class:"cta alt",type:"button",onclick:()=>planSheet("res")},"Plans and administrator"), typeof openPerf==="function"?el("button",{class:"cta alt",type:"button",onclick:openPerf},"Detailed performance"):"", el("button",{class:"cta alt msRecs",type:"button",onclick:openRecords},"My records"), el("button",{class:"cta alt msBadges",type:"button",onclick:openBadges},"Badges ("+badgeSummary().got+" of "+badgeSummary().total+")"), el("button",{class:"linkBtn msReset",type:"button",onclick:()=>statsReset()},"Reset statistics"));
   let aud=null; if(p.auditDate){ const days=Math.ceil((new Date(p.auditDate+"T00:00:00")-new Date(new Date().toDateString()))/864e5); if(days>=0) aud=el("div",{class:"msAud"}, el("b",{},String(days)), el("span",{},(days===1?"day":"days")+" to your audit on "+dmy(p.auditDate)+" · "), el("button",{class:"linkBtn",type:"button",onclick:()=>planSheet("res")},"Change date")); }
   m.append(el("section",{class:"msTop noX"}, head, acts, aud||""));
   /* process table */
@@ -5318,7 +5428,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"29-NOV-2026","from":"12-NOV-2026","commits":336,"sessions":30,"hours":84.9,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",1.6]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"29-NOV-2026","from":"12-NOV-2026","commits":344,"sessions":31,"hours":85.9,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",2.6]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",0.9,8]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -5436,7 +5546,7 @@ const HELP_FEAT=[
  {r:"home",t:"Search the handbook",s:".navSearchRow .qIn,.qIn",h:"Type a clause (7.4.1), a regulation section (820.45), an article or a word. Results appear under the box; click one to jump to it.",k:"find look up clause article section keyword search",q:["how do i find a clause","where is the search","how can i look up a regulation"]},
  {r:"home",t:"Practice",s:".navGroup||Practice",h:"Quick quiz, Real-life Dilemmas, Inspection mode (virtual FDA inspections) and Training Courses.",k:"practice train exercise quiz test yourself",q:["what can i practice","how can i test myself","where are the exercises"]},
  {r:"home",t:"Tools",s:".navGroup||Tools",h:"QMS Assistant forms, Statistical Tools, Risk management and Projects.",k:"tools work",q:["which tools are there","what tools can i use"]},
- {r:"home",t:"Glossary",s:".glossBtn",h:"Click Glossary next to the search box, then type a term (AQL, PSUR) or pick an area chip to filter the definitions.",k:"glossary terms abbreviations definitions acronym meaning",q:["what does this abbreviation mean","where is the glossary","how can i find a definition"]},
+ {r:"home",t:"Glossary",s:"#hlpRoot .hlpBot",h:"Open this helper and press Open the Glossary, or just ask: what is AQL? The helper answers short definitions and opens the full Glossary on request.",k:"glossary terms abbreviations definitions acronym meaning",q:["what does this abbreviation mean","where is the glossary","how can i find a definition"]},
  {r:"home",t:"Quick Survey",s:".hBtns .svyBtn:not(.ctBtn)",h:"A short feedback form. Answers are sent only if you choose to email, share or copy them.",k:"survey feedback opinion",q:["how can i give feedback"]},
  {r:"home",t:"Contact us",s:".hBtns .ctBtn",h:"Shows how to reach us with a question or a suggestion.",k:"contact email phone support",q:["how can i contact you"]},
  {r:"chapter",t:"Chapter tabs",s:"#chTabs,.chTabs",h:"Switch between Best practices, Takeaways, Questions, Debates, Dilemmas and Sources for this chapter.",k:"tabs best practices takeaways sources debates",q:["how do i switch tabs","where are the takeaways","where are the sources"]},
@@ -5552,7 +5662,7 @@ function helpPanel(){ if(!HLP) return; const scr=helpScreen(); HLP.scr=scr;
   const play=el("button",{class:"hlpPlay",type:"button","aria-label":"Play a short tour of this screen",title:"Tour this screen"}); play.addEventListener("click",helpTourToggle);
   const p=el("section",{class:"hlpPanel",role:"dialog","aria-label":"Help assistant"},
     el("div",{class:"hlpHead"}, el("div",{}, el("div",{class:"hlpTtl"}, el("b",{},"How can I help?"), play), el("small",{},"You are on: "+(HELP_SCREENS[scr]||"this screen"))), x),
-    el("div",{class:"hlpBody"}, el("div",{class:"hlpSearch"}, sIco, input), res));
+    el("div",{class:"hlpBody"}, el("div",{class:"hlpSearch"}, sIco, input), el("button",{class:"hlpGloss",type:"button",onclick:()=>{ helpClose(); setTimeout(openGlossary,80); }}, "Open the Glossary (abbreviations and terms)"), res));
   let tmr=null; const run=()=>helpSearch(input.value,res,input); input.addEventListener("input",()=>{ helpPose(input.value.trim()?"read":"thumb"); clearTimeout(tmr); tmr=setTimeout(run,300); });
   input.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); run(); const b=res.querySelector(".hlpItem"); if(b) b.click(); } });
   helpExamples(res,input);
@@ -5574,8 +5684,12 @@ function helpRank(q){ const qt=[...new Set(helpTok(q))]; const cur=helpScreen();
     s=s*(0.6+0.4*hit/qt.length); return {f,s,tier:helpTier(f.r,cur)}; }).filter(x=>x.s>=2);
   if(!sc.length) return []; const best=Math.max(...sc.map(x=>x.s));
   return sc.filter(x=>x.s>=best*0.6).sort((a,b)=>a.tier-b.tier||b.s-a.s).map(x=>x.f); }
-function helpSearch(q,res,input){ res.innerHTML=""; if(!q.trim()){ helpExamples(res,input); return; } const L=helpRank(q).slice(0,4);
+function helpGloss(q){ try{ const t=q.toLowerCase().replace(/[?!.]+$/,"").replace(/^(what is|what are|what's|what does|define|meaning of|explain|tell me about)\s+(an?\s+|the\s+)?/,"").replace(/\s+(mean|means|stand for|stands for)$/,"").trim(); if(!t) return null;
+  return GLOSS.find(r=>String(r[0]).toLowerCase()===t)||GLOSS.find(r=>String(r[1]).toLowerCase()===t)||null; }catch(e){ return null; } }
+function helpSearch(q,res,input){ res.innerHTML=""; if(!q.trim()){ helpExamples(res,input); return; } const L=helpRank(q).slice(0,4); const GR=helpGloss(q);
+  if(GR){ helpPose("idea"); res.append(el("div",{class:"hlpDef"}, el("b",{},GR[0]+(GR[1]?" \u2014 "+GR[1]:"")), el("p",{},GR[2]||""), el("button",{class:"linkBtn",type:"button",onclick:()=>{ helpClose(); setTimeout(openGlossary,80); }},"Open the full Glossary"))); }
   helpPose(L.length?"idea":"read");
+  if(!L.length&&GR) return;
   if(!L.length){ res.append(el("p",{},"I don't know that one yet. Try a question like “How can I…”, “Where is…”, or a topic such as FDA, risk, sample size, warning letter or practice.")); helpExamples(res,input); return; }
   L.forEach(f=>res.append(helpItem(f,true))); }
 function helpItem(f,showScr){ const other=showScr&&f.r!==helpScreen();
@@ -5677,7 +5791,7 @@ function heroTop(show){
       el("div",{class:"qHeroTxt"}, el("div",{class:"qKick"},"Quality Handbook for Medical Device Requirements"),
         el("h1",{class:"qH1 qH1s"}, heroRot()),
         el("p",{class:"qSub"},"ISO 13485:2016, the FDA QMSR and EU MDR 2017/745 in one place: clear chapters and simulated FDA inspections."),
-        el("div",{class:"qHeroSearch",id:"heroSearch"}, el("button",{class:"glossBtn heroGloss",type:"button",title:"Glossary and abbreviations","aria-label":"Open the glossary and abbreviations",onclick:openGlossary}, ico("gloss"), el("span",{},"Glossary")))),
+        el("div",{class:"qHeroSearch",id:"heroSearch"})),
       tryCardEl()||el("div",{class:"qDraw",html:'<svg viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle" stroke="none">250.0 ±0.1</text></svg>'})));
   clearInterval(window.HEROT);
 }
@@ -5692,6 +5806,7 @@ function renderHome(openExplore){
   /* 3.12.0: the home glossary card was removed; the Glossary button next to the search box opens the same term search */
   const GO={quiz:"Start a set",dil:"Weigh a case",insp:"Begin inspection",crs:"Choose courses"};
   m.append(el("div",{class:"qSec"}, el("h2",{},"Start practicing")), el("div",{class:"qModes"}, ...pxCards().map(([k,t,d,time,href,,pre])=>el("a",{class:"qMode px-"+k,href,onclick:()=>{ if(pre) pre(); }}, el("span",{class:"qmIco",html:PX_ICO[k]}), el("b",{},t), el("p",{},d), el("small",{},time), el("span",{class:"qmGo"},GO[k]+" \u2192")))));
+  { const sb=audSuggestBtn("hSugg"); if(sb) m.append(sb); }
   const hs=document.createElement("div"); hs.id="homeSlot"; m.append(hs); if(typeof homeSlot==="function") homeSlot(hs);
   if(typeof profHomeCard==="function") profHomeCard(m);
   m.append(el("div",{class:"qUtil"}, svyButton(), contactButton(), trailerBtn(), el("span",{class:"hVer"},VERLINE)));
@@ -6384,7 +6499,7 @@ const QSR_KEEP=new Set(["1","3","7","10","35","45"]), QSR_MAP={20:"5.1, 5.5, 5.6
 function qsrX(t){ if(!t||!/820\.\d/.test(t)) return t; const seen={}; return String(t).replace(/820\.(\d{1,3})(?:\([a-z0-9]+\))*(?!\d)/g,(m,n)=>{ if(QSR_KEEP.has(n)||!QSR_MAP[n]||seen[n]) return m; seen[n]=1; return m+" [legacy QSR number; QMSR: ISO 13485 "+QSR_MAP[n]+"]"; }); }
 function renderAuditReport(m){
   const st=AUD.st, r=audResult(st);
-  if(!st.saved){ state["aud-"+st.c.id]={pct:r.pct,pass:r.pass,d:Date.now()}; st.saved=true; save(); const mr=document.querySelector('[data-mring="audit"]'); if(mr) mr.replaceWith(moduleRing("audit")); }
+  if(!st.saved){ state["aud-"+st.c.id]={pct:r.pct,pass:r.pass,d:Date.now()}; st.saved=true; try{ inspCountInc(); }catch(e){} save(); const mr=document.querySelector('[data-mring="audit"]'); if(mr) mr.replaceWith(moduleRing("audit")); }
   const rep=el("section",{class:"card audReport"});
   const ring=el("div",{class:"bigRing"}); ring.innerHTML=ringSvg(r.pct,100,130);
   rep.append(el("div",{class:"repHead"}, ring, el("div",{}, el("div",{class:"eyebrow"},"Closing meeting · "+st.c.id), el("h3",{},st.c.name), el("div",{class:"repTB"}, el("span",{}, el("small",{},"Score"), el("b",{},r.pct+"% \u00b7 pass mark 85%")), el("span",{}, el("small",{},"Answers"), el("b",{},r.right+" of "+st.asked.length+" acceptable")), el("span",{}, el("small",{},"Case"), el("b",{},st.c.id)))), el("div",{class:"stamp "+(r.pass?"pass":"fail")},r.pass?"PASS":"FAIL")),
@@ -9555,7 +9670,7 @@ trimContent();
 window.addEventListener("hashchange",route);
 route();
 window.addEventListener("resize",()=>{ topBar(); });
-(function(){ let on=true; try{ on=localStorage.getItem(LKEY)!=="off"; }catch(e){} if(on) showLaunch(); try{ visitTouch(); }catch(e){} })();
+(function(){ let on=true; try{ on=localStorage.getItem(LKEY)!=="off"; }catch(e){} if(on) showLaunch(); try{ visitTouch(); }catch(e){} lastSave(); setTimeout(continuePrompt,5800); })();
 if("serviceWorker" in navigator){ let reloaded=false; const hadCtl=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(hadCtl&&!reloaded){ reloaded=true; location.reload(); } });
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{ r.update(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") r.update(); }); }).catch(()=>{}); }); }
