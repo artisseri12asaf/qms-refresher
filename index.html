@@ -2455,6 +2455,7 @@ header.top .appbar .brand2 b{font-family:var(--q-font-serif); color:var(--q-hero
 /* 3.19.0 loading screen + welcome */
 #splash{background:var(--q-hero) !important; background-image:linear-gradient(var(--q-hero-grid) 1px,transparent 1px),linear-gradient(90deg,var(--q-hero-grid) 1px,transparent 1px) !important; background-size:40px 40px !important; transition:opacity .2s ease}
 #splash .spBox2{display:grid; justify-items:center; gap:18px; padding:20px}
+#splash .spVer{margin:6px 0 0; font:500 12.5px/1.2 var(--q-font-mono,ui-monospace,monospace); letter-spacing:.06em; opacity:.75}
 #splash .spLogo{display:inline-flex; padding:8px 12px; background:var(--q-logo-plate); border:1px solid var(--q-hero-line); border-radius:var(--q-r-card)} #splash .spWord{font:600 40px/1 var(--q-font-display,Georgia,serif); color:var(--q-hero-text); letter-spacing:.5px; text-align:center} #splash .spWord small{display:block; margin-top:8px; font:500 11px/1.2 var(--q-font-mono,ui-monospace,monospace); letter-spacing:1.5px; text-transform:uppercase; opacity:.75}
 #splash .spDraw{width:min(240px,60vw); height:auto} #splash .spDraw .d{stroke:var(--q-draw)} #splash .spDraw .m{stroke:var(--q-dim)} #splash .spDraw text{fill:var(--q-dim)}
 #splash .spLine{margin:0; font-family:var(--q-font-mono); font-size:14px; color:var(--q-hero-text)}
@@ -2913,50 +2914,36 @@ html:not([data-home="true"]) main#main{min-height:0 !important}
   :root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .chHead,:root:not([data-theme="dark"]) .dateItem,:root:not([data-theme="dark"]) .caseCard,:root:not([data-theme="dark"]) .topicBtn,:root:not([data-theme="dark"]) .tlCard{ border:1.5px solid #1d3b2f !important; border-radius:6px !important; box-shadow:4px 5px 0 rgba(29,59,47,.13) !important; background-color:var(--ink-card) !important }
   :root:not([data-theme="dark"]) .chHead{ border-top-width:4px !important; border-top-color:#0E8F41 !important } }
 :root[data-theme="light"] body{ background-color:var(--ink-bg) !important; background-image:linear-gradient(rgba(31,74,55,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(31,74,55,.03) 1px,transparent 1px) !important; background-size:40px 40px !important }
-/* 4.3.0 Self-check observation sheet */
-.scBand{display:flex; align-items:center; gap:14px; width:100%; margin-top:14px; padding:14px 18px; border:1px dashed var(--q-b-frame,#b9c8b4); border-radius:var(--q-r-card,12px); background:var(--q-surface-2,#f3f6f1); color:var(--q-text,#1d2a22); font:inherit; text-align:left; cursor:pointer}
-.scBand:hover,.scBand:focus-visible{border-style:solid; border-color:var(--q-primary,#2f6b3a)}
-.scBand b{display:block; font-size:1.02rem} .scBand small{color:var(--q-dim,#5d6b60)} .scBand .scGo{margin-left:auto; font-weight:600; color:var(--q-primary,#2f6b3a); white-space:nowrap}
-.scBand .scIco{flex:0 0 auto; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:var(--q-surface,#fff); border:1px solid var(--q-b-hair,#dfe6dc); color:var(--q-primary,#2f6b3a)}
-.scBox{max-width:680px} .scIntro{margin:0 0 10px} .scNote{font-size:.85rem; color:var(--q-dim,#5d6b60); margin:10px 0 6px}
-.scDisc{font-size:.86rem; color:var(--q-dim,#5d6b60); border-left:3px solid var(--q-alert,#9a3b2f); padding:4px 10px; margin:10px 0}
-.scFull{border-left-color:var(--q-b-hair,#dfe6dc)} .scBasisNote{font-size:.8rem; color:var(--q-dim,#5d6b60); margin:6px 0 0}
-.scProg{display:flex; align-items:center; gap:12px; font-size:.85rem; color:var(--q-dim,#5d6b60)} .scBar{flex:1; height:6px; background:var(--q-b-hair,#dfe6dc); border-radius:3px; overflow:hidden} .scBar i{display:block; height:100%; background:var(--q-primary,#2f6b3a)}
-.scProc{margin-top:12px; font-size:.8rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--q-primary,#2f6b3a)}
-.scQ{font-size:1.08rem; margin:6px 0 12px; line-height:1.45}
-.scOpts{display:grid; gap:8px} .scOpt{text-align:left; padding:12px 14px; min-height:44px; border:1px solid var(--q-b-frame,#b9c8b4); border-radius:var(--q-r-control,8px); background:var(--q-surface,#fff); color:var(--q-text,#1d2a22); font:inherit; cursor:pointer}
-.scOpt:hover,.scOpt:focus-visible{border-color:var(--q-primary,#2f6b3a); background:var(--q-surface-2,#f3f6f1)}
-.scBack{margin-top:6px}
-.scSheet{position:relative; overflow:hidden; border:1px solid var(--q-b-frame,#b9c8b4); border-radius:var(--q-r-card,12px); padding:18px; background:var(--q-surface,#fff)}
-.scWm{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-32deg); font-weight:800; font-size:clamp(20px,5vw,40px); white-space:nowrap; color:rgba(154,59,47,.11); pointer-events:none; user-select:none}
-.scSheetHead{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; border-bottom:2px solid var(--q-b-hair,#dfe6dc); padding-bottom:8px; margin-bottom:10px}
-.scSheetHead h3{margin:2px 0 0} .scSheetHead small{color:var(--q-dim,#5d6b60)}
-.scObsList{margin:0; padding-left:0; list-style:none; display:grid; gap:12px; position:relative}
-.scObs{border-left:3px solid var(--q-alert,#9a3b2f); padding:4px 0 4px 12px} .scObs p{margin:6px 0}
-.scObsH{display:flex; flex-wrap:wrap; gap:8px; align-items:baseline} .scTag{font-size:.75rem; padding:1px 8px; border-radius:999px; background:var(--q-alert-bg,#f8e6e2); color:var(--q-alert,#9a3b2f)}
-.scBasis{font-size:.88rem; color:var(--q-dim,#5d6b60)} .scFix{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:.88rem}
-.scNone ul{margin:6px 0 0 18px} .scAct{flex-wrap:wrap} .scStatus{font-size:.85rem; color:var(--q-dim,#5d6b60); min-height:1.2em}
-@media (max-width:700px){ .scBand{flex-wrap:wrap} .scBand .scGo{margin-left:56px} .scSheet{padding:12px} }
-/* 4.4.0 Peer review card */
-.prBand{margin-top:10px}
-.prLab{font-size:.78rem; font-weight:600; color:var(--q-dim,#5d6b60); background:var(--q-surface-2,#f3f6f1); border:1px solid var(--q-b-hair,#dfe6dc); border-radius:6px; padding:3px 8px; display:inline-block; margin:0 0 8px}
-.prPick{display:grid; gap:8px} .prPick .scOpt b{display:block} .prPick .scOpt small{color:var(--q-dim,#5d6b60)}
-.prDraft{border:1px solid var(--q-b-frame,#b9c8b4); border-radius:var(--q-r-card,12px); padding:14px 16px; background:var(--q-surface,#fff)} .prDraft h3{margin:4px 0 8px}
-.prText{line-height:1.9; margin:0} .prSent{cursor:pointer; border-radius:4px; padding:1px 2px} .prSent sup{font-size:.68rem; color:var(--q-dim,#5d6b60); margin-right:2px}
-.prSent:hover,.prSent:focus-visible{background:var(--q-surface-2,#f3f6f1); outline:none}
-.prSent.marked{text-decoration:underline wavy #c0392b; text-underline-offset:4px} .prSent.on{background:#fbe3df; box-shadow:0 0 0 2px #c0392b inset}
-.prForm{margin-top:12px} .prStep{font-weight:600; margin-bottom:6px} .prRub{display:flex; gap:6px; flex-wrap:wrap} .prRub .tab.on{background:var(--q-primary,#2f6b3a); color:var(--q-on-primary,#fff)}
-.prHint{display:block; color:var(--q-dim,#5d6b60); margin:6px 0}
-.prTa{width:100%; box-sizing:border-box; margin-top:8px; padding:8px 10px; border:1px solid var(--q-b-frame,#b9c8b4); border-radius:var(--q-r-control,8px); font:inherit; background:var(--q-surface,#fff); color:var(--q-text,#1d2a22)}
-.prNotes{list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px}
-.prNote{border-left:3px solid #c0392b; padding:4px 0 4px 12px} .prNote p{margin:4px 0; color:#a8322a; font-family:var(--q-font-serif,Georgia,serif); font-style:italic}
-.prNote.by2{border-left-color:#2f5f9a} .prNote.by2 p{color:#2f5f9a}
-.prNote.q p{color:var(--q-text,#1d2a22); font-style:normal; font-family:inherit} .prNote.q .prQuote{color:var(--q-dim,#5d6b60); font-style:italic}
-.prNote.q.hit{border-left-color:var(--q-primary,#2f6b3a)} .prBy{margin-left:8px; font-size:.78rem; color:var(--q-dim,#5d6b60)}
+
+/* 4.6.0 owner feedback */
+.pager{justify-content:flex-end}
+.pager button{flex:0 1 auto; min-width:220px; max-width:340px}
+.pager button.next,.pager .next.shuf,.pager button.next.shuf{background:var(--ink-paper,#f3eddc) !important; color:var(--ink-line,#1d3b2f) !important; border:1.5px solid var(--ink-line,#1d3b2f) !important; border-radius:8px !important; padding:10px 16px !important; font-size:16px}
+.pager button.next small{color:#5b6a60 !important}
+.pager button.next:hover,.pager button.next:focus-visible{background:#ece3c8 !important}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .pager button.next{background:#2a2f26 !important; color:#f1ead6 !important; border-color:#cfc39f !important} :root:not([data-theme="light"]) .pager button.next small{color:#cfc39f !important} }
+:root[data-theme="dark"] .pager button.next{background:#2a2f26 !important; color:#f1ead6 !important; border-color:#cfc39f !important}
+@media (max-width:640px){ .pager button{min-width:0; max-width:none; flex:1 1 auto} }
+.devSel{position:relative; background:var(--ink-paper,#f3eddc); border:1.5px solid var(--ink-line,#1d3b2f); border-left:6px solid var(--ink-gold,#e6b84f); border-radius:8px; padding:10px 12px 10px; margin:0 0 12px; box-shadow:0 2px 0 rgba(29,59,47,.12)}
+.devSel > span{color:var(--ink-line,#1d3b2f) !important; display:flex; align-items:center; gap:6px}
+.devSel > span::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--ink-gold,#e6b84f); box-shadow:0 0 0 3px rgba(230,184,79,.3)}
+.devSel select,.devSel select.rIn{border:1.5px solid var(--ink-line,#1d3b2f) !important; background:#fffdf6 !important; font-weight:600; color:#1d3b2f}
+.devSel .devHint{font:500 12px/1.35 var(--q-font-sans,inherit); letter-spacing:0; text-transform:none; color:#4d5a50; margin-top:2px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .devSel{background:#2a2f26; border-color:#cfc39f} :root:not([data-theme="light"]) .devSel > span{color:#f1ead6 !important} :root:not([data-theme="light"]) .devSel select{background:#1c211b !important; color:#f1ead6; border-color:#cfc39f !important} :root:not([data-theme="light"]) .devSel .devHint{color:#cfc39f} }
+:root[data-theme="dark"] .devSel{background:#2a2f26; border-color:#cfc39f} :root[data-theme="dark"] .devSel > span{color:#f1ead6 !important} :root[data-theme="dark"] .devSel select{background:#1c211b !important; color:#f1ead6; border-color:#cfc39f !important} :root[data-theme="dark"] .devSel .devHint{color:#cfc39f}
+.dayLine{display:none}
+@media (max-width:700px){
+ .hRow .tryCard{display:block !important; order:-1; padding:14px 14px 10px; box-shadow:none; border:1.5px solid var(--ink-line,#1d3b2f); background:var(--ink-card,#fefdf9)}
+ .hRow .tryCard h3{font-size:15.5px !important; margin:8px 0} .hRow .tryCard button.tcO{padding:8px 10px; font-size:13.5px; margin-bottom:6px}
+ .dayLine{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; cursor:pointer; padding:12px 14px; border-radius:10px; background:var(--ink-paper,#f3eddc); color:var(--ink-line,#1d3b2f); border:1.5px solid var(--ink-line,#1d3b2f); border-left:6px solid var(--ink-gold,#e6b84f)}
+ .dayLine b{flex:1; font-size:14.5px; line-height:1.3} .dayLine small{display:block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; opacity:.8} .dayLine .dlGo{font-weight:700; white-space:nowrap}
+ .dayLine[aria-expanded="true"] .dlGo{transform:rotate(90deg)}
+ .hRow .dayCard{display:none} .hRow .dayCard.open{display:grid}
+}
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.6.0</p></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -3142,7 +3129,7 @@ function qCard(c,i,num,after,exam){
 
 /* ---------- random practice ---------- */
 const rnd={scope:"all", unanswered:true, cur:null, ch:"", q:""};
-const QX={on:(function(){ try{ return localStorage.getItem("qah-exam-v1")==="1"; }catch(e){ return false; } })()};
+const QX={on:false}; /* 4.6.0 Exam mode removed (owner) */
 function qzReview(S){ const box=el("div",{class:"card qzReview"}, el("h3",{},"Review of your answers")); S.keys.forEach((k,n)=>{ const ci=k.lastIndexOf("-"), c=CH.find(x=>x.id===k.slice(0,ci)), q=c.qs[+k.slice(ci+1)], a=state[k], ok=a===q.a; box.append(el("div",{class:"qzRv "+(ok?"ok":"no")}, el("b",{},(n+1)+". "+(ok?"\u2713 ":"\u2717 ")+q.q), el("small",{},"Your answer: "+(q.o[a]||"")), ok?"":el("small",{},"Correct: "+q.o[q.a]), el("p",{},q.w||""))); }); return box; }
 function topicSel(kind,scope,val,on){ const s=el("select",{class:"topicSel","aria-label":"Choose a topic"}); s.append(el("option",{value:""},"All topics"));
   CH.filter(c=>(scope==="all"||c.part===scope)&&(kind==="q"?c.qs.length:c.dils.length)).forEach(c=>s.append(el("option",{value:c.id},c.num+" · "+c.title)));
@@ -3335,7 +3322,7 @@ function renderPractice(){ const m=document.getElementById("main"); m.innerHTML=
   const g=el("div",{class:"pxGrid"});
   pxCards().forEach(([k,t,d,time,href,line,pre])=>g.append(el("a",{class:"card pxCard px-"+k,href,onclick:()=>{ if(pre) pre(); }},
     el("span",{class:"pxIco inkIco",html:INK_ICO[k]||PX_ICO[k]}), el("div",{class:"pxTxt"}, el("h3",{},t), el("p",{},d), el("div",{class:"pxMeta"}, el("span",{},time), el("small",{},line))), el("span",{class:"pxGo","aria-hidden":"true"},"Start ›"))));
-  m.append(g, scBand(), prBand()); { const sb=audSuggestBtn("pSugg"); if(sb) m.append(sb); } }
+  m.append(g); { const sb=audSuggestBtn("pSugg"); if(sb) m.append(sb); } }
 /* ===== 3.27.4 Home headline: rotating box (one sentence at a time) ===== */
 const HERO_LINES=["Learn the requirements","Enhance your knowledge","Take a short quiz","Explore real-life dilemmas","Participate in a simulated FDA inspection","Experience real warning letters cases","Upgrade your technical documentation","Improve your statistical techniques","Analyze risks using practical tools","View upcoming regulatory updates"];
 function heroGo(i){ const R=["explore","practice","random","dilemmas",null,null,"daily","stats","risk","dates"];
@@ -3499,7 +3486,7 @@ function renderRandom(){
   const un=el("label",{class:"unl"}, el("input",{type:"checkbox",id:"unans"}), " Unanswered only");
   const exl=el("label",{class:"unl exl",title:"Feedback only at the end of the set"}, el("input",{type:"checkbox",id:"examMode"}), " Exam mode"); { const ec=exl.querySelector("input"); ec.checked=!!QX.on; ec.disabled=S.keys.length>0&&!S.show; ec.addEventListener("change",()=>{ QX.on=ec.checked; try{ localStorage.setItem("qah-exam-v1",ec.checked?"1":"0"); }catch(e){} rnd.cur=null; pickRandom(); renderRandom(); }); }
   const rqList=CH.filter(c=>(rnd.scope==="all"||c.part===rnd.scope)&&(!rnd.ch||c.id===rnd.ch)).flatMap(c=>c.qs.filter(q=>tMatch(q.q+" "+q.o.join(" ")+" "+c.num+" "+c.title,rnd.q)));
-  ctl.append(tSearch("rq","Search a topic, e.g. CAPA, UDI, sterilization",rnd.q,rqList.filter(q=>lvOk(q.lv)).length,v=>{ rnd.q=v; rnd.cur=null; pickRandom(); renderRandom(); }), un, exl, rnd.ch?chapterChip(rnd.ch,()=>{ rnd.ch=""; rnd.cur=null; pickRandom(); renderRandom(); }):"");
+  ctl.append(tSearch("rq","Search a topic, e.g. CAPA, UDI, sterilization",rnd.q,rqList.filter(q=>lvOk(q.lv)).length,v=>{ rnd.q=v; rnd.cur=null; pickRandom(); renderRandom(); }), un, rnd.ch?chapterChip(rnd.ch,()=>{ rnd.ch=""; rnd.cur=null; pickRandom(); renderRandom(); }):"");
   m.append(ctl, lvBar(lvCounts(rqList),()=>{ rnd.cur=null; pickRandom(); renderRandom(); }));
   const cb=un.querySelector("input"); cb.checked=rnd.unanswered; cb.addEventListener("change",()=>{ rnd.unanswered=cb.checked; rnd.cur=null; pickRandom(); renderRandom(); });
   const restart=()=>{ rnd.sess={keys:[],right:0,show:false}; rnd.cur=null; pickRandom(); renderRandom(); window.scrollTo({top:0}); };
@@ -4151,7 +4138,7 @@ function buildPdf(doc,opt){
   const imgIds=imgs.map(im=>{ const bin=atob(im.d.split(",")[1]); return add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bin.length} >>\nstream\n${bin}\nendstream`); });
   const xo=` /XObject << /Lg ${lgId} 0 R ${imgIds.map((id,k)=>`/Im${k+1} ${id} 0 R`).join(" ")} >>`;
   const pagesId=objs.length+1; objs.push(null); const kids=[];
-  const fin=pages.map((content,i)=>(doc.watermark?pdfWm(doc.watermark,PW,PH):"")+content+"\n"+docChrome(i,pages.length,{L,R,PH,ref,title:doc.title,tpl:TPL}));
+  const fin=pages.map((content,i)=>content+"\n"+docChrome(i,pages.length,{L,R,PH,ref,title:doc.title,tpl:TPL}));
   if(opt&&opt.raw) return {w:PW,h:PH,pages:fin,imgs:[...imgs.map((im,k)=>({name:"Im"+(k+1),d:im.d})),{name:"Lg",d:DOC_LOGO.d}]};
   fin.forEach((s,i)=>{
     const cid=add(`<< /Length ${s.length} >>\nstream\n${s}\nendstream`); kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 ${fontR} 0 R /F2 ${fontB} 0 R /F3 ${fontI} 0 R >>${xo} >> /Contents ${cid} 0 R >>`)); });
@@ -4715,7 +4702,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.5.0", APPDATE="04-DEC-2026";
+const APPVER="4.6.0", APPDATE="05-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Important", "This application is intended for training simulation purposes only. It is provided without warranty. Results from its tools require human review, verification and approval. Not legal or regulatory advice. Not an official FDA, EC or ISO document. No affiliation with FDA, the European Commission or ISO. Always check the linked official source before citing anything in a formal regulatory or customer response."]];
@@ -5750,7 +5737,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"04-DEC-2026","from":"12-NOV-2026","commits":443,"sessions":34,"hours":96.2,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.1]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"05-DEC-2026","from":"12-NOV-2026","commits":445,"sessions":34,"hours":96.5,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -5863,8 +5850,6 @@ const HELP_PARENT={sampling:"stats",bstats:"stats",msa:"stats",grr:"stats",rmtoo
 /* Feature database. r screen, t name, s where it is ("css" or "css||text", first visible match), h how to use it,
    k topic words, q typical questions (What can I / How do I / Where is / Which feature ...), go = screen to open if r has no route of its own */
 const HELP_FEAT=[
- {r:"practice",t:"Peer review card",s:".prBand||Peer review",h:"Press Peer review card on the Practice screen. Pick a synthetic draft (CAPA, complaint, NCR, change, audit response, deviation), tap a sentence and add three red-pen notes using Clear, Evidence or Scope. Compare with Qraft's notes, save a PDF, or save the card file and send it to a colleague, who opens it with Open a card and adds their notes. Your own documents can't be pasted.",k:"peer review red pen critique draft writing capa problem statement complaint summary ncr review colleague feedback",q:["how do i review a capa","can a colleague review my work","where is the peer review","how do i practise reviewing documents","what is a good problem statement"]},
- {r:"practice",t:"Self-check observation sheet",s:".scBand||Self-check",h:"Press Self-check under the four practice cards. Answer 12 short situations about your own site. You get a simulated observation sheet with up to 5 areas to review, the regulatory basis and a link to a course or Real Event for each. Save it as an image or PDF. Answers stay on this device.",k:"self-check self assessment observation sheet gap analysis readiness inspection mock 483 areas to review my site",q:["how ready is my site","can i check my own qms","what would an investigator find","is there a self assessment","where is the observation sheet","how do i do a gap check"]},
  {r:"home",t:"What this app offers",s:".qAbout||About Qraft",h:"Press About Qraft (bottom of Home) to see the welcome screen again: Practice, Learn and Use the tools, with a 5-tap set-up. Learn the regulations in Explore, practice with questions, dilemmas and virtual FDA inspections, and work with tools: QMS forms, statistics, risk management and projects.",k:"overview start begin features about app welcome intro set up qraft",q:["what can i do here","what is this app","where do i start","what can i learn","what can i practice","show the welcome screen again","about qraft"]},
  {r:"home",t:"Explore the regulations",s:".navGroup||Explore",h:"Open a chapter: ISO 13485, FDA QMSR, EU MDR or FDA premarket and postmarket, or the QMS Requirements Traceability and the Regulatory Timeline.",k:"learn read study chapters iso 13485 qmsr 820 mdr eu fda premarket postmarket regulations clauses",q:["how can i learn the regulations","where are the chapters","where is iso 13485","where is the fda qmsr","where is the eu mdr","what can i read"]},
  {r:"home",t:"Search the handbook",s:".navSearchRow .qIn,.qIn",h:"Type a clause (7.4.1), a regulation section (820.45), an article or a word. Results appear under the box; click one to jump to it.",k:"find look up clause article section keyword search",q:["how do i find a clause","where is the search","how can i look up a regulation"]},
@@ -6338,7 +6323,10 @@ function homeSlot(host){ const {it,S}=dayPick(); const today=dayIso();
   go.addEventListener("click",()=>{ const T=lsGet(DAY_KEY,{date:"",k:"",hist:[],streak:{last:"",n:0}}); const y=rwIso(new Date(Date.now()-864e5));
     if(!T.streak||T.streak.last!==today){ T.streak={last:today,n:T.streak&&T.streak.last===y?T.streak.n+1:1}; lsSet(DAY_KEY,T); } it.go(); });
   const real=it.type==="real", photo=real&&typeof REAL_IMG!=="undefined"?REAL_IMG[it.k]:null;
-  const tc=tryCardEl(); host.classList.add("hRow"); host.append(el("section",{class:"card dayCard t-"+it.type+(real?" dayReal":"")+(photo?" hasPhoto":""),"aria-label":"Today's suggestion"},
+  const tc=tryCardEl(); host.classList.add("hRow"); const dline=el("button",{class:"dayLine",type:"button","aria-expanded":"false"}, el("b",{}, el("small",{},"Today's suggestion · "+dl), it.title), el("span",{class:"dlGo","aria-hidden":"true"},"›"));
+  dline.addEventListener("click",()=>{ const c=host.querySelector(".dayCard"); const o=!c.classList.contains("open"); c.classList.toggle("open",o); dline.setAttribute("aria-expanded",String(o)); });
+  host.append(dline);
+  host.append(el("section",{class:"card dayCard t-"+it.type+(real?" dayReal":"")+(photo?" hasPhoto":""),"aria-label":"Today's suggestion"},
     real?el("span",{class:"dayStamp","aria-label":"Based on an FDA warning letter"},"FDA warning letter"):"",
     photo?el("img",{class:"dayPhoto",src:photo.src,alt:photo.alt||"",title:photo.credit||""}):ic,
     el("div",{class:"dayTxt"},
@@ -7571,7 +7559,7 @@ function riskLevel(s,p){ rmScales(); if(!(s>=1&&p>=1)) return null; const c=rm.c
 const RM_KN=["over","gloss","acc","drafts"], RM_TL=["pha","ana","fmea","fta","urra"];
 const RM_TOOL_NAV=["Clinical Hazards List","PHA","Risk analysis","System diagram & System Risk Analysis","dFMEA","pFMEA","uFMEA","sFMEA","FTA","URRA","CVSS v4.0 Calculator"];
 function rmToolCur(){ return RM_TOOLS.find(([n,,o])=>!o.href&&o.tab===rm.tab&&(o.wsType===undefined||o.wsType===rm.wsType)&&(o.anaSub===undefined||rm.tab!=="ana"||true))?.[0]||"PHA"; }
-function devSel(after){ return el("label",{class:"rField devSel"}, el("span",{},"Device type"), selectEl(Object.entries(DEVT).map(([k,v])=>[k,v.l]),rm.dev,v=>{ rm.dev=v; rm._save(); (after||renderRisk)(); },{"aria-label":"Device type"})); }
+function devSel(after){ return el("label",{class:"rField devSel"}, el("span",{},"Device type"), el("small",{class:"devHint"},"Start here: pick your device. The tools, examples and suggestions on this page adapt to it."), selectEl(Object.entries(DEVT).map(([k,v])=>[k,v.l]),rm.dev,v=>{ rm.dev=v; rm._save(); (after||renderRisk)(); },{"aria-label":"Device type"})); }
 function renderRisk(){
   rmScales(); const m=document.getElementById("main"); m.innerHTML="";
   const isTool=location.hash==="#rmtool";
@@ -10023,216 +10011,6 @@ function route(){
   if(id){ try{ if(navPinned()) pinScroll(); else window.scrollTo({top:document.getElementById('dnav').offsetTop, behavior:'auto'}); }catch(e){} }
 }
 
-/* ===== 4.3.0 Self-check: simulated observation sheet (on-device only) ===== */
-const SC_KEY="qah-selfcheck-v1";
-const SC_OPTS=["Always documented and reviewed","Done, but not always recorded","Informal: depends on the person","Not sure"];
-const SC_SHORT="Educational self-check based on your own answers. Not an FDA document, not affiliated with or endorsed by FDA, not a prediction of any inspection outcome, not legal or regulatory advice.";
-const SC_WM="SIMULATION. NOT AN FDA FORM 483";
-/* one situation per process; w = review priority when answers tie; o = observation templates for answers 1 (records), 2 (informal), 3 (not sure); fix = course id or Real Event topic tag */
-const SC_Q=[
- {k:"complaint",p:"Complaints and reporting",w:10,q:"A customer email says a device stopped working during use. At your site, how is it decided whether this is a complaint and whether it must be reported to a regulator?",
-  basis:"ISO 13485:2016 clauses 8.2.2 (Complaint handling) and 8.2.3 (Reporting to regulatory authorities); 21 CFR 803 (Medical Device Reporting)",fix:{crs:"complaint",re:"complaint"},
-  o:["Complaint files do not always show the reporting decision. Several files reviewed recorded the customer contact and the reply, but not who judged reportability, on what date, or why. Reporting deadlines could not be checked from the records.",
-     "There is no defined route for messages that may describe device problems. Each one is handled by whoever receives it, and sales, service and support use different rules. Decisions on complaint status and reporting could not be traced to a responsible person.",
-     "Staff could not say where the complaint and reporting procedure is kept or who owns it. When asked how a recent customer message about a failure was handled, no record could be located during the visit."]},
- {k:"capa",p:"Corrective and preventive action",w:9,q:"A problem keeps coming back. How does your site decide to open a CAPA, find the cause and check that the fix worked?",
-  basis:"ISO 13485:2016 clauses 8.4 (Analysis of data), 8.5.2 (Corrective action) and 8.5.3 (Preventive action)",fix:{crs:"capa",re:"capa"},
-  o:["CAPA records show actions but not always the investigation behind them. Some records were closed without a documented check that the action worked, and without evidence that it did not harm the device.",
-     "Whether a repeated problem becomes a CAPA depends on who notices it. Quality data such as returns, test failures and service reports are not reviewed together, so repeated problems were found by chance rather than by analysis.",
-     "No one could show how quality data are analysed or how a CAPA is started. The status of open CAPAs, and their age, could not be shown during the visit."]},
- {k:"nc",p:"Nonconforming product",w:8,q:"A part fails inspection on the line. What happens to it at your site?",
-  basis:"ISO 13485:2016 clause 8.3 (Control of nonconforming product)",fix:{crs:"nc",re:"nc"},
-  o:["Failed parts are segregated, but the decision on what to do with them is not always written down. Some records showed rework or use-as-is with no reason and no approval signature.",
-     "What happens to a failed part depends on the operator and the shift. Parts were seen in work areas with no status label, and some had been scrapped or reworked without any record.",
-     "Staff were unsure where nonconforming parts are held and who can release them. A hold area could not be identified during the visit."]},
- {k:"design",p:"Design and change control",w:9,q:"Engineering changes a component in a released device. How is the change reviewed before it is used?",
-  basis:"ISO 13485:2016 clauses 7.3.9 (Control of design and development changes) and 7.3.10 (Design and development files)",fix:{crs:"change",re:"design"},
-  o:["Design changes are approved, but the records do not always show the reason, the impact on the device, or what verification was done. For some changes the need for a new regulatory submission was not recorded.",
-     "Component changes are made by engineering and production without a set review. The effect on risk, verification, labels and regulatory status was not assessed for changes reviewed during the visit.",
-     "No one could show how a change to a released device is controlled. The design file for the device could not be located."]},
- {k:"supplier",p:"Purchasing and suppliers",w:7,q:"You start buying a critical part from a new supplier. How is the supplier approved and then monitored?",
-  basis:"ISO 13485:2016 clauses 7.4.1 (Purchasing process) and 7.4.3 (Verification of purchased product)",fix:{crs:"supplier",re:"supplier"},
-  o:["Suppliers are on an approved list, but the evaluation behind the approval is not always on file. Re-evaluation dates and supplier performance data were missing for some critical suppliers.",
-     "Suppliers are chosen by the buyer on price and delivery. There are no set criteria based on the risk of the part, and incoming checks vary from lot to lot.",
-     "Staff were unsure which suppliers are critical or how they are approved. An approved supplier list could not be shown during the visit."]},
- {k:"docs",p:"Documents and records",w:5,q:"An operator uses a work instruction at the bench. How sure are you that it is the current approved version?",
-  basis:"ISO 13485:2016 clauses 4.2.4 (Control of documents) and 4.2.5 (Control of records)",fix:{crs:"gdp",re:"trace"},
-  o:["Documents are approved, but obsolete copies were found at a workstation and some records had corrections that hid the original entry. Retention periods were not defined for all record types.",
-     "Copies of instructions are printed and kept by staff. There is no way to tell at the bench whether a copy is current, and handwritten changes were seen on controlled pages.",
-     "No one could show how documents are approved, issued and withdrawn. The current revision of a work instruction in use could not be confirmed."]},
- {k:"training",p:"Training and competence",w:5,q:"A new technician starts a task that affects product quality. How is their competence shown?",
-  basis:"ISO 13485:2016 clause 6.2 (Human resources)",fix:{crs:"gdp",re:"training"},
-  o:["Training is given, but records do not always show that the person was found competent, or that training was checked for effectiveness. Some records were signed after the person started the task.",
-     "New staff learn on the job from colleagues. Required training for each role is not defined, and no records exist for several people doing quality tasks.",
-     "Staff were unsure which training their role needs. Training records for people doing inspection could not be found during the visit."]},
- {k:"validation",p:"Production and process validation",w:8,q:"A process like sealing or moulding cannot be fully checked by testing every unit. How is it validated and kept in a validated state?",
-  basis:"ISO 13485:2016 clauses 7.5.6 (Validation of processes for production and service provision) and 7.5.7 (sterilization and sterile barrier systems, where relevant)",fix:{crs:null,re:"validation"},
-  o:["Validation reports exist, but some lack acceptance criteria, a rationale for the sample size, or the settings that were proven. Changes made since the validation were not assessed for revalidation.",
-     "Process settings are adjusted by experienced operators. The process was not validated, and production records do not show the settings used for each lot.",
-     "Staff could not say which processes need validation. A validation report for a sealing or moulding process could not be shown during the visit."]},
- {k:"labeling",p:"Labelling and packaging",w:6,q:"Labels are printed for a new lot. How is the right label checked before the lot is released?",
-  basis:"ISO 13485:2016 clause 7.5.1 (Control of production and service provision); 21 CFR 820.45 (Device labeling and packaging controls)",fix:{crs:null,re:"labeling"},
-  o:["Labels are checked, but the check is not always recorded in the lot record, and a copy of the label used is not kept. The person and date of the check could not be shown for some lots.",
-     "Label checks depend on the operator. Labels for different products are stored together, and there is no set step to confirm the right label, UDI and expiry date before release.",
-     "Staff were unsure who checks labels or where the check is recorded. The label used for a recent lot could not be confirmed."]},
- {k:"mgmt",p:"Management review",w:6,q:"How does top management review quality data such as complaints, audits and CAPAs, and decide actions?",
-  basis:"ISO 13485:2016 clauses 5.6.1 to 5.6.3 (Management review: general, input and output)",fix:{crs:"inspect",re:"mgmt"},
-  o:["Management reviews take place, but minutes do not always cover all required inputs or record decisions with owners and dates. Actions from the last review were not followed up.",
-     "Quality topics are discussed when problems arise. There is no planned review of the quality system, and decisions on resources are not recorded.",
-     "No one could show when the last management review took place or what it decided."]},
- {k:"audit",p:"Internal audit",w:5,q:"How are internal audits planned, done by people who do not audit their own work, and followed up?",
-  basis:"ISO 13485:2016 clause 8.2.4 (Internal audit)",fix:{crs:"inspect",re:"audit"},
-  o:["Audits are done, but the plan does not show how areas were chosen by risk, and some findings had no follow-up or closure evidence. One auditor audited their own area.",
-     "Audits are done when time allows. There is no audit schedule, auditor independence is not considered, and findings are not tracked.",
-     "Staff could not say when the last internal audit took place. An audit schedule or report could not be shown."]},
- {k:"calibration",p:"Monitoring and measuring equipment",w:6,q:"A gauge is used for final inspection. How do you know it is calibrated, and what happens if it is found out of tolerance?",
-  basis:"ISO 13485:2016 clause 7.6 (Control of monitoring and measuring equipment)",fix:{crs:null,re:"calibration"},
-  o:["Equipment is calibrated, but when a gauge was found out of tolerance, the effect on product already measured was not assessed or recorded.",
-     "Calibration depends on who remembers it. Several gauges in use had no calibration status label, and the accuracy needed for each measurement is not defined.",
-     "Staff were unsure how calibration status is shown or tracked. The calibration record of a gauge in use could not be found."]}];
-const SC_HEAD=[["Records do not always show the decision","Records incomplete"],["No defined way of working","Not established"],["Owner and evidence not known","Evidence not shown"]];
-const SC_STILL=["Show me the last three complaints and who decided whether each one was reportable.","Pick one closed CAPA: how did you check that the action worked?","Walk me through the last change to a released device, from request to release.","Show me the calibration status of the gauge used at final inspection."];
-function scLoad(){ try{ return JSON.parse(localStorage.getItem(SC_KEY)||"null"); }catch(e){ return null; } }
-function scSave(o){ try{ localStorage.setItem(SC_KEY,JSON.stringify(o)); }catch(e){} }
-function scObs(ans){ const G=[0,2,3,2.5]; return SC_Q.map((q,i)=>({q,i,a:ans[i],g:G[ans[i]]||0})).filter(x=>x.g>0).sort((x,y)=>y.g-x.g||y.q.w-x.q.w).slice(0,5)
-  .map((x,n)=>({n:n+1,k:x.q.k,p:x.q.p,head:x.q.p+": "+SC_HEAD[x.a-1][0].toLowerCase(),tag:SC_HEAD[x.a-1][1],text:x.q.o[x.a-1],basis:x.q.basis,fix:x.q.fix})); }
-function scFix(f){ closeModal();
-  if(f.re){ const c=scReCase(f.re); if(c){ location.hash="audit"; setTimeout(()=>audStart(audNewReal(c.id)),350); return; } }
-  if(f.crs&&typeof crsRun==="function"){ crsRun([f.crs]); return; } location.hash="#practice"; }
-function scReCase(tag){ const hits=AUD_REAL.filter(c=>(c.plan||[]).filter(k=>AUD_NODES[k]&&AUD_NODES[k].t===tag).length>=3); const done=id=>!!state["aud-"+id]; return hits.find(x=>!done(x.id))||hits[0]||null; }
-function selfCheck(){ const ans=[]; let i=0; const body=el("div",{class:"scBox"});
-  const step=()=>{ body.innerHTML=""; const q=SC_Q[i];
-    body.append(el("div",{class:"scProg"}, el("span",{},"Situation "+(i+1)+" of "+SC_Q.length), el("span",{class:"scBar"}, el("i",{style:"width:"+Math.round(i/SC_Q.length*100)+"%"}))),
-      el("div",{class:"scProc"},q.p), el("p",{class:"scQ"},q.q),
-      el("div",{class:"scOpts"}, ...SC_OPTS.map((t,j)=>el("button",{class:"scOpt",type:"button",onclick:()=>{ ans[i]=j; i++; if(i<SC_Q.length) step(); else done(); }},t))),
-      el("p",{class:"scNote"},"Answer about your own site. Nothing you choose leaves this device."),
-      i?el("button",{class:"reset scBack",type:"button",onclick:()=>{ i--; step(); }},"‹ Previous"):el("span"));
-    const f=body.querySelector(".scOpt"); if(f) setTimeout(()=>f.focus(),0); };
-  const done=()=>{ const r={d:Date.now(),a:ans.slice()}; scSave(r); try{ const ob=scObs(r.a); actAdd({m:"s",p:"mgmt",ok:SC_Q.length-ob.length,n:SC_Q.length,k:"selfcheck"}); }catch(e){} scSheet(r); };
-  body.append(el("p",{class:"scIntro"},"12 short situations about how your own site works. At the end you get a simulated observation sheet: up to 5 areas to review, each with its regulatory basis and a link to practise it. About 3 minutes."),
-    el("p",{class:"scDisc"},SC_SHORT),
-    el("div",{class:"mact"}, el("button",{class:"cta",type:"button",onclick:step},"Start the self-check")));
-  modal("Self-check: your observation sheet",body); }
-function scSheet(r){ const ob=scObs(r.a), when=dmy(r.d); const st=el("div",{class:"scStatus","aria-live":"polite"});
-  const list=ob.length?el("ol",{class:"scObsList"}, ...ob.map(o=>{ const c=o.fix.re?scReCase(o.fix.re):null; const crs=(typeof crsAll==="function"?crsAll():[]).find(x=>x.id===o.fix.crs);
-      return el("li",{class:"scObs"}, el("div",{class:"scObsH"}, el("b",{},"Observation "+o.n+". "+o.head), el("span",{class:"scTag"},o.tag)), el("p",{},o.text), el("p",{class:"scBasis"}, el("b",{},"Basis: "), o.basis),
-        el("div",{class:"scFix"}, el("span",{},"Fix it:"), crs?el("button",{class:"tab",type:"button",onclick:()=>scFix({crs:crs.id})},"Course: "+crs.title):null, c?el("button",{class:"tab",type:"button",onclick:()=>scFix({re:o.fix.re})},"Real Event: "+c.title):null)); }))
-    :el("div",{class:"scNone"}, el("b",{},"No areas flagged from your answers."), el("p",{},"An investigator would still ask:"), el("ul",{},...SC_STILL.map(t=>el("li",{},t))));
-  const body=el("div",{class:"scBox scSheetBox"},
-    el("div",{class:"scSheet"}, el("div",{class:"scWm","aria-hidden":"true"},SC_WM),
-      el("div",{class:"scSheetHead"}, el("div",{}, el("div",{class:"eyebrow"},"Simulated observation sheet"), el("h3",{},ob.length?ob.length+" area"+(ob.length>1?"s":"")+" to review":"No areas flagged")), el("small",{},"Self-check of "+when)),
-      list, el("p",{class:"scBasisNote"},"ISO 13485:2016 is incorporated by reference in the FDA QMSR (21 CFR 820). Clause numbers and titles only; wording is ours."), el("p",{class:"scDisc"},SC_SHORT), el("p",{class:"scDisc scFull"},DOC_DISC)),
-    el("div",{class:"mact scAct"}, el("button",{class:"cta",type:"button",onclick:()=>scImage(r,st)},"Save as image"), el("button",{class:"cta alt",type:"button",onclick:()=>saveFile("Qraft_self-check_"+when+".pdf",buildPdf(scPdfDoc(r)),st)},"Print / PDF"),
-      el("button",{class:"reset",type:"button",onclick:selfCheck},"Take it again")), st);
-  modal("Your simulated observation sheet",body); }
-function scPdfDoc(r){ const ob=scObs(r.a);
-  return {code:"SCK",title:"Simulated observation sheet",subtitle:"Educational self-check of "+dmy(r.d)+" based on the user's own answers ("+SC_Q.length+" situations)",watermark:SC_WM,
-    decision:{text:ob.length?ob.length+" area"+(ob.length>1?"s":"")+" to review":"No areas flagged",ok:!ob.length},
-    sections:(ob.length?ob.map(o=>({h:"Observation "+o.n+". "+o.head,rows:[[o.text],["Basis",o.basis]]})):[{h:"An investigator would still ask",rows:SC_STILL.map(t=>[t])}])
-      .concat([{h:"Your answers",rows:SC_Q.map((q,i)=>[q.p,SC_OPTS[r.a[i]]||"-"])},{h:"Notice",rows:[[SC_SHORT]]}])}; }
-function scImage(r,st){ const ob=scObs(r.a), W=1080, H=1350, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const g=cv.getContext("2d");
-  const F="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif", wrap=(t,x,y,mw,lh,font,col)=>{ g.font=font; g.fillStyle=col; const w=t.split(" "); let ln=""; for(const s of w){ const tt=ln?ln+" "+s:s; if(g.measureText(tt).width>mw&&ln){ g.fillText(ln,x,y); y+=lh; ln=s; } else ln=tt; } if(ln){ g.fillText(ln,x,y); y+=lh; } return y; };
-  g.fillStyle="#f6f8f4"; g.fillRect(0,0,W,H); g.fillStyle="#ffffff"; g.fillRect(60,60,W-120,H-120); g.strokeStyle="#c9d6c4"; g.lineWidth=3; g.strokeRect(60,60,W-120,H-120);
-  g.save(); g.translate(W/2,H/2); g.rotate(-Math.PI/5); g.font="bold 64px "+F; g.fillStyle="rgba(170,60,50,0.13)"; g.textAlign="center"; g.fillText(SC_WM,0,0); g.restore();
-  g.fillStyle="#2f6b3a"; g.font="600 30px "+F; g.fillText("QRAFT",110,140); g.fillStyle="#5d6b60"; g.font="24px "+F; g.fillText("Self-check of "+dmy(r.d),110,180);
-  let y=wrap("Simulated observation sheet",110,265,W-220,64,"bold 54px "+F,"#1d2a22"); y+=6;
-  y=wrap(ob.length?ob.length+" area"+(ob.length>1?"s":"")+" to review":"No areas flagged from the answers",110,y,W-220,46,"600 36px "+F,ob.length?"#9a3b2f":"#2f6b3a"); y+=24;
-  (ob.length?ob.map(o=>o.n+". "+o.head):SC_STILL.slice(0,3)).forEach(t=>{ g.fillStyle="#2f6b3a"; g.fillRect(110,y-26,8,34); y=wrap(t,140,y,W-260,40,"30px "+F,"#1d2a22")+20; });
-  y=Math.max(y+20,H-330); y=wrap(SC_SHORT,110,y,W-220,32,"24px "+F,"#3b463e")+8; wrap(DOC_DISC,110,y,W-220,30,"22px "+F,"#5d6b60");
-  g.fillStyle="#5d6b60"; g.font="22px "+F; g.fillText("Answers stay on the device. Only headings are shown.",110,H-95);
-  cv.toBlob(b=>{ if(b) saveFile("Qraft_self-check_"+dmy(r.d)+".png",b,st); },"image/png"); }
-function scBand(){ const r=scLoad(), n=r?scObs(r.a).length:null;
-  return el("button",{class:"scBand",type:"button",onclick:()=>r?scSheet(r):selfCheck()}, el("span",{class:"scIco","aria-hidden":"true",html:"<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4h6v3H9z\"/><path d=\"M8.5 12l1.5 1.5 3-3\"/><path d=\"M8.5 17h7\"/></svg>"}),
-    el("span",{}, el("b",{},"Self-check: your observation sheet"), el("small",{},r?"Last self-check "+dmy(r.d)+": "+(n?n+" area"+(n>1?"s":"")+" to review":"no areas flagged")+". Open it or take it again.":"12 situations about your own site, about 3 minutes. Ends with areas to review and links to practise them.")),
-    el("span",{class:"scGo"},r?"Open ›":"Start ›")); }
-function pdfWm(t,PW,PH){ const fs=32, w=t.length*fs*0.6, c=0.819, s=0.574, x=(PW-w*c)/2, y=(PH-w*s)/2; return `q 0.93 0.84 0.82 rg BT /F2 ${fs} Tf ${c} ${s} ${-s} ${c} ${x.toFixed(1)} ${y.toFixed(1)} Tm (${pdfTxt(t)}) Tj ET Q\n`; }
-
-/* ===== 4.4.0 Peer review card (synthetic examples only; own-text mode blocked until attorney review) ===== */
-const PR_LABEL="Synthetic example written by Qraft. Not from any real company.";
-const PR_RUB=[["clear","Clear"],["evidence","Evidence"],["scope","Scope"]];
-const PR_RUB_H={clear:"Is it specific and unambiguous?",evidence:"Is each claim backed by data or a record?",scope:"Does it cover everything affected, now and later?"};
-/* each example: s = sentences of a weak draft; m = Qraft's red-pen notes [sentence index, rubric, note, basis] */
-const PR_EX=[
- {id:"capa",t:"CAPA problem statement",p:"capa",s:["Operators did not follow the sealing procedure again.","Some seals were bad last month.","Root cause: human error.","Action: retrain all operators on the procedure.","The CAPA will be closed when the training is done."],
-  m:[[1,"evidence","How many seals, which lots, and which test showed the failure? State the data and where it came from.","ISO 13485:2016 clause 8.4 (Analysis of data)"],
-     [2,"clear","'Human error' describes what happened, not why. Show the investigation: what made the error possible?","ISO 13485:2016 clause 8.5.2 (Corrective action)"],
-     [4,"scope","Closure needs a check that the action worked, and a look at product already made with weak seals.","ISO 13485:2016 clauses 8.5.2 and 8.3"]]},
- {id:"complaint",t:"Complaint investigation summary",p:"capa",s:["The customer reported that the pump alarmed during an infusion.","The device was not returned, so no investigation was possible.","Similar complaints: none found.","Not reportable because no patient was injured.","Complaint closed."],
-  m:[[1,"evidence","An investigation is still possible without the unit: review the build record, service history, logs and similar events.","ISO 13485:2016 clause 8.2.2 (Complaint handling)"],
-     [2,"scope","Which search? State the period, the products and the complaint codes you checked.","ISO 13485:2016 clause 8.2.2"],
-     [3,"clear","For a malfunction, reportability also depends on whether a recurrence could cause serious injury, not only on what happened this time.","21 CFR 803.50(a)(2); ISO 13485:2016 clause 8.2.3"]]},
- {id:"ncr",t:"Nonconformance report",p:"capa",s:["Lot 117: twelve housings measured below the minimum wall thickness.","Disposition: use as is, the parts look fine.","Approved by the production supervisor.","No further action needed.","The supplier was not informed."],
-  m:[[1,"evidence","'Look fine' is not a justification. Use-as-is needs an engineering and risk assessment on record.","ISO 13485:2016 clause 8.3.2 (Actions in response to nonconforming product detected before delivery)"],
-     [2,"scope","Is the supervisor authorised to approve a concession? Check who may approve under your procedure.","ISO 13485:2016 clause 8.3.1 (General)"],
-     [4,"scope","Tell the supplier and check other lots from the same source; consider a supplier corrective action.","ISO 13485:2016 clause 7.4.1 (Purchasing process)"]]},
- {id:"change",t:"Design change justification",p:"design",s:["We are changing the adhesive supplier to reduce cost.","The new adhesive is equivalent to the old one.","No verification is needed because the data sheets are similar.","Labelling is not affected.","Regulatory impact: none."],
-  m:[[2,"evidence","Similar data sheets are not proof. Plan verification: bond strength, ageing and biocompatibility as relevant.","ISO 13485:2016 clause 7.3.9 (Control of design and development changes)"],
-     [3,"scope","Check the instructions, storage conditions and shelf life claims as well as the label itself.","ISO 13485:2016 clause 7.3.9"],
-     [4,"clear","Write down how you decided: which questions you asked and why no new submission is needed.","21 CFR 807.81(a)(3); ISO 13485:2016 clause 7.3.9"]]},
- {id:"audit",t:"Response to an internal audit finding",p:"mgmt",s:["Internal audit found three training records missing in assembly.","Root cause: the training coordinator was on leave.","Correction: the records were found and filed.","Corrective action: none needed, since the records now exist.","Finding closed."],
-  m:[[1,"clear","One absence explains this case, not the system. Why does filing depend on one person?","ISO 13485:2016 clause 8.5.2 (Corrective action)"],
-     [3,"scope","Filing the records is a correction. A corrective action is needed to stop it happening again.","ISO 13485:2016 clauses 8.2.4 and 8.5.2"],
-     [4,"evidence","Before closing, show you checked other areas for the same gap and that the fix worked.","ISO 13485:2016 clause 8.2.4 (Internal audit)"]]},
- {id:"deviation",t:"Planned deviation request",p:"prod",s:["Request to run the sealer at 175 °C instead of 165 °C for two weeks.","Reason: the line is behind schedule.","Risk: low.","The validation covers 160 to 170 °C.","Approved by the plant manager."],
-  m:[[2,"evidence","'Low' needs a basis: which hazards, which data, which risk file entry?","ISO 14971 (risk management) as applied through ISO 13485:2016 clause 7.1"],
-     [3,"clear","175 °C is outside the validated range. This is not a simple deviation: it needs validation data first.","ISO 13485:2016 clause 7.5.6 (Validation of processes)"],
-     [4,"scope","Quality must approve, and the plan must say how the lots made under the deviation will be released.","ISO 13485:2016 clauses 7.5.1 and 8.3"]]}];
-let PR={};
-function prBand(){ return el("button",{class:"scBand prBand",type:"button",onclick:()=>peerReview()},
-  el("span",{class:"scIco","aria-hidden":"true",html:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/><path d="M14 20h6"/></svg>'}),
-  el("span",{}, el("b",{},"Peer review card"), el("small",{},"Red-pen a weak draft (synthetic examples), compare with our notes, or pass the card to a colleague.")),
-  el("span",{class:"scGo"},"Open ›")); }
-function peerReview(){ const body=el("div",{class:"scBox prBox"});
-  const file=el("input",{type:"file",accept:".json,application/json",class:"srOnly",onchange:e=>prImport(e.target.files[0],st)}), st=el("div",{class:"scStatus","aria-live":"polite"});
-  body.append(el("p",{class:"scIntro"},"Pick a draft. Add three red-pen notes using three tests: Clear, Evidence and Scope. Then compare with Qraft's notes, or save the card and send it to a colleague."),
-    el("p",{class:"prLab"},PR_LABEL),
-    el("div",{class:"prPick"}, ...PR_EX.map(x=>el("button",{class:"scOpt",type:"button",onclick:()=>prOpen({v:1,ex:x.id,notes:[]})}, el("b",{},x.t), el("small",{},x.s[0])))),
-    el("div",{class:"mact"}, el("button",{class:"cta alt",type:"button",onclick:()=>file.click()},"Open a card from a colleague"), file), st,
-    el("p",{class:"scNote"},"Only Qraft's synthetic drafts can be reviewed here. Your own documents can't be pasted."));
-  modal("Peer review card",body); }
-function prClean(c){ if(!c||c.v!==1) return null; const x=PR_EX.find(e=>e.id===c.ex); if(!x) return null;
-  const notes=(Array.isArray(c.notes)?c.notes:[]).slice(0,12).map(n=>({s:Math.max(0,Math.min(x.s.length-1,+n.s|0)),r:PR_RUB.some(r=>r[0]===n.r)?n.r:"clear",t:String(n.t||"").slice(0,160),by:+n.by===2?2:1}));
-  return {v:1,ex:x.id,notes}; }
-function prImport(f,st){ if(!f) return; if(f.size>20000){ st.textContent="This file is too large to be a review card."; return; }
-  const rd=new FileReader(); rd.onload=()=>{ let c=null; try{ c=prClean(JSON.parse(rd.result)); }catch(e){} if(!c){ st.textContent="This file is not a Qraft peer review card."; return; } prOpen(c,true); }; rd.readAsText(f); }
-function prOpen(card,imported){ const x=PR_EX.find(e=>e.id===card.ex); const me=imported&&card.notes.some(n=>n.by===1)?2:1;
-  PR={card,x,me,sel:null,rub:null}; prDraw(); }
-function prMine(){ return PR.card.notes.filter(n=>n.by===PR.me); }
-function prDraw(){ const {x,card,me}=PR, mine=prMine(), full=mine.length>=3; const st=el("div",{class:"scStatus","aria-live":"polite"});
-  const draft=el("div",{class:"prDraft"}, el("div",{class:"prLab"},PR_LABEL), el("h3",{},x.t),
-    el("p",{class:"prText"}, ...x.s.map((s,i)=>{ const ns=card.notes.filter(n=>n.s===i); return el("span",{class:"prSent"+(PR.sel===i?" on":"")+(ns.length?" marked":""),role:"button",tabindex:"0","aria-pressed":PR.sel===i?"true":"false",
-      onclick:()=>{ if(full) return; PR.sel=i; prDraw(); },onkeydown:e=>{ if((e.key==="Enter"||e.key===" ")&&!full){ e.preventDefault(); PR.sel=i; prDraw(); } }}, el("sup",{},String(i+1)), s+" "); })));
-  const list=card.notes.length?el("ol",{class:"prNotes"}, ...card.notes.map(n=>el("li",{class:"prNote by"+n.by}, el("b",{},"Sentence "+(n.s+1)+" · "+PR_RUB.find(r=>r[0]===n.r)[1]), el("span",{class:"prBy"},n.by===me?"You":"Reviewer "+n.by), el("p",{},n.t)))):null;
-  let form=null;
-  if(!full){ const ta=el("textarea",{class:"prTa",maxlength:"160",rows:"2",placeholder:"Your note (up to 160 characters)"});
-    form=el("div",{class:"prForm"}, el("div",{class:"prStep"},"Note "+(mine.length+1)+" of 3: "+(PR.sel===null?"tap a sentence in the draft.":"sentence "+(PR.sel+1)+" selected.")),
-      el("div",{class:"prRub"}, ...PR_RUB.map(([k,l])=>el("button",{class:"tab"+(PR.rub===k?" on":""),type:"button","aria-pressed":PR.rub===k?"true":"false",title:PR_RUB_H[k],onclick:()=>{ PR.rub=k; prDraw(); }},l))),
-      PR.rub?el("small",{class:"prHint"},PR_RUB_H[PR.rub]):null, ta,
-      el("small",{class:"prHint"},"Write about the draft only. Don't enter names, company, device, patient or supplier details."),
-      el("div",{class:"mact"}, el("button",{class:"cta",type:"button",onclick:()=>{ const t=ta.value.trim(); if(PR.sel===null){ st.textContent="Tap a sentence first."; return; } if(!PR.rub){ st.textContent="Pick Clear, Evidence or Scope."; return; } if(t.length<5){ st.textContent="Write a short note."; return; }
-        card.notes.push({s:PR.sel,r:PR.rub,t,by:me}); PR.sel=null; PR.rub=null; if(prMine().length===3) prDone(); prDraw(); }},"Add note")), st); }
-  const acts=full?el("div",{class:"mact scAct"}, el("button",{class:"cta",type:"button",onclick:prCompare},"Compare with Qraft's notes"),
-    el("button",{class:"cta alt",type:"button",onclick:()=>prSave(st)},"Save card for a colleague"), el("button",{class:"cta alt",type:"button",onclick:()=>saveFile("Qraft_peer_review_"+x.id+".pdf",buildPdf(prPdfDoc()),st)},"PDF"),
-    el("button",{class:"reset",type:"button",onclick:peerReview},"Another draft"), st):null;
-  modal("Peer review card",el("div",{class:"scBox prBox"}, draft, form, list, acts)); }
-function prDone(){ try{ const f=prFound(); actAdd({m:"p",p:PR.x.p,ok:f,n:3,k:"peer-"+PR.x.id}); }catch(e){} }
-function prFound(){ const mine=prMine(); return PR.x.m.filter(m=>mine.some(n=>n.s===m[0])).length; }
-function prSave(st){ const blob=new Blob([JSON.stringify(PR.card)],{type:"application/json"}); saveFile("Qraft_peer_review_"+PR.x.id+".json",blob,st); }
-function prCompare(){ const mine=prMine(), f=prFound(), x=PR.x;
-  const body=el("div",{class:"scBox prBox"}, el("h3",{},"You marked "+f+" of 3 sentences Qraft would mark"),
-    el("ol",{class:"prNotes"}, ...x.m.map(([s,r,t,b])=>{ const hit=mine.find(n=>n.s===s); return el("li",{class:"prNote q"+(hit?" hit":"")},
-      el("b",{},"Sentence "+(s+1)+" · "+PR_RUB.find(z=>z[0]===r)[1]), el("span",{class:"prBy"},hit?(hit.r===r?"You found it, same test":"You found it, other test"):"Missed"),
-      el("p",{class:"prQuote"},"“"+x.s[s]+"”"), el("p",{},t), el("p",{class:"scBasis"},el("b",{},"Basis: "),b)); })),
-    el("p",{class:"scNote"},"Other notes can be just as valid. Clause numbers and titles only; wording is ours."),
-    el("div",{class:"mact"}, el("button",{class:"cta alt",type:"button",onclick:prDraw},"Back to the card"), el("button",{class:"reset",type:"button",onclick:peerReview},"Another draft")));
-  modal("Qraft's red-pen notes",body); }
-function prPdfDoc(){ const {x,card}=PR;
-  return {code:"PRC",title:"Peer review card: "+x.t,subtitle:PR_LABEL,
-    sections:[{h:"Draft",rows:x.s.map((s,i)=>[String(i+1),s])},
-      {h:"Review notes",rows:card.notes.length?card.notes.map(n=>["Reviewer "+n.by+" · sentence "+(n.s+1)+" · "+PR_RUB.find(r=>r[0]===n.r)[1],n.t]):[["No notes yet."]]},
-      {h:"Qraft's notes",rows:x.m.map(([s,r,t,b])=>["Sentence "+(s+1)+" · "+PR_RUB.find(z=>z[0]===r)[1],t+" Basis: "+b])},
-      {h:"Notice",rows:[["Synthetic training example. "+DOC_DISC]]}]}; }
-
 /* ---------- 3.4.0 content trim: 49 repeated dilemmas and 10 repeated questions removed (1001 dilemmas, 1505 questions); saved answers move to the new positions once ---------- */
 const TRIM_D=[["b13","Exclusion copied from old manual","The quality manual still excludes 7.5.3 "],["b5","Policy poster, no meaning","Operators can’t explain the quality poli"],["b6","Maintenance by production staff","Operators do minor maintenance without r"],["b7","Design change, no risk update","A design change was released without upd"],["b7","Design review without independent reviewer","Only the project team attended the desig"],["b8","Concession for an implant","Production requests a concession for an "],["b8","CAPA opened for everything","Every NC opens a CAPA; there are 400 ope"],["ch2","Culture survey shows fear","A survey shows staff fear reporting erro"],["ch3","Clinical disagrees with severity","Clinical says detachment is catastrophic"],["ch3","Risk control is a warning only","The only control for a hazard is an IFU "],["ch4","Verification on prototypes","Verification used hand-built prototypes,"],["ch4","Prototype used in verification","Verification used hand-built prototypes,"],["ch4","Change implemented before approval","A drawing change was used on the line be"],["ch4","Test method not validated","A key verification test method has no me"],["ch6","UDI missing in batch record","Batch records lack UDI."],["ch6","Gauge used out of calibration","A gauge was used two weeks past its cali"],["ch7","Real-time aging fails","Real-time aging at 2 years fails seal st"],["ch7","Shelf life extension request","Marketing wants to extend shelf life fro"],["ch8","Label adhesive fails","Labels peel off in storage."],["ch8","eIFU for professional users","You want to switch to electronic IFU in "],["ch9","Return device lost","Returned device lost in the warehouse."],["ch10","Investigator asks for complaint database export","FDA wants the full complaint database ea"],["ch10","483 observation disputed","You think an observation is wrong."],["ch10","Investigator photographs","The investigator wants to take photos of"],["ch10","Investigator requests translation","Records are in another language; investi"],["ch11","PMA annual report missing data","The PMA annual report omits a manufactur"],["ch11","Recall termination request","Recall effectiveness checks are at 85%."],["ch11","Supplemental MDR forgotten","New information obtained after an MDR wa"],["ch11","Event with death, cause unknown","A patient died; device role unclear."],["ch12","PMA annual report gap","The PMA annual report omitted two manufa"],["ch12","Breakthrough designation","Your device might qualify for Breakthrou"],["ch12","Cybersecurity documentation for 510(k)","Your connected device lacks an SBOM."],["ch12","Q-Sub timing","Team wants to submit a 510(k) without a "],["e1","Importer relabels","An importer adds its own label covering "],["e1","Distributor storage conditions","A distributor stores devices in an uncon"],["e1","QMS lacks regulatory strategy","Notified body finds no documented regula"],["e1","Proposal hype","Sales says the 2025 proposal removes PRR"],["e2","Rule 11 software","Your app gives treatment recommendations"],["e2","GSPR checklist copied","The GSPR checklist says “not applicable”"],["e2","Equivalence claim without contract","You claim equivalence to a competitor’s "],["e2","Basic UDI-DI groups","Team wants one Basic UDI-DI for differen"],["e3","PMCF plan says “literature only”","For a new Class III device, the PMCF pla"],["e3","PMCF exemption claimed","Team claims PMCF isn’t needed for a well"],["e3","SSCP not updated after PSUR","SSCP still states old complication rates"],["e3","PMCF survey design","PMCF uses a customer satisfaction survey"],["e4","Implant card missing","Implant cards were not supplied with a b"],["e4","New Basic UDI-DI needed?","A change in intended purpose of a device"],["e4","Symbols without glossary","EU label uses symbols without explanatio"],["e4","Data owner gap in EUDAMED","No one owns EUDAMED data updates."]], TRIM_Q=[["ch13","For a Class III device, what document sets device-specific conditions?"],["b0","Which statement about 'objective evidence' is correct?"],["b7","What does 7.3.8 transfer require?"],["ch10","Which FDA document form lists inspectional observations?"],["b8","Which data sources must 8.4 analysis include?"],["e3","What template does MDCG 2020-7 provide?"],["e2","Which MDR annex sets classification rules?"],["e3","A serious incident happens in another Member State than where the manufacturer sits. To which authority is it reported?"],["b6","Which clause covers buildings, process equipment and supporting services?"],["e4","Since when have UDI carriers been required on Class IIa and IIb labels?"]];
 let TRIM_MAP=null;
@@ -10253,6 +10031,7 @@ function trimState(o){ if(!o||o._trim1||!TRIM_MAP) return o; const n={};
     n[k]=v; });
   n._trim1=1; return n; }
 trimContent();
+try{ const sv=document.getElementById("spVer"); if(sv) sv.textContent="Ver. "+APPVER+" ("+APPDATE+")"; }catch(e){}
 window.addEventListener("hashchange",route);
 route();
 window.addEventListener("resize",()=>{ topBar(); });
