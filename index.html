@@ -2741,6 +2741,17 @@ html[data-home="true"] #navRow2 .navGroup:first-child{border-top:0}
 .pathCard{border:1px solid var(--q-line,#d5ded9); border-radius:14px; padding:16px 18px; margin:10px 0 8px; background:var(--card)}
 .pathHead{display:flex; justify-content:space-between; align-items:flex-start; gap:10px} .pathHead h3{margin:2px 0 8px; font-size:19px}
 .pathStreak{font-size:12.5px; font-weight:800; padding:3px 10px; border-radius:99px; background:rgba(192,138,30,.16); color:#8a5f10; white-space:nowrap}
+/* 4.14.0 motivation */
+.pathMeta{display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+.xpChip{font:inherit; font-size:12.5px; font-weight:800; padding:3px 10px; border-radius:99px; border:1px solid rgba(31,111,70,.35); background:rgba(31,111,70,.08); color:#1f6f46; cursor:pointer; white-space:nowrap; min-height:28px}
+.msXP{margin:4px 0 0; font-size:14px; color:var(--muted)} .msXP b{color:var(--ink,#1d2a24)} .msXP .linkBtn{font-size:13px}
+.xpHelp ul{margin:8px 0 10px 18px} .xpHelp li{margin:4px 0}
+.upNext{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin:14px 0 2px; padding:12px 14px; border:1px solid var(--line,#d8ddd9); border-left:4px solid #c08a1e; border-radius:10px; background:var(--paper,#fbfaf5)}
+.upNextT{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 220px} .upNextT small{font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#8a5f10} .upNextT b{font-size:15px} .upNextT span{font-size:13px; color:var(--muted)}
+.upNextGo{white-space:nowrap}
+.qzMode{display:inline-block; font-size:12px; font-weight:800; padding:2px 9px; border-radius:99px; background:rgba(192,138,30,.16); color:#8a5f10; margin-left:6px}
+html[data-theme="dark"] .upNext{background:rgba(255,255,255,.04)} html[data-theme="dark"] .xpChip,html[data-theme="dark"] .msXP b{color:#9fe0bb}
+@media (prefers-color-scheme:dark){ html:not([data-theme="light"]) .upNext{background:rgba(255,255,255,.04)} html:not([data-theme="light"]) .xpChip,html:not([data-theme="light"]) .msXP b{color:#9fe0bb} }
 .pathSteps{list-style:none; margin:0; padding:0; display:grid; gap:8px} .pathSteps li{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; opacity:.7}
 .pathSteps li.cur{opacity:1; background:rgba(31,138,76,.08); outline:1.5px solid rgba(31,138,76,.4)} .pathSteps li.done{opacity:.85}
 .pathDot{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13px; background:#e4e7e5; color:#445} .pathSteps li.done .pathDot{background:#1f8a4c; color:#fff} .pathSteps li.cur .pathDot{background:#fff; outline:2px solid #1f8a4c; color:#1f8a4c}
@@ -3127,7 +3138,7 @@ html body .c2Box{padding-bottom:0}
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.13.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.14.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -3381,6 +3392,7 @@ function fltBar(cfg){
   bar.append(btn("dev","Device type",fltDevName(DEVF),DEVF!=="all",popDev,FLT_DEV_SHORT[DEVF]||"Any","Device"), btn("top","Topic",cfg.q?cfg.q:"All topics",!!cfg.q,popTop,cfg.q?cfg.q:"All"));
   return bar; }
 function pickRandom(){
+  if(rnd.sess&&rnd.sess.only){ pickOnly(rnd.sess); return; } /* 4.14.0 Review my misses / Recall check */
   const pool=[];
   CH.forEach(c=>{ if(rnd.scope!=="all" && c.part!==rnd.scope) return; if(rnd.ch && c.id!==rnd.ch) return;
     c.qs.forEach((q,i)=>{ const k=c.id+"-"+i; if(!lvOk(q.lv)) return; if(rnd.q&&!tMatch(q.q+" "+q.o.join(" ")+" "+c.num+" "+c.title,rnd.q)) return; if(!devOk(q.q+" "+q.o.join(" ")+" "+c.title)) return; if((rnd.unanswered||QX.on) && state[k]!==undefined) return; /* 4.0.0 exam sets use unanswered questions only */ if(rnd.cur && rnd.cur[0]===c.id && rnd.cur[1]===i) return; pool.push([c.id,i]); }); });
@@ -3599,23 +3611,24 @@ function inspCountInc(){ try{ const v=localStorage.getItem(INSP_N_KEY); const n=
 const BADGE_CODE={supplier:"PC",complaint:"CM",capa:"CP",design:"DC",validation:"PP",nc:"NC",risk:"RM",docs:"DR",mgmt:"MR",field:"CR",sterility:"ST",labeling:"LU",calibration:"CE",software:"SW"};
 function badgeTopics(){ const T={}; Object.values(AUD_SCEN).forEach(S=>{ T[S.topic]=T[S.topic]||{k:S.topic,label:S.ttitle,done:false}; const r=state["aud-"+S.id]; if(r&&r.pass) T[S.topic].done=true; }); return Object.values(T); }
 function badgeCounts(){ const n=inspCount(); return BADGE_COUNTS.map(c=>({k:"n"+c,n:c,done:n>=c,have:Math.min(n,c)})); }
-function badgeSummary(){ const t=badgeTopics(), c=badgeCounts(); return {got:t.filter(x=>x.done).length+c.filter(x=>x.done).length,total:t.length+c.length}; }
+function badgeSummary(){ const t=badgeTopics(), c=badgeCounts(), k=badgeCourses(); return {got:t.filter(x=>x.done).length+c.filter(x=>x.done).length+k.filter(x=>x.done).length,total:t.length+c.length+k.length}; }
 function badgeSvg(txt,done,kind){ const col=kind==="n"?["#c08a1e","#f3d98a"]:["#1f8a4c","#bfe6cf"]; return '<svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><path d="M32 3 58 12v22c0 17-11 29-26 35C17 63 6 51 6 34V12z" fill="'+(done?col[1]:"#e4e7e5")+'" stroke="'+(done?col[0]:"#9aa5a0")+'" stroke-width="3"/><text x="32" y="43" text-anchor="middle" font-size="'+(String(txt).length>2?20:26)+'" font-weight="800" fill="'+(done?col[0]:"#8b9692")+'" font-family="system-ui,sans-serif">'+txt+'</text></svg>'; }
 let BDG_UID=0;
-function badgeSvg2(txt,done,tier){ const T={green:["#3a9a68","#1f6f46","#d9f1e2"],bronze:["#d08a4c","#8a5320","#f6e1cc"],silver:["#b8c2c9","#6f7c85","#eef2f4"],gold:["#e6c14d","#9a7410","#fbf0c6"]}[tier]||["#3a9a68","#1f6f46","#d9f1e2"], id="bg"+(++BDG_UID);
+function badgeSvg2(txt,done,tier){ const T={ink:["#3d6f8e","#1f425a","#dbe9f2"],green:["#3a9a68","#1f6f46","#d9f1e2"],bronze:["#d08a4c","#8a5320","#f6e1cc"],silver:["#b8c2c9","#6f7c85","#eef2f4"],gold:["#e6c14d","#9a7410","#fbf0c6"]}[tier]||["#3a9a68","#1f6f46","#d9f1e2"], id="bg"+(++BDG_UID);
   const g=done?T:["#dfe4e1","#a5afa9","#f3f5f4"], tc=done?"#fff":"#8a948f";
   return '<svg viewBox="0 0 64 72" width="64" height="72" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[1]+'"/></linearGradient></defs><path d="M32 3 58 12v22c0 17-11 29-26 35C17 63 6 51 6 34V12z" fill="url(#'+id+')" stroke="'+g[1]+'" stroke-width="2"/><path d="M32 9 52 16v18c0 13-8 23-20 28C20 57 12 47 12 34V16z" fill="none" stroke="'+g[2]+'" stroke-opacity=".7" stroke-width="1.5"/><text x="32" y="'+(String(txt).length>2?42:44)+'" text-anchor="middle" font-size="'+(String(txt).length>2?19:23)+'" font-weight="800" fill="'+tc+'" font-family="system-ui,sans-serif">'+txt+'</text></svg>'; }
 function badgeItems(){ const T=badgeTopics().map(t=>{ const sc=Object.values(AUD_SCEN).filter(S=>S.topic===t.k).map(S=>state["aud-"+S.id]).filter(Boolean), best=sc.length?Math.max(...sc.map(r=>r.pct)):null;
     return {k:t.k,kind:"t",label:t.label,code:BADGE_CODE[t.k]||t.label.slice(0,2).toUpperCase(),done:t.done,tier:"green",frac:t.done?1:(best===null?0:Math.min(0.99,best/80)),hint:t.done?"Earned":(best===null?"Pass a topic inspection at 80%":"Best "+best+"% \u00b7 pass at 80%")}; });
   const n=inspCount(), C=badgeCounts().map(c=>({k:c.k,kind:"n",label:c.n+(c.n===1?" inspection":" inspections"),code:String(c.n),done:c.done,tier:c.n<=5?"bronze":c.n<=20?"silver":"gold",frac:c.done?1:Math.min(0.99,c.have/c.n),hint:c.done?"Earned":c.have+" of "+c.n+" completed"}));
-  return [...C,...T]; }
+  return [...C,...T,...badgeCourses()]; }
 function openBadges(){ const items=badgeItems(), sm=badgeSummary(), box=el("div",{class:"bdgBox"}); let seen=[]; try{ seen=JSON.parse(localStorage.getItem("qah-bdgseen-v1")||"[]")||[]; }catch(e){}
   const pct=Math.round(sm.got/sm.total*100);
-  box.append(el("div",{class:"bdgHead"}, el("div",{class:"bdgRing",style:"--p:"+pct},el("b",{},sm.got),el("small",{},"of "+sm.total)), el("div",{}, el("h4",{},sm.got===sm.total?"Collection complete":"Keep collecting"), el("p",{},"Pass topic inspections at 80% and complete inspections to earn badges."))));
+  box.append(el("div",{class:"bdgHead"}, el("div",{class:"bdgRing",style:"--p:"+pct},el("b",{},sm.got),el("small",{},"of "+sm.total)), el("div",{}, el("h4",{},sm.got===sm.total?"Collection complete":"Keep collecting"), el("p",{},"Complete inspections and training courses, and pass topic inspections at 80%, to earn badges."))));
   const near=items.filter(x=>!x.done&&x.frac>0).sort((a,b)=>b.frac-a.frac).slice(0,3);
   if(near.length){ box.append(el("h4",{class:"profH"},"Closest to earning"), el("div",{class:"bdgNear"}, ...near.map(x=>el("div",{class:"bdgNearI"}, el("span",{html:badgeSvg2(x.code,false,x.tier)}), el("div",{}, el("b",{},x.label), el("div",{class:"bdgBar"},el("i",{style:"width:"+Math.round(x.frac*100)+"%"})), el("small",{},x.hint)))))); }
   const tile=x=>{ const isNew=x.done&&!seen.includes(x.k); return el("div",{class:"bdg"+(x.done?" on":"")+(isNew?" new":""),title:x.hint}, el("span",{class:"bdgArt",html:badgeSvg2(x.code,x.done,x.tier)}), el("b",{},x.label), x.done?el("small",{},"Earned"):el("div",{class:"bdgBar"},el("i",{style:"width:"+Math.round(x.frac*100)+"%"})), x.done?"":el("small",{},x.hint)); };
   box.append(el("h4",{class:"profH"},"Inspections completed"), el("div",{class:"bdgGrid"}, ...items.filter(x=>x.kind==="n").map(tile)));
+  box.append(el("h4",{class:"profH"},"Training courses"), el("div",{class:"bdgGrid"}, ...items.filter(x=>x.kind==="c").map(tile)));
   box.append(el("h4",{class:"profH"},"QMS topics"), el("div",{class:"bdgGrid"}, ...items.filter(x=>x.kind==="t").map(tile)));
   try{ localStorage.setItem("qah-bdgseen-v1",JSON.stringify(items.filter(x=>x.done).map(x=>x.k))); }catch(e){}
   modal("Badges",box); }
@@ -3682,9 +3695,9 @@ function celebrate(title,msg,go){ try{ const old=document.getElementById("celeTo
   const t=el("div",{id:"celeToast",class:"celeToast",role:"status","aria-live":"polite"}, el("span",{class:"celeStar","aria-hidden":"true"},"\u2605"), el("div",{class:"celeTxt"}, el("b",{},title), el("small",{},msg||"")),
     go?el("button",{class:"celeGo",type:"button",onclick:()=>{ t.remove(); go.fn(); }},go.label):"", el("button",{class:"celeX",type:"button","aria-label":"Dismiss",onclick:()=>t.remove()},"\u00d7"));
   document.body.append(t); setTimeout(()=>{ t.classList.add("on"); },20); setTimeout(()=>{ if(t.isConnected){ t.classList.remove("on"); setTimeout(()=>t.remove(),400); } },6500); }catch(e){} }
-function badgeCheck(silent){ try{ const now=[...badgeTopics().filter(x=>x.done).map(x=>x.k),...badgeCounts().filter(x=>x.done).map(x=>x.k)]; let old=null; try{ old=JSON.parse(localStorage.getItem(BDG_KEY)||"null"); }catch(e){}
+function badgeCheck(silent){ try{ const now=[...badgeTopics().filter(x=>x.done).map(x=>x.k),...badgeCounts().filter(x=>x.done).map(x=>x.k),...badgeCourses().filter(x=>x.done).map(x=>x.k)]; let old=null; try{ old=JSON.parse(localStorage.getItem(BDG_KEY)||"null"); }catch(e){}
   localStorage.setItem(BDG_KEY,JSON.stringify(now)); if(old===null||silent) return; const nu=now.filter(k=>!old.includes(k)); if(!nu.length) return;
-  const k=nu[0], isN=/^n\d+$/.test(k), lab=isN?(k.slice(1)+" inspections completed"):((badgeTopics().find(x=>x.k===k)||{}).label||k);
+  const k=nu[0], isN=/^n\d+$/.test(k), lab=isN?(k.slice(1)+" inspections completed"):(([...badgeTopics(),...badgeCourses()].find(x=>x.k===k)||{}).label||k);
   celebrate("Badge earned: "+lab,"Open your badges to see them all.",{label:"See badges",fn:openBadges}); }catch(e){} }
 function streakDays(){ try{ const A=actGet(), days=new Set(A.map(e=>new Date(e.t).toDateString())); let n=0, d=new Date(); if(!days.has(d.toDateString())) d=new Date(Date.now()-864e5); while(days.has(d.toDateString())){ n++; d=new Date(d.getTime()-864e5); } return n; }catch(e){ return 0; } }
 function pathSteps(){ const p=pathGet(), A=actGet(), nq=A.filter(e=>e.m==="q").length, nd=A.filter(e=>e.m==="d").length;
@@ -3693,7 +3706,7 @@ function pathSteps(){ const p=pathGet(), A=actGet(), nq=A.filter(e=>e.m==="q").l
    {k:"dil",t:"Finish a set of 5 dilemmas",done:!!p.dil||nd>=5,go:()=>{ dsel.mode="set"; dsel.set=null; location.hash="#dilemmas"; },lab:"Start dilemmas"},
    {k:"insp",t:"Complete your first inspection",done:inspCount()>0,go:audStartSuggested,lab:"Start the suggested inspection"}]; }
 function pathCard(mini){ const S=pathSteps(), cur=S.findIndex(x=>!x.done), box=el("section",{class:"pathCard noX"+(mini?" pathMini":"")}), st=streakDays();
-  box.append(el("div",{class:"pathHead"}, el("div",{}, el("div",{class:"eyebrow"},"Your path"), el("h3",{},cur<0?"Path complete. Well done.":"Four steps to get going")), st>=2?el("span",{class:"pathStreak",title:"Days in a row with practice"},st+"-day streak"):""));
+  box.append(el("div",{class:"pathHead"}, el("div",{}, el("div",{class:"eyebrow"},"Your path"), el("h3",{},cur<0?"Path complete. Well done.":"Four steps to get going")), pathMeta(st)));
   const ol=el("ol",{class:"pathSteps"}); S.forEach((x,i)=>ol.append(el("li",{class:(x.done?"done":i===cur?"cur":"")}, el("span",{class:"pathDot","aria-hidden":"true"},x.done?"\u2713":String(i+1)), el("span",{class:"pathT"},x.t), x.k==="try"&&!x.done?el("small",{},x.prog):"", i===cur?el("button",{class:"cta pathGo",type:"button",onclick:()=>{ if(mini) closeModal(); x.go(); }},x.lab):""))); box.append(ol);
   if(cur<0&&!mini){ box.append(el("p",{class:"src"},"Advanced path: explore more when you are ready."), el("div",{class:"pathAdv"}, ...[["Read the chapters","#explore"],["Download templates","#daily"],["Risk tools","#risk"],["Statistical tools","#stats"],["Regulatory timeline","#dates"]].map(([t,h])=>el("a",{class:"pathChip",href:h},t)))); }
   if(cur<0&&mini) box.append(el("a",{class:"pathChip",href:"#explore"},"Explore more: chapters, templates, risk and statistical tools"));
@@ -3718,15 +3731,17 @@ function homeStart(){ const box=el("div",{class:"hStart"}, el("b",{class:"hStart
 function renderRandom(){
   const m=document.getElementById("main"); m.innerHTML="";
   if(!rnd.sess) rnd.sess={keys:[],right:0,show:false}; const S=rnd.sess; if(!S.keys.length) S.exam=!!QX.on; const exam=!!S.exam; /* 4.0.0 a set keeps the mode it started in */
+  const QZ_N=S.only?Math.max(1,Math.min(10,S.only.length)):10, MODE=S.only?(S.mode==="recall"?"Recall check":"Review my misses"):""; /* 4.14.0 */
   m.append(el("section",{class:"chHead rand withRing"},
     el("div",{class:"hTxt"}, el("div",{class:"eyebrow"},"Practice · Quick Quiz"),
-    el("h2",{},"Quick Quiz: 10 questions"),
-    el("p",{},exam?"Exam mode: no feedback until the end, then your score and a review.":"Questions from every chapter, 10 at a time. You see the right answer and why after each one, and your score at the end.")), moduleRing("train")));
+    el("h2",{},MODE?MODE+": "+QZ_N+(QZ_N===1?" question":" questions"):"Quick Quiz: 10 questions"),
+    el("p",{},MODE?(S.mode==="recall"?"Questions you first answered 2, 7 or 30 days ago. Answer them again; the score shows what stuck.":"The questions you answered wrong, asked again. A right answer now replaces the miss."):exam?"Exam mode: no feedback until the end, then your score and a review.":"Questions from every chapter, 10 at a time. You see the right answer and why after each one, and your score at the end.")), moduleRing("train")));
   const ctl=el("div",{class:"randCtl stickyCtl"});
   [["all","All"],["basics","ISO 13485"],["qms","QMSR"],["fda","FDA"],["eu","EU MDR"]].forEach(([k,l])=>ctl.append(el("button",{class:"tab",type:"button","aria-pressed":String(rnd.scope===k),onclick:()=>{ rnd.scope=k; rnd.ch=""; rnd.cur=null; pickRandom(); renderRandom(); }},l)));
   const un=el("label",{class:"unl"}, el("input",{type:"checkbox",id:"unans"}), " Unanswered only");
   const exl=el("label",{class:"unl exl",title:"Feedback only at the end of the set"}, el("input",{type:"checkbox",id:"examMode"}), " Exam mode"); { const ec=exl.querySelector("input"); ec.checked=!!QX.on; ec.disabled=S.keys.length>0&&!S.show; ec.addEventListener("change",()=>{ QX.on=ec.checked; try{ localStorage.setItem("qah-exam-v1",ec.checked?"1":"0"); }catch(e){} rnd.cur=null; pickRandom(); renderRandom(); }); }
   const rqPool=q=>CH.filter(c=>(rnd.scope==="all"||c.part===rnd.scope)&&(!rnd.ch||c.id===rnd.ch)).flatMap(c=>c.qs.map(x=>({lv:x.lv,t:x.q+" "+x.o.join(" ")+" "+c.title,s:x.q+" "+x.o.join(" ")+" "+c.num+" "+c.title})).filter(x=>tMatch(x.s,q)));
+  { const nm=missKeys().length; if(nm&&!S.only&&!S.keys.length) m.querySelector(".hTxt").append(el("button",{class:"linkBtn missBtn",type:"button",onclick:startMisses},"Review my misses ("+nm+")")); }
   m.querySelector(".hTxt").append(fltBar({pool:rqPool,q:rnd.q,setQ:v=>{ rnd.q=v; },onChange:()=>{ rnd.cur=null; pickRandom(); renderRandom(); }}));
   ctl.append(un, rnd.ch?chapterChip(rnd.ch,()=>{ rnd.ch=""; rnd.cur=null; pickRandom(); renderRandom(); }):"");
   m.append(ctl);
@@ -3734,8 +3749,8 @@ function renderRandom(){
   const restart=()=>{ rnd.sess={keys:[],right:0,show:false}; rnd.cur=null; pickRandom(); renderRandom(); window.scrollTo({top:0}); };
   if(S.show){ const pct=Math.round(S.right/QZ_N*100);
     m.append(el("div",{class:"card qzRes"}, el("span",{class:"qzRing",html:ringSvg(pct,100,110)}),
-      el("div",{}, el("h3",{},(pathSet("quiz")&&celeOnce("quiz1","Quiz set complete","Your first set of 10. Next: dilemmas.",{label:"Try dilemmas",fn:()=>{ dsel.mode="set"; dsel.set=null; location.hash="#dilemmas"; }}),S.right)+" of "+QZ_N+" correct"), el("p",{},pct>=80?"Excellent. You are ready for harder levels.":pct>=60?"Good. Read the explanations of the ones you missed.":"Worth another round: the explanations show where to look."),
-        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:restart},"Start another 10"), el("a",{class:"cta alt",href:"#dilemmas",onclick:()=>{ dsel.mode="set"; dsel.set=null; }},"Try a dilemma set")))));
+      el("div",{}, el("h3",{},(!S.only&&pathSet("quiz")&&celeOnce("quiz1","Quiz set complete","Your first set of 10. Next: dilemmas.",{label:"Try dilemmas",fn:()=>{ dsel.mode="set"; dsel.set=null; location.hash="#dilemmas"; }}),S.right)+" of "+QZ_N+" correct"), el("p",{},pct>=80?"Excellent. You are ready for harder levels.":pct>=60?"Good. Read the explanations of the ones you missed.":"Worth another round: the explanations show where to look."),
+        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:restart},"Start another 10"), el("a",{class:"cta alt",href:"#dilemmas",onclick:()=>{ dsel.mode="set"; dsel.set=null; }},"Try a dilemma set")), upNext(S.mode||"quiz"))));
     if(exam) m.append(qzReview(S));
     return; }
   if(!rnd.cur) pickRandom();
@@ -3809,7 +3824,7 @@ function renderDilemmas(){
   if(T.show){ const match=items.filter(x=>state[key(x)]===dilRec(x.c.dils[x.di])).length;
     m.append(el("div",{class:"card qzRes"}, el("span",{class:"qzRing",html:ringSvg(Math.round(match/N*100),100,110)}),
       el("div",{}, el("h3",{},(pathSet("dil")&&celeOnce("dil1","Dilemmas done","Your first set of 5. Next: your first inspection.",{label:"Start the suggested inspection",fn:audStartSuggested}),match)+" of "+N+" matched the recommended path"), el("p",{},"Dilemmas have more than one defensible answer; the analysis shows the likely outcome of each choice."),
-        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ dsel.set=null; renderDilemmas(); window.scrollTo({top:0}); }},"Next 5 dilemmas"), el("button",{class:"cta alt",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all "+list.length)))));
+        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ dsel.set=null; renderDilemmas(); window.scrollTo({top:0}); }},"Next 5 dilemmas"), el("button",{class:"cta alt",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all "+list.length)), upNext("dil"))));
     return; }
   if(T.k>=N) T.k=N-1; const {c,di}=items[T.k];
   const dots=el("span",{class:"qzDots","aria-hidden":"true"}); items.forEach((x,i)=>dots.append(el("i",{class:(state[key(x)]!==undefined?"ok":"")+(i===T.k?" on":"")})));
@@ -4949,7 +4964,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.13.0", APPDATE="05-DEC-2026";
+const APPVER="4.14.0", APPDATE="05-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Important", "This application is intended for training simulation purposes only. It is provided without warranty. Results from its tools require human review, verification and approval. Not legal or regulatory advice. Not an official FDA, EC or ISO document. No affiliation with FDA, the European Commission or ISO. Always check the linked official source before citing anything in a formal regulatory or customer response."]];
@@ -5454,7 +5469,7 @@ function recheckItems(){ const L=[], now=Date.now(), DAY=864e5;
   return L.sort((a,b)=>a.d-b.d).slice(0,3); }
 function renderMyStats(){ const m=document.getElementById("main"); m.innerHTML=""; const p=profGet(), v=visitTouch(), S=procScores(), A=actGet(), DAY=864e5;
   const mk=p.market?({us:"US",eu:"EU",both:"US + EU",other:"Other markets"})[p.market]:null, lv=({"3":"Beginner","4":"Proficient","all":"Expert"})[profLevel(p)];
-  const head=el("div",{class:"msHead"}, el("div",{class:"qKick"},["My statistics",p.done?lv:null,mk].filter(Boolean).join(" · ")), el("h2",{class:"msH"},p.nick?"Welcome back, "+p.nick:"Your statistics"), el("p",{class:"msSub"},v.prev?"Last visit "+dmy(v.prev):"First visit today"));
+  const head=el("div",{class:"msHead"}, el("div",{class:"qKick"},["My statistics",p.done?lv:null,mk].filter(Boolean).join(" · ")), el("h2",{class:"msH"},p.nick?"Welcome back, "+p.nick:"Your statistics"), el("p",{class:"msSub"},v.prev?"Last visit "+dmy(v.prev):"First visit today"), xpLine());
   const head2=el("div",{class:"msProf"}, el("span",{class:"msAv","aria-hidden":"true"},profInitial(p)||"\u2022"), head);
   const scored=S.filter(x=>x.score!==null).sort((a,b)=>a.score-b.score);
   const SV={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg>',user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
@@ -5478,7 +5493,7 @@ function renderMyStats(){ const m=document.getElementById("main"); m.innerHTML="
   const days=new Set(A.filter(e=>Date.now()-e.t<7*DAY).map(e=>new Date(e.t).toDateString())), strip=el("div",{class:"msDays","aria-hidden":"true"});
   for(let i=6;i>=0;i--){ const d=new Date(Date.now()-i*DAY); strip.append(el("span",{class:days.has(d.toDateString())?"on":""},"MTWTFSS"[(d.getDay()+6)%7])); }
   const wk=A.filter(e=>Date.now()-e.t<7*DAY&&e.m!=="c").length;
-  const act=el("div",{class:"msCol"}, el("div",{class:"qSec"},el("h2",{},"Activity")), el("p",{class:"msBig"},"Active "+days.size+" of the last 7 days"), strip, el("p",{class:"src"},wk+" answers this week. A rolling count. A missed day does not reset anything."));
+  const act=el("div",{class:"msCol"}, el("div",{class:"qSec"},el("h2",{},"Activity")), el("p",{class:"msBig"},"Active "+days.size+" of the last 7 days"), strip, el("p",{class:"src"},wk+" answers this week. A rolling count of the last 7 days."));
   const RC=recheckItems(), ol=el("ol",{class:"msRc"}); RC.forEach(x=>ol.append(el("li",{}, el("button",{class:"linkBtn",type:"button",onclick:x.go},x.txt))));
   const rc=el("div",{class:"msCol"}, el("div",{class:"qSec"},el("h2",{},"Due for re-check")), RC.length?ol:el("p",{class:"src"},"Nothing due. Missed inspection answers and quiz questions come back here after 3 days."));
   m.append(el("section",{class:"msTwo"}, act, rc));
@@ -6024,7 +6039,7 @@ function openCourse2(C,after){
       if(picked!==undefined){ fb.classList.add(picked===0?"ok":"no"); fb.append(el("b",{},picked===0?"Correct! ":"Not quite. "), Q.why); }
       stage.append(el("div",{class:"gdpQhead"}, el("span",{class:"gdpCount"},"Question "+(S.qi+1)+" of "+C.quiz.length), qb), el("h3",{class:"gdpQ"},Q.q), opts, fb);
       next.disabled=picked===undefined; next.textContent=S.qi<C.quiz.length-1?"Next question ›":"See my result ›"; }
-    if(k==="done"){ const sc=C.quiz.reduce((s,q,j)=>s+(S.ans[j]===0?1:0),0), pct=Math.round(sc/C.quiz.length*100); crsSave(C.id,C.quiz.length); keep(null); /* completion only (owner rulings 29-NOV and 5-DEC-2026): the score is shown, not recorded */
+    if(k==="done"){ const sc=C.quiz.reduce((s,q,j)=>s+(S.ans[j]===0?1:0),0), pct=Math.round(sc/C.quiz.length*100); crsSave(C.id,C.quiz.length); keep(null); setTimeout(()=>{ try{ badgeCheck(); }catch(e){} },1500); /* completion only (owner rulings 29-NOV and 5-DEC-2026): the score is shown, not recorded */
       const ring=`<svg viewBox="0 0 120 120" class="gdpRing"><circle cx="60" cy="60" r="50" fill="none" stroke="#e3e0d2" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${pct>=80?"#2b8a5a":pct>=60?"#c08a1e":"#c0392b"}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(pct/100*314.16).toFixed(1)} 314.16" transform="rotate(-90 60 60)" class="gdpArc"/><text x="60" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">${sc}/${C.quiz.length}</text></svg>`;
       stage.append(el("div",{class:"gdpDone c2Done"}, el("div",{class:"c2DoneArt"}, crs2Art(PL.done,false), el("div",{html:ring})),
           el("div",{}, el("div",{class:"c2Congrats",role:"status"}, el("span",{class:"c2Star","aria-hidden":"true"},"★"), el("div",{}, el("h3",{class:"gdpH"},"Congratulations! Course completed: "+C.title), el("p",{},"Your check result: "+sc+" of "+C.quiz.length+". "+(pct>=80?"Well done.":pct>=60?"Good start; review what you missed.":"Go through the examples again.")+" Only your completion is saved, not the score."))),
@@ -6032,6 +6047,7 @@ function openCourse2(C,after){
         PL.use?el("div",{class:"c2Use"}, el("b",{},"Use it now"), el("div",{class:"c2UseB"},
           el("button",{class:"cta alt",type:"button",onclick:()=>{ closeModal(); rnd.q=PL.use.q; rnd.sess=null; rnd.cur=null; if(location.hash==="#random") renderRandom(); else location.hash="#random"; }},"Practise "+(PL.use.lab||PL.use.q)+" questions"),
           (()=>{ try{ return AUD_REAL.find(x=>x.id===PL.use.re); }catch(e){ return null; } })()?el("button",{class:"cta alt",type:"button",onclick:()=>{ closeModal(); location.hash="#audit"; setTimeout(()=>{ try{ audStart(audNewReal(PL.use.re)); }catch(e){} },120); }},"Try the Real Event "+PL.use.re):"")):"",
+        after&&!after.last?"":upNext("course"),
         el("div",{class:"gdpSrc"}, el("b",{},"Sources"), ...C.src.map(([t,u])=>el("a",{href:u,target:"_blank",rel:"noopener"},t)), el("small",{},"Paraphrased summary for training. Standards are referenced by clause number only. "+DOC_DISC)),
         el("div",{class:"gdpAgain"}, el("button",{class:"linkBtn",type:"button",onclick:()=>{ crs2Hush(); S.ans=[]; S.qi=0; S.ord=C.quiz.map(()=>shuf([0,1,2,3])); S.i=STEPS.indexOf("quiz"); draw(); }},"Retake the check"), el("button",{class:"linkBtn",type:"button",onclick:()=>{ crs2Hush(); Object.assign(S,{ans:[],qi:0,n:0,w:0,e:0,r:0,ruled:-1,pk:{},oSh:null,oPick:[],oDone:false}); go(0); }},"Start over")));
       say("Congratulations! You completed the course. Your check result is "+sc+" out of "+C.quiz.length+".",null,500);
@@ -6340,7 +6356,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"05-DEC-2026","from":"12-NOV-2026","commits":487,"sessions":37,"hours":103.8,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",7.3]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.5,1]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"05-DEC-2026","from":"12-NOV-2026","commits":489,"sessions":37,"hours":104.0,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",7.5]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -6909,7 +6925,8 @@ function dayPool(){ const P=[], done=id=>!!state["aud-"+id], seed=Number(dayIso(
   CH.forEach(c=>P.push({k:"ch-"+c.id,type:"read",w:0.4,lab:"Read",title:c.title,desc:c.sub||"Read the chapter's best practices and takeaways.",meta:["Explore","Chapter","about 10 min"],go:()=>{ location.hash=c.id; }}));
   Object.entries(SQF).forEach(([id,f])=>P.push({k:id,type:"form",w:0.3,lab:"QMS Forms",title:"Practice a form: "+f.t.replace(/\s+Template$/,""),desc:"Open the filled sample, then try your own version step by step.",meta:["Tools","Form","about 10 min"],go:()=>{ location.hash=id; }}));
   [["sampling","Find a sample size","Lot acceptance (AQL) or design verification: try one of your own cases."],["bstats","Run a capability check","Paste a data set and get Cpk, normality and a histogram."],["rmtools","Draft a risk analysis","Open a PHA or FMEA worksheet and start from a sample."],["cvss","Score a vulnerability","Rate a device cybersecurity issue with CVSS v4.0."],["impact","Assess a change","Is a new 510(k) or an EU significant change needed? Walk through the assessment."]].forEach(([r,t,d])=>P.push({k:r,type:"tool",w:0.8,lab:"Tool",title:t,desc:d,meta:["Tools","Hands-on","about 10 min"],go:()=>{ location.hash=r; }}));
-  (typeof crsAll==="function"?crsAll():[]).forEach(c=>{ const done=c.best!==undefined; P.push({k:"crs-"+c.id,type:"gdp",w:done?1:4,lab:"Training",title:(c.n?"Course "+c.n+": ":"")+c.title,desc:c.sub,meta:["Training course",c.total+" questions","about "+c.mins+" min"],done,why:done?"":"A short course you haven't taken yet.",go:()=>{ location.hash="gdp"; setTimeout(()=>{ try{ crsRun([c.id]); }catch(e){} },400); }}); });
+  (typeof crsAll==="function"?crsAll():[]).forEach(c=>{ const done=c.best!==undefined; P.push({k:"crs-"+c.id,type:"gdp",w:done?1:4,lab:"Training",title:"Course: "+c.title,desc:c.sub,meta:["Training course",c.total+" questions","about "+c.mins+" min"],done,why:done?"":"A short course you haven't taken yet.",go:()=>{ location.hash="gdp"; setTimeout(()=>{ try{ crsRun([c.id]); }catch(e){} },400); }}); });
+  { const rk=recallDue(); if(rk.length) P.push({k:"recall-"+dayIso(),type:"recall",w:1000,lab:"Recall",title:"Recall check: "+rk.length+(rk.length===1?" question":" questions"),desc:"Questions you first answered 2, 7 or 30 days ago. Answering them again helps them stick.",meta:["Questions",rk.length+(rk.length===1?" question":" questions"),"about "+Math.max(2,rk.length)+" min"],why:"Spaced recall: day 2, 7 and 30.",go:startRecall}); }
   return P; }
 function dayPick(){ const S=lsGet(DAY_KEY,{date:"",k:"",hist:[],streak:{last:"",n:0}}); const today=dayIso(), pool=dayPool();
   let it=S.date===today?pool.find(x=>x.k===S.k):null;
@@ -6922,11 +6939,10 @@ function dayPick(){ const S=lsGet(DAY_KEY,{date:"",k:"",hist:[],streak:{last:"",
 const REAL_IMG={};
 function homeSlot(host){ const {it,S}=dayPick(); const today=dayIso();
   const d=new Date(); const dl=d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
-  const streak=S.streak&&(S.streak.last===today||S.streak.last===rwIso(new Date(Date.now()-864e5)))?S.streak.n:0, doneToday=S.streak&&S.streak.last===today;
+  const streak=streakDays(), doneToday=actToday(); /* 4.14.0 one streak, from the activity log */
   const ic=el("span",{class:"dayIco","aria-hidden":"true"}); ic.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(DAY_ICO[it.type]||DAY_ICO.quiz)+'</svg>';
-  const go=el("button",{class:"cta dayGo",type:"button"},doneToday?"Open again ›":"Start ›");
-  go.addEventListener("click",()=>{ const T=lsGet(DAY_KEY,{date:"",k:"",hist:[],streak:{last:"",n:0}}); const y=rwIso(new Date(Date.now()-864e5));
-    if(!T.streak||T.streak.last!==today){ T.streak={last:today,n:T.streak&&T.streak.last===y?T.streak.n+1:1}; lsSet(DAY_KEY,T); } it.go(); });
+  const go=el("button",{class:"cta dayGo",type:"button"},doneToday?"Start ›":"Start ›");
+  go.addEventListener("click",()=>it.go());
   const real=it.type==="real", photo=real&&typeof REAL_IMG!=="undefined"?REAL_IMG[it.k]:null;
   const tc=tryCardEl(); host.classList.add("hRow"); const dline=el("button",{class:"dayLine",type:"button","aria-expanded":"false"}, el("b",{}, el("small",{},"Today's suggestion · "+dl), it.title), el("span",{class:"dlGo","aria-hidden":"true"},"›"));
   dline.addEventListener("click",()=>{ const c=host.querySelector(".dayCard"); const o=!c.classList.contains("open"); c.classList.toggle("open",o); dline.setAttribute("aria-expanded",String(o)); });
@@ -6941,7 +6957,7 @@ function homeSlot(host){ const {it,S}=dayPick(); const today=dayIso();
       el("p",{},real?"A real inspection story. Can you spot what went wrong before the investigator does? The real outcome is revealed at the closing meeting.":it.desc),
       el("div",{class:"dayMeta"}, ...it.meta.map(m=>el("span",{},m))),
       it.why?el("p",{class:"dayWhy"},it.why):""),
-    el("div",{class:"dayAct"}, go, el("small",{class:"dayStreak"},streak?(doneToday?"✓ Done today · ":"")+streak+"-day streak":"Start a daily streak"), el("small",{class:"dayNext"},"A new suggestion every day"))));
+    el("div",{class:"dayAct"}, go, el("small",{class:"dayStreak"},streak?(doneToday?"✓ Practiced today · ":"")+streak+"-day streak":"Practice today to start a streak"), el("small",{class:"dayNext"},"A new suggestion every day"))));
   if(tc) host.append(tc);
 }
 
@@ -7498,8 +7514,55 @@ function renderAuditReport(m){
   st.asked.forEach((a,i)=>log.append(el("div",{class:"logItem "+(a.ok?"ok":"no")}, el("b",{},(i+1)+". "+a.q), el("span",{},(a.ok?"✓ ":"✗ ")+"Your answer: "+a.a), a.ok?null:el("span",{},"Expected: "+(a.r||"")), el("small",{},qsrX(a.why)))));
   rep.append(log);
   rep.append(el("div",{class:"mact"}, el("button",{class:"cta",type:"button",onclick:()=>{ const id=st.c.id; audStart(st.kind==="real"?audNewReal(id,Math.floor(Math.random()*1e6)):st.kind==="topic"?audNewTopic(id,Math.floor(Math.random()*1e6)):audNew(id,Math.floor(Math.random()*1e6))); }},wrong.length?"Re-check now":(st.kind==="topic"?"Repeat this scenario":"Repeat this case")), el("button",{class:"cta alt",type:"button",onclick:()=>{ AUD=null; renderAudit(); window.scrollTo({top:0}); }},"Back to inspections")));
+  rep.append(upNext("insp"));
   m.append(rep);
 }
+/* ===== 4.14.0 Light motivation: one streak, XP, Up next, Review my misses, recall, course badges ===== */
+var XP_RULES={q:[2,3],d:[3,2],i:[2,3],c:[50,0]}; /* [points for answering, extra for a right / recommended answer]; course = completion */
+function xpOf(e){ var r=XP_RULES[e.m]; if(!r) return 0; if(e.m==="c") return r[0]; return r[0]+(e.ok?r[1]:0); }
+function xpTotal(since){ try{ var A=actGet(), n=0, seen={}; A.forEach(function(e){ if(since&&e.t<since) return; if(e.m==="c"){ if(seen[e.k]) return; seen[e.k]=1; } n+=xpOf(e); }); return n; }catch(e){ return 0; } }
+function actToday(){ try{ var d=new Date().toDateString(); return actGet().some(function(e){ return new Date(e.t).toDateString()===d; }); }catch(e){ return false; } }
+function xpFmt(n){ return n.toLocaleString("en-US")+" XP"; }
+function openXpHelp(){ modal("How points work", el("div",{class:"xpHelp"},
+  el("p",{},"Points (XP) and the streak come from your activity on this device. They only show your effort; they are not a score and not a record of competence."),
+  el("ul",{}, el("li",{},"Quick quiz or chapter question: 2 XP, 5 XP when right"), el("li",{},"Real-life dilemma: 3 XP, 5 XP when it matches the recommended path"), el("li",{},"Inspection answer: 2 XP, 5 XP when acceptable"), el("li",{},"Training course completed: 50 XP (once per course)")),
+  el("p",{},"Streak: days in a row with at least one answer or course. Today's suggestion, your path and My statistics all show the same streak.")) ); }
+function pathMeta(st){ var xp=xpTotal(); return el("span",{class:"pathMeta"}, st>=2?el("span",{class:"pathStreak",title:"Days in a row with practice"},st+"-day streak"):"", xp?el("button",{class:"xpChip",type:"button",title:"How points work",onclick:openXpHelp},xpFmt(xp)):""); }
+function xpLine(){ var xp=xpTotal(), wk=xpTotal(Date.now()-7*864e5), st=streakDays();
+  return el("p",{class:"msXP"}, el("b",{},xpFmt(xp)), " · "+(st?st+"-day streak":"no streak yet")+" · +"+wk+" XP this week ", el("button",{class:"linkBtn",type:"button",onclick:openXpHelp},"How points work")); }
+/* misses and recall: chapter questions only */
+function qByKey(k){ var i=k.lastIndexOf("-"), c=CH.find(function(x){ return x.id===k.slice(0,i); }); return c?c.qs[+k.slice(i+1)]:null; }
+function missKeys(){ var L=[]; CH.forEach(function(c){ c.qs.forEach(function(q,i){ var k=c.id+"-"+i; if(state[k]!==undefined&&state[k]!==q.a) L.push(k); }); }); return L; }
+function recallDue(){ try{ var first={}, bad={}, A=actGet(), D0=new Date(new Date().toDateString()).getTime();
+  A.forEach(function(e){ if(e.m!=="q"||!e.k||!qByKey(e.k)) return; if(first[e.k]===undefined) first[e.k]=e.t; if(!e.ok) bad[e.k]=1; });
+  var due=Object.keys(first).filter(function(k){ var age=Math.round((D0-new Date(new Date(first[k]).toDateString()).getTime())/864e5); return age===2||age===7||age===30; });
+  due.sort(function(a,b){ return (bad[b]?1:0)-(bad[a]?1:0)||first[a]-first[b]; }); return due.slice(0,5); }catch(e){ return []; } }
+function startQuizKeys(keys,mode){ if(!keys||!keys.length) return; var K=keys.slice(); for(var i=K.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=K[i]; K[i]=K[j]; K[j]=t; }
+  try{ closeModal(); }catch(e){} if(rnd.sess) restoreOnly(rnd.sess); rnd.sess={keys:[],right:0,show:false,only:K.slice(0,QZ_N),mode:mode}; rnd.cur=null;
+  if(location.hash==="#random"){ renderRandom(); window.scrollTo({top:0}); } else location.hash="#random"; }
+function startMisses(){ startQuizKeys(missKeys(),"miss"); }
+function startRecall(){ startQuizKeys(recallDue(),"recall"); }
+function restoreOnly(S){ if(!S||!S.bak) return; Object.keys(S.bak).forEach(function(k){ if(state[k]===undefined) state[k]=S.bak[k]; }); S.bak={}; }
+addEventListener("hashchange",function(){ if(location.hash!=="#random"&&rnd.sess) restoreOnly(rnd.sess); });
+(function(){ var cur=rnd.sess; try{ Object.defineProperty(rnd,"sess",{configurable:true,enumerable:true,get:function(){ return cur; },set:function(v){ if(cur&&cur!==v) restoreOnly(cur); cur=v; }}); }catch(e){} })(); /* a replaced session gives back skipped answers */
+addEventListener("pagehide",function(){ if(rnd.sess) restoreOnly(rnd.sess); });
+function pickOnly(S){ restoreOnly(S); var left=S.only.filter(function(k){ return S.keys.indexOf(k)<0&&!(rnd.cur&&rnd.cur[0]+"-"+rnd.cur[1]===k); });
+  if(!left.length){ rnd.cur=null; return; } var k=left[Math.floor(Math.random()*left.length)], i=k.lastIndexOf("-");
+  if(state[k]!==undefined){ S.bak=S.bak||{}; S.bak[k]=state[k]; delete state[k]; } /* answer it again; not saved until answered, restored if skipped */
+  rnd.cur=[k.slice(0,i),+k.slice(i+1)]; }
+/* Up next: one suggestion after every activity */
+function upNextPick(from){ var nm=missKeys().length, crs=[]; try{ crs=crsAll().filter(function(c){ return c.best===undefined; }); }catch(e){}
+  var dil={t:"A set of 5 real-life dilemmas",s:"Apply what you practiced to real QA situations.",lab:"Start dilemmas",fn:function(){ try{ closeModal(); }catch(e){} dsel.mode="set"; dsel.set=null; if(location.hash==="#dilemmas") renderDilemmas(); else location.hash="#dilemmas"; window.scrollTo({top:0}); }},
+    miss={t:"Review my misses ("+nm+")",s:"Answer the questions you got wrong again, up to 10 at a time.",lab:"Review my misses",fn:startMisses},
+    insp=null, course=crs.length?{t:"Course: "+crs[0].title,s:crs[0].sub||"A short training course.",lab:"Start the course",fn:function(){ try{ closeModal(); }catch(e){} location.hash="#gdp"; setTimeout(function(){ try{ crsRun([crs[0].id]); }catch(e){} },400); }}:null,
+    quiz={t:"Quick quiz: 10 questions",s:"Questions from every chapter, with the reason after each answer.",lab:"Start a quiz set",fn:function(){ try{ closeModal(); }catch(e){} rnd.sess=null; rnd.cur=null; if(location.hash==="#random") renderRandom(); else location.hash="#random"; window.scrollTo({top:0}); }};
+  try{ var g=audSuggest(); if(g) insp={t:"Inspection: "+audTitle(g.id).replace(/^[^:]+:\s*/,""),s:"The suggested virtual inspection for you.",lab:"Start the inspection",fn:function(){ try{ closeModal(); }catch(e){} audStartSuggested(); }}; }catch(e){}
+  var order={quiz:[nm>=3?miss:null,dil],miss:[dil,insp],recall:[nm>=3?miss:null,dil],dil:[insp,quiz],insp:[course,nm>=3?miss:null,quiz],course:[insp,quiz]}[from]||[quiz];
+  return order.filter(Boolean)[0]||quiz; }
+function upNext(from){ try{ var x=upNextPick(from); return el("div",{class:"upNext"}, el("div",{class:"upNextT"}, el("small",{},"Up next"), el("b",{},x.t), el("span",{},x.s)), el("button",{class:"cta alt upNextGo",type:"button",onclick:x.fn},x.lab+" ›")); }catch(e){ return ""; } }
+/* course badges */
+var CRS_CODE={gdp:"GDP",complaint:"CMP",mdr:"MDR",capa:"CPA",nc:"NC",change:"CHG",req:"REQ",risk:"RSK",supplier:"SUP",inspect:"FDA",di:"DI"};
+function badgeCourses(){ try{ return crsAll().map(function(c){ var d=c.best!==undefined; return {k:"crs-"+c.id,kind:"c",label:c.title,code:CRS_CODE[c.id]||c.id.slice(0,3).toUpperCase(),done:d,tier:"ink",frac:d?1:0,hint:d?"Earned":"Complete the course"}; }); }catch(e){ return []; } }
 function renderRail(active){ renderNav(active); }
 function _unusedRail(active){
   const rail=document.getElementById("rail"); rail.innerHTML="";
