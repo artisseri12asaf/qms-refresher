@@ -3154,10 +3154,45 @@ html header.top .appbar .brand2{max-width:calc(50% - 150px)} html header.top .ap
 html header.top .appbar .bTitle b,html header.top .appbar .bTitle small{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 html header.top .appbar .bTitle b{font-size:19px !important} html header.top .appbar .bTitle small{font-size:11.5px !important}
 @media (max-width:560px){ html header.top .appbar .brand2{max-width:none} }
+/* 4.16.0 menus + Statistics Dashboard */
+.qmSep{height:1px; margin:5px 8px; background:color-mix(in srgb,var(--ink,#1f3d2b) 18%,transparent)}
+.qMenu{max-height:calc(100vh - 90px); overflow:auto}
+.qPathBox .pathCard{margin:0; box-shadow:none}
+:root{--db-bar:#1f7a4a; --db-grid:rgba(20,37,28,.10); --db-track:rgba(20,37,28,.06); --db-pass:#b0402f}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){--db-bar:#3fae73; --db-grid:rgba(255,255,255,.12); --db-track:rgba(255,255,255,.06); --db-pass:#e07a66} }
+:root[data-theme="dark"]{--db-bar:#3fae73; --db-grid:rgba(255,255,255,.12); --db-track:rgba(255,255,255,.06); --db-pass:#e07a66}
+.dbHead{margin:6px 0 14px}
+.dbTiles{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:0 0 16px}
+.dbTile{background:var(--card,#fff); border:1px solid color-mix(in srgb,var(--ink,#1f3d2b) 16%,transparent); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px}
+.dbTile b{font-size:26px; line-height:1.1; color:var(--ink,#1f3d2b)} .dbTile span{font-size:13px; opacity:.75}
+.dbGridW{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.dbCard{background:var(--card,#fff); border:1px solid color-mix(in srgb,var(--ink,#1f3d2b) 16%,transparent); border-radius:14px; padding:14px 16px 10px; min-width:0}
+.dbCard h3{margin:0; font-size:17px} .dbSub{margin:2px 0 8px; font-size:13px; opacity:.72}
+.dbPlot{position:relative} .dbSvg{display:block; width:100%; height:auto; overflow:visible}
+.dbGrid{stroke:var(--db-grid); stroke-width:1} .dbBase{stroke:color-mix(in srgb,var(--ink,#1f3d2b) 35%,transparent); stroke-width:1}
+.dbAx{font:11px system-ui,sans-serif; fill:currentColor; opacity:.7} .dbPassT{fill:var(--db-pass); opacity:1}
+.dbLab{font:13px system-ui,sans-serif; fill:currentColor} .dbVal{font:600 12.5px system-ui,sans-serif; fill:currentColor}
+.dbBar{fill:var(--db-bar)} .dbBar.on,.dbHBar.on{opacity:.75} .dbTrack{fill:var(--db-track)}
+.dbLine{fill:none; stroke:var(--db-bar); stroke-width:2; stroke-linejoin:round} .dbDot{fill:var(--db-bar); stroke:var(--card,#fff); stroke-width:2} .dbDot.on{r:6.5}
+.dbPass{stroke:var(--db-pass); stroke-width:1.5; stroke-dasharray:5 4}
+.dbHB{display:flex; flex-direction:column; gap:4px}
+.dbHR{display:grid; grid-template-columns:minmax(0,42%) 1fr 64px; align-items:center; gap:10px; min-height:34px; border-radius:6px; padding:0 4px}
+.dbHR:hover,.dbHR:focus-visible{background:var(--db-track)} .dbHL{font-size:13.5px; line-height:1.25}
+.dbHT{position:relative; height:14px; border-radius:4px; background:var(--db-track)} .dbHBar{position:absolute; left:0; top:0; bottom:0; background:var(--db-bar); border-radius:0 4px 4px 0}
+.dbHPass{position:absolute; top:-4px; bottom:-4px; border-left:2px dashed var(--db-pass)} .dbHV{font-size:13px; text-align:right} .dbHV.na{opacity:.5; font-weight:400}
+@media (max-width:520px){ .dbHR{grid-template-columns:1fr 52px; row-gap:2px; padding:4px} .dbHL{grid-column:1 / -1} }
+.dbHit{fill:transparent; cursor:default; outline:none} .dbHit:focus-visible{stroke:#c9962b; stroke-width:2}
+.dbTip{position:absolute; display:none; z-index:5; pointer-events:none; background:var(--ink,#1f3d2b); color:#fff; font:600 12.5px system-ui,sans-serif; padding:6px 9px; border-radius:7px; white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.dbTbl{margin-top:6px; font-size:13px} .dbTbl summary{cursor:pointer; opacity:.8; min-height:32px; display:flex; align-items:center}
+.dbTbl table{border-collapse:collapse; width:100%; margin-top:4px} .dbTbl th,.dbTbl td{text-align:left; padding:4px 6px; border-bottom:1px solid var(--db-grid)}
+.dbEmpty{background:var(--card,#fff); border-radius:14px; padding:22px; text-align:center; border:1px dashed color-mix(in srgb,var(--ink,#1f3d2b) 30%,transparent)}
+@media (max-width:860px){ .dbTiles{grid-template-columns:repeat(3,1fr)} .dbGridW{grid-template-columns:1fr} }
+@media (max-width:420px){ .dbTile b{font-size:22px} .dbLab{font-size:15px} }
+.qmItem:nth-last-child(2){margin-top:0; border-top:0; border-radius:8px}
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.15.1</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.16.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -4983,7 +5018,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.15.1", APPDATE="06-DEC-2026";
+const APPVER="4.16.0", APPDATE="06-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Important", "This application is intended for training simulation purposes only. It is provided without warranty. Results from its tools require human review, verification and approval. Not legal or regulatory advice. Not an official FDA, EC or ISO document. No affiliation with FDA, the European Commission or ISO. Always check the linked official source before citing anything in a formal regulatory or customer response."]];
@@ -5792,8 +5827,8 @@ function fnAttach(c){ c.querySelectorAll(".rField").forEach(f=>{ const sp=f.quer
 
 function statsSheet(){ closeModal(); if(location.hash==="#me") route(); else location.hash="#me"; }
 
-function profHdrRefresh(){ document.querySelectorAll(".avChip").forEach(b=>{ const p=profGet(); b.innerHTML=""; b.append(profIco(p)); b.classList.toggle("unset",!p.nick); b.classList.toggle("adm",isAdmin()); if(b.classList.contains("heroChip")&&!p.done) b.append(el("span",{class:"hcLab"},"Set up")); b.title=(p.nick?p.nick+" · ":(p.done?"":"Set up your profile · "))+"My statistics"+(isAdmin()?" (administrator · "+PLAN_NAMES[planEff()]+")":""); }); }
-function profHdr(a,hat){ if(!a.querySelector(".backBtn")) a.prepend(navBackBtn()); if(a.querySelector(".avChip")) return; const b=el("button",{class:"avChip",type:"button","aria-label":"My statistics",onclick:statsSheet}); a.insertBefore(b,hat); a.append(qMenuBtn()); profHdrRefresh(); }
+function profHdrRefresh(){ document.querySelectorAll(".avChip").forEach(b=>{ const p=profGet(); b.innerHTML=""; b.append(profIco(p)); b.classList.toggle("unset",!p.nick); b.classList.toggle("adm",isAdmin()); if(b.classList.contains("heroChip")&&!p.done) b.append(el("span",{class:"hcLab"},"Set up")); b.title=(p.nick?p.nick+" · ":(p.done?"":"Set up your profile · "))+"Profile menu"+(isAdmin()?" (administrator · "+PLAN_NAMES[planEff()]+")":""); }); }
+function profHdr(a,hat){ if(!a.querySelector(".backBtn")) a.prepend(navBackBtn()); if(a.querySelector(".avChip")) return; const b=qProfBtn(el("button",{class:"avChip",type:"button"})); a.insertBefore(b,hat); a.append(qMenuBtn()); profHdrRefresh(); }
 function profHomeCard(m){ const p=profGet(); if(p.done){ const ak=legalAck(); if(!(ak.pp&&ak.tc)) m.append(el("div",{class:"card profHome"}, profIco(p,"big"), el("div",{}, el("b",{},"One more step"), el("p",{},"Please read and accept the Privacy Policy and the Terms & Conditions.")), el("button",{class:"cta",type:"button",onclick:()=>planSheet("ack")},"Review \u203a"))); return; } m.append(el("div",{class:"card profHome"}, profIco(p,"big"),
   el("div",{}, el("b",{},"Welcome! Let's set you up"), el("p",{},"Your nickname and 5 quick questions: we'll suggest a plan and where to start.")), el("button",{class:"cta",type:"button",onclick:()=>planSheet("q")},"Start ›")));
   let asked=false; try{ asked=localStorage.getItem("qah-prof-asked")==="1"; }catch(e){}
@@ -6159,7 +6194,7 @@ function scrArt(id){ const src=SCR_ART[id], m=document.getElementById("main"); i
 /* Practice cards: progress only, no library totals (5-DEC review) */
 function pxProg(line){ const n=parseInt(line,10)||0; return n?line.replace(/ of [\d,]+( selected dilemmas)?/,""):"Not started yet"; }
 /* one disclaimer line on phones; full notices one tap away */
-function openNotices(){ const b=el("div",{class:"legalBody"}, ...LEGAL.filter(([h])=>h!=="Risk Management Approach").map(([h,t])=>el("p",{class:h==="Important"?"imp":""}, el("b",{},h+". "), t))); modal("All notices",b); }
+function openNotices(title){ const b=el("div",{class:"legalBody"}, ...LEGAL.filter(([h])=>h!=="Risk Management Approach").map(([h,t])=>el("p",{class:h==="Important"?"imp":""}, el("b",{},h+". "), t))); modal(typeof title==="string"?title:"All notices",b); }
 function footDiscTxt(){ try{ return DOC_DISC; }catch(e){ return "Training simulation. Not legal or regulatory advice."; } }
 /* ===== 4.11.0 Session bar: Choose another + Leave ===== */
 function sesActs(kind){ const st=kind==="insp"&&AUD?AUD.st:null, what=st?(st.kind==="topic"?"scenario":st.kind==="real"?"Real Event":"case"):"";
@@ -6383,7 +6418,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"06-DEC-2026","from":"12-NOV-2026","commits":502,"sessions":38,"hours":107.7,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",1.4]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",0.4,2]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"06-DEC-2026","from":"12-NOV-2026","commits":507,"sessions":38,"hours":108.3,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",2.0]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",1.0,7]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -6490,12 +6525,15 @@ function helpTilt(e){ if(!HLP||HELP_TILT) return; HELP_TILT=requestAnimationFram
 function helpHop(){ if(!HLP||helpReduce()||!HLP.fig.animate) return; const f=HLP.fig;
   f.animate([{transform:"translateY(0) rotateY(0deg) scale(1,1)"},{transform:"translateY(4px) scale(1.08,.9)",offset:.12},{transform:"translateY(-70px) rotateY(180deg) scale(.96,1.06)",offset:.5},{transform:"translateY(0) rotateY(360deg) scale(1.1,.88)",offset:.86},{transform:"translateY(0) rotateY(360deg) scale(1,1)"}],{duration:900,easing:"cubic-bezier(.3,.7,.4,1)"});
   if(HLP.root.querySelector(".hlpShadow")) HLP.root.querySelector(".hlpShadow").animate([{transform:"scale(1)",opacity:1},{transform:"scale(.45)",opacity:.35,offset:.5},{transform:"scale(1.1)",opacity:1,offset:.86},{transform:"scale(1)",opacity:1}],{duration:900}); }
-const HELP_SCREENS={practice:"Practice",home:"Home",chapter:"Chapter",random:"Quick Quiz",dilemmas:"Debates",audit:"Inspection mode",gdp:"Training Courses",daily:"QMS Forms",form:"QMS Forms form",qadrafts:"QMS Forms drafts",stats:"Statistical Tools",sampling:"Sample Size Tool",bstats:"Basic Statistical Calculators",msa:"Measurement System Analysis",grr:"Gauge R&R / Kappa",risk:"Risk management",rmtools:"Risk Management Tools",rmtool:"Risk tool",cvss:"CVSS calculator",impact:"Change Impact Assessment",projects:"Projects",dates:"Regulatory Timeline",map:"QMS Requirements Traceability"};
+const HELP_SCREENS={practice:"Practice",home:"Home",chapter:"Chapter",random:"Quick Quiz",dilemmas:"Debates",audit:"Inspection mode",gdp:"Training Courses",daily:"QMS Forms",form:"QMS Forms form",qadrafts:"QMS Forms drafts",stats:"Statistical Tools",sampling:"Sample Size Tool",bstats:"Basic Statistical Calculators",msa:"Measurement System Analysis",grr:"Gauge R&R / Kappa",risk:"Risk management",rmtools:"Risk Management Tools",rmtool:"Risk tool",cvss:"CVSS calculator",impact:"Change Impact Assessment",projects:"Projects",dates:"Regulatory Timeline",map:"QMS Requirements Traceability",dash:"Statistics Dashboard"};
 /* sub-screens: searches look at this screen first, then its sub-screens (and parent), then the rest of the app */
 const HELP_PARENT={sampling:"stats",bstats:"stats",msa:"stats",grr:"stats",rmtools:"risk",rmtool:"rmtools",cvss:"rmtools",impact:"rmtools",form:"daily",qadrafts:"daily"};
 /* Feature database. r screen, t name, s where it is ("css" or "css||text", first visible match), h how to use it,
    k topic words, q typical questions (What can I / How do I / Where is / Which feature ...), go = screen to open if r has no route of its own */
 const HELP_FEAT=[
+{r:"dash",t:"Statistics Dashboard",s:".dbHead||Statistics Dashboard",h:"Charts of your answers per day, right answers by week, answers by practice mode and score by process. Open it from your user icon (top right): Statistics Dashboard. Hover or tap a bar for the numbers; Show as table under each chart. Saved on this device only.",k:"dashboard chart charts plot graph statistics progress trend accuracy",q:["where is the dashboard","show my charts","how is my accuracy trending"]},
+{r:"home",t:"Profile menu",s:".avChip||profile",h:"Press your user icon (top right) for Your Path, Statistics Dashboard, Scores, Badges and Completion Records.",k:"profile icon user badges records scores path certificate",q:["where are my badges","where are my records","where is my path"]},
+{r:"home",t:"Take a tour",s:".mnBtn||Menu",h:"Press the three-line menu (top right) and choose Take a tour to watch the Qraft video.",k:"trailer video tour watch",q:["where is the trailer","watch the video"]},
  {r:"home",t:"What this app offers",s:".mnBtn||Menu",h:"Press the three-line menu (top right, next to your icon) and choose About Qraft to see the welcome screen again: Practice, Learn and Use the tools, with a 5-tap set-up. Learn the regulations in Explore, practice with questions, dilemmas and virtual FDA inspections, and work with tools: QMS forms, statistics, risk management and projects.",k:"overview start begin features about app welcome intro set up qraft",q:["what can i do here","what is this app","where do i start","what can i learn","what can i practice","show the welcome screen again","about qraft"]},
  {r:"home",t:"Explore the regulations",s:".navGroup||Explore",h:"Open a chapter: ISO 13485, FDA QMSR, EU MDR or FDA premarket and postmarket, or the QMS Requirements Traceability and the Regulatory Timeline.",k:"learn read study chapters iso 13485 qmsr 820 mdr eu fda premarket postmarket regulations clauses",q:["how can i learn the regulations","where are the chapters","where is iso 13485","where is the fda qmsr","where is the eu mdr","what can i read"]},
  {r:"home",t:"Search the handbook",s:".navSearchRow .qIn,.qIn",h:"Type a clause (7.4.1), a regulation section (820.45), an article or a word. Results appear under the box; click one to jump to it.",k:"find look up clause article section keyword search",q:["how do i find a clause","where is the search","how can i look up a regulation"]},
@@ -6729,19 +6767,9 @@ new MutationObserver(()=>{ const w=document.querySelector(".wkOv .wkHead"); if(w
 /* ===== 4.15.1 Top-bar menu (three lines) ===== */
 let QM=null;
 function qMenuClose(ret){ if(!QM) return; const q=QM; QM=null; q.root.remove(); q.btn.setAttribute("aria-expanded","false"); document.removeEventListener("pointerdown",q.out,true); document.removeEventListener("keydown",q.key,true); window.removeEventListener("scroll",q.sc,true); window.removeEventListener("resize",q.sc); window.removeEventListener("hashchange",q.sc); if(ret) try{ q.btn.focus(); }catch(e){} }
-function qMenuItems(){ const p=profGet();
-  const I=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
-  return [
-   [p.done?"Edit profile":"Set up profile",I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),()=>planSheet("q")],
-   ["Explore Requirements",I('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),()=>{ location.hash="#explore"; }],
-   ["Practice Your Knowledge",I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/>'),()=>{ location.hash="#practice"; }],
-   ["Useful Tools",I('<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'),()=>{ location.hash="#tools"; }],
-   ["Projects",I('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),()=>{ location.hash="#projects"; }],
-   ["About Qraft",I('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'),()=>showLaunch()],
-   ["Contact Us",I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),()=>openContact()]]; }
-function qMenuToggle(btn){ if(QM){ const same=QM.btn===btn; qMenuClose(same); if(same) return; }
+function qMenuToggle(btn,itemsFn){ if(QM){ const same=QM.btn===btn; qMenuClose(same); if(same) return; }
   const root=el("div",{class:"qMenu",role:"menu","aria-label":"Menu"});
-  const items=qMenuItems().map(([t,ic,fn])=>{ const b=el("button",{class:"qmItem",type:"button",role:"menuitem",onclick:()=>{ qMenuClose(false); setTimeout(fn,0); }}); const s=el("span",{class:"qmIco"}); s.innerHTML=ic; b.append(s,el("span",{},t)); root.append(b); return b; });
+  const items=(itemsFn||qMenuItems)().map(x=>{ if(x==="sep"){ root.append(el("div",{class:"qmSep",role:"separator"})); return null; } const [t,ic,fn]=x; const b=el("button",{class:"qmItem",type:"button",role:"menuitem",onclick:()=>{ qMenuClose(false); setTimeout(fn,0); }}); const s=el("span",{class:"qmIco"}); s.innerHTML=ic; b.append(s,el("span",{},t)); root.append(b); return b; }).filter(Boolean);
   document.body.append(root); const r=btn.getBoundingClientRect(); root.style.top=Math.round(r.bottom+8)+"px"; root.style.right=Math.max(12,Math.round(innerWidth-r.right))+"px";
   btn.setAttribute("aria-expanded","true");
   const out=e=>{ if(!root.contains(e.target)&&!btn.contains(e.target)) qMenuClose(false); };
@@ -6752,9 +6780,113 @@ function qMenuToggle(btn){ if(QM){ const same=QM.btn===btn; qMenuClose(same); if
 function qMenuBtn(){ const b=el("button",{class:"mnBtn",type:"button","aria-label":"Menu","aria-haspopup":"true","aria-expanded":"false",title:"Menu",onclick:()=>qMenuToggle(b)});
   b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; return b; }
 
+/* ===== 4.16.0 Menus and Statistics Dashboard ===== */
+/* Top-bar menu list (three lines) and profile menu (user icon). "sep" draws a divider. */
+const QM_I=d=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const QM_IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4M12 17h.01"/>',
+ proj:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',plan:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/>',
+ tour:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ svy:'<path d="M9 4h6v3H9z"/><path d="M8 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-2M8.5 12l2 2 4-4M8.5 17h7"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',tc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/>',
+ pp:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',disc:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+ path:'<path d="M5 20c0-4 3-5 7-5s7-1 7-5"/><circle cx="5" cy="20" r="1.6"/><circle cx="19" cy="6" r="2.2"/><path d="M12 15V9"/>',
+ dash:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',score:'<path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/>',
+ badge:'<circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/>',rec:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/>'};
+function qMenuItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
+  return [
+   [p.done?"Edit profile":"Set up profile",I("user"),()=>planSheet("q")],
+   ["Practice Your Knowledge",I("quiz"),()=>{ location.hash="#practice"; }],
+   ["Projects",I("proj"),()=>{ location.hash="#projects"; }],
+   ["Plans",I("plan"),()=>planSheet("res")],
+   ["Take a tour",I("tour"),()=>openTrailer("trailer.mp4")],
+   "sep",
+   ["About Qraft",I("info"),()=>showLaunch()],
+   ["Survey",I("svy"),()=>openSurvey()],
+   ["Contact Us",I("mail"),()=>openContact()],
+   "sep",
+   ["Terms & Conditions",I("tc"),()=>openLegal("tc")],
+   ["Privacy Policy",I("pp"),()=>openLegal("pp")],
+   ["Disclaimers",I("disc"),()=>openNotices("Disclaimers")]]; }
+function qProfItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
+  return [
+   p.done?null:["Set up profile",I("user"),()=>planSheet("q")],
+   ["Your Path",I("path"),()=>qOpenPath()],
+   ["Statistics Dashboard",I("dash"),()=>{ location.hash="#dash"; }],
+   ["Scores",I("score"),()=>qOpenScores()],
+   ["Badges",I("badge"),()=>openBadges()],
+   ["Completion Records",I("rec"),()=>openRecords()]].filter(Boolean); }
+function qOpenPath(){ modal("Your path", el("div",{class:"qPathBox"}, pathCard(false))); }
+function qOpenScores(){ const sc=()=>{ const s=document.querySelector("#main .msSec"); if(s) s.scrollIntoView({block:"start",behavior:"auto"}); };
+  if(location.hash==="#me") sc(); else { location.hash="#me"; setTimeout(sc,320); } }
+function qProfBtn(b){ b.setAttribute("aria-haspopup","true"); b.setAttribute("aria-expanded","false"); b.setAttribute("aria-label","Profile menu"); b.onclick=e=>{ e.preventDefault(); qMenuToggle(b,qProfItems); }; return b; }
+
+/* ---------- Statistics Dashboard (#dash): charts from the on-device activity log ---------- */
+function dbTipOn(host){ const svg=host; const tip=el("div",{class:"dbTip",role:"status"}); host.append(tip);
+  const show=(t,x,y)=>{ tip.textContent=t; tip.style.display="block"; const W=host.clientWidth, w=tip.offsetWidth; tip.style.left=Math.max(0,Math.min(W-w,x-w/2))+"px"; tip.style.top=Math.max(0,y-tip.offsetHeight-10)+"px"; };
+  svg.querySelectorAll("[data-tip]").forEach(h=>{ const f=e=>{ const r=host.getBoundingClientRect(), hb=h.getBoundingClientRect(); show(h.dataset.tip,hb.left+hb.width/2-r.left,hb.top-r.top+(h.classList.contains("dbHR")?0:Math.min(hb.height,40))); svg.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); const m=svg.querySelector('[data-m="'+h.dataset.k+'"]'); if(m) m.classList.add("on"); };
+    h.addEventListener("pointerenter",f); h.addEventListener("focus",f); });
+  const hide=()=>{ tip.style.display="none"; svg.querySelectorAll(".on").forEach(x=>x.classList.remove("on")); };
+  svg.addEventListener("pointerleave",hide); svg.addEventListener("focusout",hide); }
+function dbTable(head,rows){ return el("details",{class:"dbTbl"}, el("summary",{},"Show as table"), el("table",{}, el("thead",{},el("tr",{},...head.map(h=>el("th",{},h)))), el("tbody",{},...rows.map(r=>el("tr",{},...r.map((c,i)=>el(i?"td":"th",i?{}:{scope:"row"},String(c)))))))); }
+function dbCard(title,sub,body,table){ return el("section",{class:"dbCard"}, el("h3",{},title), sub?el("p",{class:"dbSub"},sub):"", body, table||""); }
+function dbSvgEl(a){ const e=document.createElementNS("http://www.w3.org/2000/svg","svg"); for(const k in a) e.setAttribute(k,a[k]); return e; }
+const dbEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function dbDaily(A,W){ const DAY=864e5, t0=new Date(new Date().toDateString()).getTime()-29*DAY, D=[];
+  for(let i=0;i<30;i++) D.push({t:t0+i*DAY,n:0,ok:0});
+  A.forEach(e=>{ if(e.m==="c") return; const i=Math.floor((new Date(new Date(e.t).toDateString()).getTime()-t0)/DAY); if(i>=0&&i<30){ D[i].n++; D[i].ok+=e.ok?1:0; } });
+  const H=190,L=34,B=24,T=10, mx=Math.max(4,...D.map(d=>d.n)), top=Math.ceil(mx/4)*4, bw=(W-L-6)/30, y=v=>H-B-(H-B-T)*v/top;
+  let g=""; for(let k=0;k<=4;k++){ const v=top*k/4; g+=`<line class="dbGrid" x1="${L}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}"/><text class="dbAx" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
+  let bars="", hits="", lab="";
+  D.forEach((d,i)=>{ const x=L+i*bw+1, w=Math.max(2,bw-2), dt=dmy(d.t).slice(0,6);
+    if(d.n) bars+=`<path data-m="${i}" class="dbBar" d="M${x} ${H-B}V${y(d.n)+3}q0-3 3-3h${w-6}q3 0 3 3V${H-B}z"/>`;
+    hits+=`<rect class="dbHit" tabindex="0" data-k="${i}" data-tip="${dbEsc(dt+": "+d.n+" answer"+(d.n===1?"":"s")+(d.n?", "+Math.round(d.ok/d.n*100)+"% right":""))}" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}"/>`;
+    if((W<420?i%10===2:i%7===1)||i===29) lab+=`<text class="dbAx" x="${x+w/2}" y="${H-6}" text-anchor="middle">${i===29?"Today":dt}</text>`; });
+  const svg=dbSvgEl({viewBox:`0 0 ${W} ${H}`,class:"dbSvg",role:"img","aria-label":"Answers per day over the last 30 days. Total "+D.reduce((s,d)=>s+d.n,0)+"."});
+  svg.innerHTML=g+`<line class="dbBase" x1="${L}" x2="${W-4}" y1="${H-B}" y2="${H-B}"/>`+bars+lab+hits;
+  return {svg,table:dbTable(["Day","Answers","Right"],D.filter(d=>d.n).map(d=>[dmy(d.t),d.n,d.ok]))}; }
+function dbWeekly(A,W){ const WK=7*864e5, now=Date.now(), H=190,L=34,B=24,T=12, P=[];
+  for(let i=7;i>=0;i--){ const a=now-(i+1)*WK, b=now-i*WK, E=A.filter(e=>e.m!=="c"&&e.t>=a&&e.t<b), n=E.length, ok=E.filter(e=>e.ok).length; P.push({i,n,ok,p:n>=5?Math.round(ok/n*100):null}); }
+  const x=k=>L+12+(W-L-30)*k/7, y=v=>H-B-(H-B-T)*v/100;
+  let g=""; [0,25,50,75,100].forEach(v=>{ g+=`<line class="dbGrid" x1="${L}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}"/><text class="dbAx" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`; });
+  g+=`<line class="dbPass" x1="${L}" x2="${W-4}" y1="${y(80)}" y2="${y(80)}"/><text class="dbAx dbPassT" x="${W-6}" y="${y(80)-5}" text-anchor="end">80% pass mark</text>`;
+  let line="", pts="", hits="", lab="", prev=null;
+  P.forEach((q,k)=>{ if(q.p!==null){ line+=(prev===k-1?"L":"M")+x(k)+" "+y(q.p); prev=k; pts+=`<circle data-m="${k}" class="dbDot" cx="${x(k)}" cy="${y(q.p)}" r="4.5"/>`; }
+    hits+=`<rect class="dbHit" tabindex="0" data-k="${k}" data-tip="${dbEsc((q.i===0?"This week":q.i+" week"+(q.i>1?"s":"")+" ago")+": "+(q.p===null?(q.n?q.n+" answers (under 5, not plotted)":"no answers"):q.p+"% right of "+q.n))}" x="${x(k)-(W-L-30)/14}" y="${T}" width="${(W-L-30)/7}" height="${H-B-T}"/>`;
+    if(W>=420||k%2===1) lab+=`<text class="dbAx" x="${x(k)}" y="${H-6}" text-anchor="middle">${q.i===0?"This wk":"-"+q.i+" wk"}</text>`; });
+  const svg=dbSvgEl({viewBox:`0 0 ${W} ${H}`,class:"dbSvg",role:"img","aria-label":"Share of right answers per week, last 8 weeks."});
+  svg.innerHTML=g+`<line class="dbBase" x1="${L}" x2="${W-4}" y1="${H-B}" y2="${H-B}"/><path class="dbLine" d="${line}"/>`+pts+lab+hits;
+  return {svg,table:dbTable(["Week","Answers","Right","Share right"],P.map(q=>[q.i===0?"This week":q.i+" wk ago",q.n,q.ok,q.p===null?"–":q.p+"%"]))}; }
+function dbHBars(rows,max,fmt,pass){ /* rows: [label, value|null, note]; HTML so text stays readable on phones */
+  const box=el("div",{class:"dbHB"});
+  rows.forEach(([lab,v,note],i)=>{ const pct=v?Math.max(1,v/max*100):0;
+    box.append(el("div",{class:"dbHR dbHit",tabindex:"0","data-k":String(i),"data-tip":lab+": "+(note||fmt(v||0))}, el("span",{class:"dbHL"},lab),
+      el("span",{class:"dbHT"}, v?el("i",{class:"dbHBar","data-m":String(i),style:"width:"+pct+"%"}):"", pass?el("u",{class:"dbHPass",style:"left:"+(pass/max*100)+"%","aria-hidden":"true"}):""),
+      el("b",{class:"dbHV"+(v===null?" na":"")},v===null?"–":fmt(v)))); });
+  return box; }
+function renderDash(){ const m=document.getElementById("main"); m.innerHTML="";
+  const A=actGet(), ans=A.filter(e=>e.m!=="c"), ok=ans.filter(e=>e.ok).length, crs=new Set(A.filter(e=>e.m==="c").map(e=>e.k)).size, bs=badgeSummary(), st=streakDays();
+  m.append(el("div",{class:"dbHead noX"}, el("div",{class:"qKick"},"Statistics Dashboard"), el("h2",{class:"msH"},"Your progress at a glance"),
+    el("p",{class:"msSub"},"Built from your answers in Quick Quiz, Debates, Inspection and Training Courses. Saved on this device only.")));
+  const tile=(v,l)=>el("div",{class:"dbTile"}, el("b",{},v), el("span",{},l));
+  m.append(el("div",{class:"dbTiles noX"}, tile(String(ans.length),"answers"), tile(ans.length?Math.round(ok/ans.length*100)+"%":"–","right"), tile(xpTotal().toLocaleString("en-US"),"XP"),
+    tile(String(st),st===1?"day streak":"days streak"), tile(String(crs),"courses done"), tile(bs.got+"/"+bs.total,"badges")));
+  if(!ans.length){ m.append(el("div",{class:"dbEmpty noX"}, el("p",{},"No answers yet. Answer a few questions and your charts fill in here."), el("a",{class:"cta",href:"#practice"},"Go to Practice"))); return; }
+  const grid=el("div",{class:"dbGridW noX"}); m.append(grid); const W=Math.max(260,Math.round((innerWidth>860?(grid.clientWidth-14)/2:grid.clientWidth)-34));
+  const d1=dbDaily(A,W); grid.append(dbCard("Answers per day","Last 30 days",el("div",{class:"dbPlot"},d1.svg),d1.table));
+  const d2=dbWeekly(A,W); grid.append(dbCard("Right answers by week","Last 8 weeks · weeks with fewer than 5 answers are not plotted",el("div",{class:"dbPlot"},d2.svg),d2.table));
+  const MD=[["q","Quick Quiz"],["d","Debates"],["i","Inspection"]].map(([k,l])=>{ const E=ans.filter(e=>e.m===k), n=E.length, r=E.filter(e=>e.ok).length; return [l,n,n+" answers"+(n?", "+Math.round(r/n*100)+"% right":"")]; });
+  const mx=Math.max(...MD.map(r=>r[1]),1);
+  grid.append(dbCard("Answers by practice mode","All time",el("div",{class:"dbPlot"},dbHBars(MD.map(r=>[r[0],r[1]||0,r[2]]),mx,v=>String(v))),dbTable(["Mode","Answers"],MD.map(r=>[r[0],r[2]]))));
+  const S=procScores().slice().sort((a,b)=>(b.score??-1)-(a.score??-1));
+  grid.append(dbCard("Practice score by process","Line = 80% pass mark · a score needs 10 answers",el("div",{class:"dbPlot"},dbHBars(S.map(P=>[P.l,P.score,P.score===null?P.n+" answers, needs 10":P.score+"% from "+P.n+" answers"]),100,v=>v+"%",80)),
+    dbTable(["Process","Answers","Score"],S.map(P=>[P.l,P.n,P.score===null?"–":P.score+"%"]))));
+  grid.querySelectorAll(".dbPlot").forEach(dbTipOn);
+  m.append(el("p",{class:"msFoot noX"}, el("a",{href:"#me",onclick:e=>{ e.preventDefault(); qOpenScores(); }},"See scores and practice links →"), " · ", el("b",{},DOC_DISC)));
+}
+
 /* 3.25.0: top-right tools of the Home hero: About Qraft, helper, user icon (statistics / set-up) */
 function heroTools(){ /* ux325 */ const about=el("button",{class:"linkBtn qAbout heroAbout",type:"button",onclick:showLaunch},"About Qraft");
-  const chip=el("button",{class:"avChip heroChip",type:"button","aria-label":"My statistics and set-up",onclick:()=>{ if(profGet().done) location.hash="#me"; else planSheet("q"); }});
+  const chip=qProfBtn(el("button",{class:"avChip heroChip",type:"button"}));
   const d=el("div",{class:"qHeroTools"}, helpButton(), chip, qMenuBtn()); /* 4.15.1: About Qraft moved into the menu, helper centred */ setTimeout(()=>{ try{ profHdrRefresh(); }catch(e){} },0); return d; }
 function heroTop(show){
   const h=document.getElementById("heroTop"); if(!h) return;
@@ -6795,7 +6927,7 @@ function renderHome(openExplore){
   if(innerWidth<=700) m.append(hs);
   if(typeof homeSlot==="function") homeSlot(hs);
   if(typeof profHomeCard==="function") profHomeCard(m);
-  m.append(el("div",{class:"qUtil"}, svyButton(), contactButton(), trailerBtn(), el("span",{class:"hVer"},VERLINE)));
+  m.append(el("div",{class:"qUtil"}, svyButton(), contactButton(), el("span",{class:"hVer"},VERLINE))); /* 4.16.0: trailers moved to the menu (Take a tour) */
   if(openExplore) setTimeout(()=>{ const i=window.NAVSEARCH&&NAVSEARCH.querySelector("input"); if(i){ i.focus({preventScroll:true}); i.scrollIntoView({block:"center"}); } },80);
 }
 function renderGlossaryHome(host,body){
@@ -10728,7 +10860,7 @@ function route(){
   LAST_ROUTE=id;
   if(id==="practice"){ closeModal(); renderNav("practice"); renderPractice(); totals(); try{ if(navPinned()) pinScroll(); else window.scrollTo({top:0}); }catch(e){} return; }
   if(id==="gdp"){ closeModal(); renderNav("gdp"); renderGdp(); totals(); try{ if(navPinned()) pinScroll(); else window.scrollTo({top:0}); }catch(e){} return; }
-  if(["home","explore","dilemmas","map","sampling","bstats","tools","daily","stats","dates","audit","risk","rmtool","msa","grr","rmtools","impact","cvss","projects","qadrafts","me"].includes(id)){ closeModal(); renderNav(id); ({home:()=>renderHome(false),explore:()=>renderHome(true),dilemmas:renderDilemmas,map:renderMap,sampling:renderSampling,tools:()=>renderTools("daily"),daily:()=>renderTools("daily"),stats:()=>renderTools("stats"),risk:renderRisk,rmtool:renderRisk,msa:renderMsa,grr:renderGrr,rmtools:renderRmTools,impact:renderImpact,cvss:renderCvss,projects:renderProjects,bstats:renderBstats,qadrafts:renderQaDrafts,dates:renderDates,audit:renderAudit,me:renderMyStats})[id](); totals(); try{ if(navPinned()&&id!=="home") pinScroll(); else window.scrollTo({top:0}); }catch(e){} requestAnimationFrame(()=>{ const d=document.getElementById("dnav"); document.documentElement.style.setProperty("--navH",(d.offsetHeight)+"px"); }); return; }
+  if(["home","explore","dilemmas","map","sampling","bstats","tools","daily","stats","dates","audit","risk","rmtool","msa","grr","rmtools","impact","cvss","projects","qadrafts","me","dash"].includes(id)){ closeModal(); renderNav(id); ({home:()=>renderHome(false),explore:()=>renderHome(true),dilemmas:renderDilemmas,map:renderMap,sampling:renderSampling,tools:()=>renderTools("daily"),daily:()=>renderTools("daily"),stats:()=>renderTools("stats"),risk:renderRisk,rmtool:renderRisk,msa:renderMsa,grr:renderGrr,rmtools:renderRmTools,impact:renderImpact,cvss:renderCvss,projects:renderProjects,bstats:renderBstats,qadrafts:renderQaDrafts,dates:renderDates,audit:renderAudit,me:renderMyStats,dash:renderDash})[id](); totals(); try{ if(navPinned()&&id!=="home") pinScroll(); else window.scrollTo({top:0}); }catch(e){} requestAnimationFrame(()=>{ const d=document.getElementById("dnav"); document.documentElement.style.setProperty("--navH",(d.offsetHeight)+"px"); }); return; }
   if(id==="random"){ closeModal(); renderNav("random"); renderRandom(); totals(); try{ if(navPinned()) pinScroll(); else window.scrollTo({top:document.getElementById("dnav").offsetTop}); }catch(e){} requestAnimationFrame(()=>{ const d=document.getElementById("dnav"); document.documentElement.style.setProperty("--navH",(d.offsetHeight)+"px"); }); return; }
   const valid=CH.some(c=>c.id===id)?id:CH[0].id;
   if((pendingTab==="q"||pendingTab==="x"||pendingTab==="d")&&CH.some(c=>c.id===id)){ const t=pendingTab, h=pendingHit; pendingTab=null; pendingHit=null; practiceChapter(t,id,h); return; }
