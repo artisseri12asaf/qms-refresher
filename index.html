@@ -260,6 +260,7 @@ details.about > div{display:grid; gap:12px; margin-top:12px}
 .mhead{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px}
 .mhead h2{font-size:24px}
 .mclose{font:inherit; font-size:28px; line-height:1; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer}
+.bkBox p{margin:0 0 10px;line-height:1.5}.bkNow{font-weight:600}.bkLab{display:block;margin:14px 0 6px;font-weight:600}.bkFile{display:block;margin-top:6px;max-width:100%}.bkSt{min-height:1.4em;color:#9c2f22;margin:10px 0 0}
 .mact{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:14px}
 .cta{font:inherit; font-weight:700; font-size:17px; padding:12px 16px; border-radius:12px; border:0; background:var(--ink); color:var(--paper); cursor:pointer}
 .perfTop{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; margin-bottom:12px}
@@ -3194,7 +3195,7 @@ html header.top .appbar .bTitle b{font-size:19px !important} html header.top .ap
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.16.3</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.17.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -3515,9 +3516,12 @@ function modal(title,body){
   const box=el("div",{class:"mbox",role:"dialog","aria-modal":"true","aria-label":title});
   box.append(el("div",{class:"mhead"}, el("h2",{},title), el("button",{class:"mclose",type:"button","aria-label":"Close",onclick:closeModal},"×")));
   box.append(body); ov.append(box); document.body.append(ov); try{ xLink(box); }catch(e){}
+  ov._prev=document.activeElement;
+  ov.addEventListener("keydown",e=>{ if(e.key!=="Tab") return; const f=[...box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null); if(!f.length){ e.preventDefault(); return; } const a=f[0], z=f[f.length-1], cur=document.activeElement;
+    if(!box.contains(cur)){ e.preventDefault(); a.focus(); } else if(e.shiftKey&&cur===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&cur===z){ e.preventDefault(); a.focus(); } });
   setTimeout(()=>{ const f=box.querySelector("button, a, input"); if(f) f.focus(); },0);
 }
-function closeModal(){ const o=document.getElementById("ovl"); if(o) o.remove(); }
+function closeModal(){ const o=document.getElementById("ovl"); if(o){ const pv=o._prev; o.remove(); try{ if(pv&&pv!==document.body&&document.contains(pv)&&typeof pv.focus==="function") pv.focus({preventScroll:true}); }catch(e){} } }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
 function openPerf(){
   const s=stats(); const cov=s.total?Math.round(s.done/s.total*100):0; const [lv,col]=level(s.acc);
@@ -5020,7 +5024,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.16.3", APPDATE="06-DEC-2026";
+const APPVER="4.17.0", APPDATE="06-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Synthetic voice and credits","Course narration and the tour video use a synthetic (computer-generated) voice, not a recording of a real person. Voice model: Kokoro-82M (Apache License 2.0), run with kokoro-onnx (MIT License); the model was trained with data that includes Koniwa (tnc) and SIWIS recordings (CC BY). Tour music made with the FluidR3_GM sound font (MIT License). Where a course has no recording, your device’s own speech engine reads it."],
@@ -6443,7 +6447,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"06-DEC-2026","from":"12-NOV-2026","commits":520,"sessions":38,"hours":111.2,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",5.0]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",1.9,7]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"06-DEC-2026","from":"12-NOV-2026","commits":524,"sessions":39,"hours":111.9,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",5.6]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",2.6,11]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -6556,6 +6560,7 @@ const HELP_PARENT={sampling:"stats",bstats:"stats",msa:"stats",grr:"stats",rmtoo
 /* Feature database. r screen, t name, s where it is ("css" or "css||text", first visible match), h how to use it,
    k topic words, q typical questions (What can I / How do I / Where is / Which feature ...), go = screen to open if r has no route of its own */
 const HELP_FEAT=[
+{r:"home",t:"Back up progress",s:".avChip||profile",h:"Press your user icon (top right), then Back up or restore progress. Download a file with your answers, courses, badges and settings, and load it again on this or another device. Nothing is sent anywhere.",k:"backup back up restore progress export import save transfer move device lose data",q:["how do i back up my progress","how do i move my progress to another phone","can i restore my progress","will i lose my progress"]},
 {r:"dash",t:"Statistics Dashboard",s:".dbHead||Statistics Dashboard",h:"Charts of your answers per day, right answers by week, answers by practice mode and score by process. Open it from your user icon (top right): Statistics Dashboard. Hover or tap a bar for the numbers; Show as table under each chart. Saved on this device only.",k:"dashboard chart charts plot graph statistics progress trend accuracy",q:["where is the dashboard","show my charts","how is my accuracy trending"]},
 {r:"home",t:"Profile menu",s:".avChip||profile",h:"Press your user icon (top right) for Your Path, Statistics Dashboard, Scores, Badges and Completion Records.",k:"profile icon user badges records scores path certificate",q:["where are my badges","where are my records","where is my path"]},
 {r:"home",t:"Take a tour",s:".mnBtn||Menu",h:"Press the three-line menu (top right) and choose Take a tour to watch the Qraft video.",k:"trailer video tour watch",q:["where is the trailer","watch the video"]},
@@ -6832,6 +6837,37 @@ function qMenuItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
    ["Terms & Conditions",I("tc"),()=>openLegal("tc")],
    ["Privacy Policy",I("pp"),()=>openLegal("pp")],
    ["Disclaimers",I("disc"),()=>openNotices("Disclaimers")]]; }
+/* ===== 4.17.0 Reliability: back up / restore progress, direct links ===== */
+const BK_RX=/^(qah-|sc-qmsr-)/, BK_NO=/admin|budget|^qah-rw|issues|plan-view|plan-use|owner|pin|^qah-bk/i, BK_META="qah-bk-v1";
+function bkKeys(){ const o=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(BK_RX.test(k)&&!BK_NO.test(k)) o.push(k); } }catch(e){} return o.sort(); }
+function bkBuild(){ const d={}; bkKeys().forEach(k=>{ try{ d[k]=localStorage.getItem(k); }catch(e){} }); return {app:"qraft-progress",v:1,ver:APPVER,date:new Date().toISOString().slice(0,10),data:d}; }
+function bkSum(d){ const j=k=>{ try{ return JSON.parse(d[k]||"null"); }catch(e){ return null; } }; const st=j(KEY)||{}, act=j(ACT_KEY), cr=j(CRS_KEY)||{}, g=j(GDP_KEY);
+  return {answers:Object.keys(st).filter(k=>!k.startsWith("_")).length, activity:Array.isArray(act)?act.length:0, courses:Object.keys(cr).length+(g&&g.best!==undefined?1:0), keys:Object.keys(d).length}; }
+function bkCheck(txt){ let o; try{ o=JSON.parse(txt); }catch(e){ return {err:"That file is not a Qraft backup (it can’t be read)."}; }
+  if(!o||o.app!=="qraft-progress"||o.v!==1||!o.data||typeof o.data!=="object") return {err:"That file is not a Qraft progress backup."};
+  const d={}; let n=0, size=0;
+  for(const k of Object.keys(o.data)){ if(!BK_RX.test(k)||BK_NO.test(k)) continue; const v=o.data[k]; if(typeof v!=="string") continue; size+=k.length+v.length; if(size>4.5e6) return {err:"That backup is too large."}; d[k]=v; n++; }
+  if(!n) return {err:"The backup holds no progress."};
+  return {ok:true,data:d,date:o.date||"",ver:o.ver||""}; }
+function bkDo(name,blob,st){ saveFile(name,blob,st); try{ localStorage.setItem(BK_META,new Date().toISOString().slice(0,10)); }catch(e){} }
+function bkApply(d){ bkKeys().forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); Object.keys(d).forEach(k=>{ try{ localStorage.setItem(k,d[k]); }catch(e){} }); location.reload(); }
+function bkOpen(){ const cur=bkSum(bkBuild().data), st=el("p",{class:"bkSt",role:"status","aria-live":"polite"},"");
+  let last=""; try{ last=localStorage.getItem(BK_META)||""; }catch(e){}
+  const file=el("input",{type:"file",accept:".json,application/json","aria-label":"Choose a backup file",class:"bkFile",onchange:()=>{ const f=file.files&&file.files[0]; if(!f) return; if(f.size>5e6){ st.textContent="That file is too large for a backup."; return; }
+    const r=new FileReader(); r.onload=()=>{ const c=bkCheck(String(r.result||"")); if(c.err){ st.textContent=c.err; return; } const s=bkSum(c.data);
+      modalConfirm("Restore this backup?","Backup from "+(c.date||"an earlier day")+": "+s.answers+" answers, "+s.activity+" activity entries, "+s.courses+" completed courses. It replaces the progress now on this device ("+cur.answers+" answers, "+cur.activity+" activity entries, "+cur.courses+" completed courses). Make a backup first if you are not sure.","Replace and reload",()=>bkApply(c.data)); };
+    r.onerror=()=>{ st.textContent="That file could not be read."; }; r.readAsText(f); }});
+  const b=el("div",{class:"bkBox"},
+    el("p",{},"Your progress (answers, courses, badges, profile and settings) is stored only in this browser. A backup file lets you move it to another device or keep a safe copy. Nothing is sent anywhere."),
+    el("p",{class:"bkNow"},"Now on this device: "+cur.answers+" answers, "+cur.activity+" activity entries, "+cur.courses+" completed courses."+(last?" Last backup: "+last+".":" No backup yet.")),
+    el("div",{class:"mact"}, el("button",{class:"cta",type:"button",onclick:()=>bkDo("Qraft-progress-"+new Date().toISOString().slice(0,10)+".json",new Blob([JSON.stringify(bkBuild())],{type:"application/json"}),st)},"Back up now (download file)")),
+    el("label",{class:"bkLab"},"Restore from a backup file",file), st);
+  modal("Back up or restore progress",b); }
+let DEEP=null;
+function deepGo(d){ try{ if(!d) return;
+  if(d.k==="gdp"){ if(crsAll().some(c=>c.id===d.id)) crsRun([d.id]); }
+  else if(d.k==="audit"){ if(/^RE-\d+$/i.test(d.id)&&AUD_REAL.some(x=>x.id===d.id.toUpperCase())) audStart(audNewReal(d.id.toUpperCase())); else if(AUD_CASES.some(x=>x.id===d.id.toUpperCase())) audStart(audNew(d.id.toUpperCase())); } }catch(e){} }
+function deepLink(){ const m=/^#(gdp|audit)\/([A-Za-z0-9._-]{1,24})$/.exec(location.hash||""); if(!m) return false; DEEP={k:m[1],id:m[2]}; try{ history.replaceState(null,"","#"+m[1]); }catch(e){ location.hash="#"+m[1]; } route(); const d=DEEP; DEEP=null; setTimeout(()=>deepGo(d),400); return true; }
 function qProfItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
   return [
    p.done?null:["Set up profile",I("user"),()=>planSheet("q")],
@@ -6839,7 +6875,8 @@ function qProfItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
    ["Statistics Dashboard",I("dash"),()=>{ location.hash="#dash"; }],
    ["Scores",I("score"),()=>qOpenScores()],
    ["Badges",I("badge"),()=>openBadges()],
-   ["Completion Records",I("rec"),()=>openRecords()]].filter(Boolean); }
+   ["Completion Records",I("rec"),()=>openRecords()],
+   ["Back up or restore progress",I("rec"),()=>bkOpen()]].filter(Boolean); }
 function qOpenPath(){ modal("Your path", el("div",{class:"qPathBox"}, pathCard(false))); }
 function qOpenScores(){ const sc=()=>{ const s=document.querySelector("#main .msSec"); if(s) s.scrollIntoView({block:"start",behavior:"auto"}); };
   if(location.hash==="#me") sc(); else { location.hash="#me"; setTimeout(sc,320); } }
@@ -7484,7 +7521,7 @@ function invSvg(look,expr){ const L=INV_LOOKS[look]||INV_LOOKS[0], P=INV_PHOTO[L
 const INV_WATCH='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M12 30 C4 30 3 20 10 18 C9 9 20 6 25 11 C29 3 43 3 46 11 C54 9 61 16 57 23 C63 28 58 37 50 35 C47 42 35 42 32 37 C27 42 16 40 12 30Z" fill="#fff" stroke="#9aa5b3" stroke-width="1.2"/><circle cx="7" cy="40" r="3" fill="#fff" stroke="#9aa5b3" stroke-width="1"/><circle cx="2.6" cy="46" r="1.7" fill="#fff" stroke="#9aa5b3" stroke-width="0.9"/>'
  +'<g transform="translate(32 22)"><rect x="-4" y="-14" width="8" height="7" rx="1.5" fill="#5b6675"/><rect x="-4" y="7" width="8" height="7" rx="1.5" fill="#5b6675"/><circle r="8" fill="#f4f6f8" stroke="#3b4350" stroke-width="2"/><path d="M0 0 L0 -5 M0 0 L3.6 2" stroke="#3b4350" stroke-width="1.6" stroke-linecap="round"/><circle r="1" fill="#3b4350"/></g></svg>';
 function invPick(st){ const s=Math.abs(st.seed|0); return s%INV_LOOKS.length; }
-function invExpr(st,k){ let x=Math.abs(st.seed|0)+1; const o=INV_EXPR.slice(); for(let i=o.length-1;i>0;i--){ x=(x*1103515245+12345)%2147483648; const j=Math.floor(x/65536)%(i+1); [o[i],o[j]]=[o[j],o[i]]; } return o[k%o.length]; }
+function invExpr(st,k){ let x=Math.abs(st.seed|0)+1; const o=INV_EXPR.slice(); for(let i=o.length-1;i>0;i--){ x=(x*1103515245+12345)%2147483648; const j=Math.floor(x/65536)%(i+1); [o[i],o[j]]=[o[j],o[i]]; } const e=o[k%o.length]; return (k===0&&e==="pointing")?o[1]:e; } /* 4.17.0: never the pointing-finger photo on the first question (owner) */
 /* 1.12.0 investigator motion, size and position preferences, and read-aloud voice */
 const INV_PREF_KEY="qah-inv-pref";
 function invPref(){ let p={}; try{ p=JSON.parse(localStorage.getItem(INV_PREF_KEY)||"{}")||{}; }catch(e){} return {size:"l", place:p.place==="top"?"top":"side", voice:!!p.voice, rate:[0.75,1,1.5,2].includes(p.rate)?p.rate:1}; }
@@ -10874,6 +10911,7 @@ function navMiniBuild(){ const n=document.getElementById("navRow2"); if(!n) retu
 function pinScroll(){ const n=document.getElementById("navRow2"); if(!n||!WIDE()) return; const go=()=>{ const y=n.getBoundingClientRect().bottom+window.scrollY-topH()-44; window.scrollTo({top:Math.max(0,y)}); topBar(); }; go(); requestAnimationFrame(()=>{ go(); setTimeout(go,60); }); }
 let LAST_ROUTE=null;
 function route(){
+  if(typeof deepLink==="function"&&deepLink()) return; /* 4.17.0: #gdp/capa, #audit/RE-012 */
   if(document.querySelector("#ovl .gdp")) closeModal(); /* 4.9.1: a course never stays open over another page */
   const id=(location.hash||"").slice(1)||"home";
   { const R=document.documentElement; R.dataset.navc=["home","explore","practice"].includes(id)?"":"1"; R.classList.remove("navShow"); } /* 4.10.0 compact menu on inner screens */
@@ -10920,9 +10958,16 @@ window.addEventListener("hashchange",route);
 route();
 window.addEventListener("resize",()=>{ topBar(); });
 (function(){ let on=true; try{ on=localStorage.getItem(LKEY)!=="off"; }catch(e){} if(on) showLaunch(); try{ visitTouch(); }catch(e){} lastSave(); try{ badgeCheck(true); }catch(e){} setTimeout(continuePrompt,5800); setTimeout(()=>{ try{ const n=streakDays(); if(n>=2&&!document.getElementById("ovl")) celeOnce("streak"+new Date().toDateString(),n+"-day streak","You practised "+n+" days in a row. A missed day does not reset anything."); }catch(e){} },9000); })();
-if("serviceWorker" in navigator){ let reloaded=false; const hadCtl=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(hadCtl&&!reloaded){ reloaded=true; location.reload(); } });
-  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{ r.update(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") r.update(); }); }).catch(()=>{}); }); }
+if("serviceWorker" in navigator){ let asked=false;
+  const note=w=>{ if(document.getElementById("updNote")) return; const n=document.createElement("div"); n.id="updNote"; n.setAttribute("role","status");
+    n.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:0 auto;z-index:99999;background:#fbf7ea;color:#1d3b2f;border:1.5px solid #1d3b2f;border-left:8px solid #c9a227;border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18)";
+    const t=document.createElement("span"); t.style.flex="1 1 220px"; t.textContent="A new version of Qraft is ready. Reload when you reach a good stopping point."; n.append(t);
+    const bt=(l,f)=>{ const x=document.createElement("button"); x.type="button"; x.textContent=l; x.style.cssText="font:inherit;font-weight:700;padding:8px 12px;min-height:40px;border:1.5px solid #1d3b2f;border-radius:8px;background:#fff;color:#1d3b2f;cursor:pointer"; x.onclick=f; return x; };
+    n.append(bt("Reload now",()=>{ asked=true; try{ w.postMessage({type:"SKIP_WAITING"}); }catch(e){ location.reload(); } }), bt("Later",()=>n.remove())); document.body.append(n); };
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(asked) location.reload(); });
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{ if(r.waiting&&navigator.serviceWorker.controller) note(r.waiting);
+    r.addEventListener("updatefound",()=>{ const w=r.installing; if(w) w.addEventListener("statechange",()=>{ if(w.state==="installed"&&navigator.serviceWorker.controller) note(w); }); });
+    r.update(); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") r.update(); }); }).catch(()=>{}); }); }
 </script>
 </body>
 </html>
