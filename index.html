@@ -3200,10 +3200,87 @@ html header.top .appbar .bTitle b{font-size:19px !important} html header.top .ap
 .gapL{display:block;font-size:.85rem;color:var(--muted)}.gapPri{padding:6px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
 .gapRec{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.gapRec small{display:block;color:var(--muted)}
 @media (max-width:700px){.gapPlanRow{grid-template-columns:1fr}.gapTwo{grid-template-columns:1fr}.gapRec{grid-template-columns:1fr}}
+
+/* ===== 4.20.0 question progress line: one horizontal row, same on phone and desktop ===== */
+.audBar{flex-wrap:wrap}
+.audBar>span{white-space:nowrap}
+.audBar .audTrail{flex:1 1 150px; min-width:120px; max-width:420px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:3px; flex-wrap:nowrap}
+.audBar .audTrail i{width:auto; min-width:0; height:12px}
+@media (max-width:640px){ .audBar .audTrail{max-width:none} .audBar .sesActs{flex:1 1 100%; justify-content:flex-start} }
+
+/* ===== 4.20.0 Home compaction, motivating cards, compact inspection cards, courses restyle, Statistical Tools ===== */
+@media (min-width:861px){ .hRow .tryCard{order:-1} }
+.hRow{gap:14px !important; margin-top:12px !important}
+.hRow .dayCard{padding:12px 14px !important; gap:8px 12px !important; align-content:space-between !important}
+.hRow .dayCard .dayTxt p:not(.dayWhy){-webkit-line-clamp:2 !important}
+.hRow .dayCard .dayTxt h3{margin:2px 0 0 !important}
+.hRow .dayCard .dayMeta{margin-top:6px}
+.hRow .dayCard .dayStamp{top:8px !important; right:10px !important; font-size:10px !important; padding:1px 7px !important}
+.hRow .dayDate{display:none} .hRow .dayEye{white-space:nowrap}
+.hRow .dayReal .dayEye{padding-right:0 !important}
+.hRow .dayCard .dayNext{display:none}
+.hRow .tryCard{padding:12px 16px 10px !important}
+.hRow .tryCard h3{font-size:15.5px !important; margin:8px 0 !important}
+.hRow .tryCard button.tcO{padding:6px 10px !important; margin-bottom:5px !important; font-size:13.5px}
+.hRow .tryCard .tcAct{margin-top:6px}
+.hRow .tryCard .tcMore,.hRow .tryCard .tcGo{padding:8px 12px !important}
+.pxGrid{gap:12px !important}
+.pxCard{padding:12px 16px !important; gap:12px !important}
+.pxCard .pxIco.inkIco{width:70px !important; height:60px !important}
+.pxCard h3{font-size:19px !important; margin:0 0 2px !important}
+.pxCard p{margin:0 0 4px !important; font-size:14px !important; line-height:1.35}
+.pxCard .pxMeta{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; font-size:12.5px}
+.audModes{gap:12px !important}
+@media (min-width:701px){
+ .audMode{display:grid !important; grid-template-columns:auto 1fr; column-gap:14px; row-gap:1px; align-items:center; align-content:center; padding:12px 16px !important; min-height:0 !important}
+ .audMode .qmIco.inkIco{grid-row:1 / span 4; width:76px !important; height:64px !important; margin:0 !important}
+ .audMode b{font-size:19px !important} .audMode p{font-size:14px !important; line-height:1.35 !important; margin:0 !important}
+ .audMode small{font-size:12.5px !important}
+ .audMode .qmGo{margin:0 !important; padding:2px 0 0 !important; justify-self:start}
+}
+.modeStamp{position:absolute; bottom:14px; right:14px; transform:rotate(-5deg); border:2px solid #b3261e; color:#b3261e; padding:1px 8px; border-radius:4px; font:800 10.5px/1.3 system-ui,sans-serif; letter-spacing:.09em; text-transform:uppercase; background:rgba(255,253,246,.7); pointer-events:none; z-index:2}
+@media (max-width:700px){ .modeStamp{bottom:10px; right:10px; font-size:9.5px} }
+/* Training Courses: ticket cards in the colour of each course */
+.crsGrid{grid-template-columns:repeat(auto-fill,minmax(360px,1fr)) !important; gap:16px !important}
+.crsCard{grid-template-columns:auto 78px 1fr auto !important}
+:root:not([data-theme="dark"]) .crsGrid>.crsCard{--cc:#2b7299; position:relative; overflow:visible; padding:14px 16px 14px 14px !important; border:1.5px solid color-mix(in srgb,var(--cc) 30%,var(--q-line,#d8e0da)) !important; border-left:7px solid var(--cc) !important; border-radius:14px !important;
+ background:linear-gradient(180deg,var(--q-surface,#fffefa),color-mix(in srgb,var(--cc) 7%,var(--q-surface,#fffefa))) !important; box-shadow:4px 5px 0 color-mix(in srgb,var(--cc) 13%,transparent) !important; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease !important}
+:root:not([data-theme="dark"]) .crsGrid>.crsCard:hover,:root:not([data-theme="dark"]) .crsGrid>.crsCard:focus-within{transform:translateY(-4px) rotate(-.35deg) !important; border-color:var(--cc) !important; box-shadow:0 16px 28px color-mix(in srgb,var(--cc) 20%,transparent), 5px 6px 0 color-mix(in srgb,var(--cc) 24%,transparent) !important}
+.crsCard .crsArt{width:78px !important; height:78px; display:grid; place-items:center; border-radius:18px; background:color-mix(in srgb,var(--cc) 12%,#fffdf6); transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.crsCard .crsArt svg{width:64px !important; height:auto}
+.crsCard:hover .crsArt,.crsCard:focus-within .crsArt{transform:scale(1.1) rotate(-5deg)}
+.crsCard .crsTxt h3{font-size:17.5px !important; color:var(--cc); filter:brightness(.8)}
+.crsCard .crsTag{background:color-mix(in srgb,var(--cc) 14%,#fff) !important; color:#1d3b2f !important; font-weight:700}
+.crsCard .crsOne{--b:var(--cc); min-width:92px; border-radius:999px !important; border:2px solid var(--cc) !important; color:var(--cc) !important; background:transparent !important; font-weight:800; transition:background .15s,color .15s,transform .15s; filter:brightness(.85)}
+.crsCard .crsOne::after{content:" \2192"; display:inline-block; transition:transform .18s}
+.crsCard:hover .crsOne,.crsCard:focus-within .crsOne,.crsCard .crsOne:hover{background:var(--cc) !important; color:#fff !important; filter:none; transform:scale(1.04)}
+.crsCard:hover .crsOne::after{transform:translateX(3px)}
+.crsCard.won::before{content:"\2713"; position:absolute; top:-9px; right:12px; width:26px; height:26px; border-radius:50%; background:#e6b84f; color:#1d3b2f; font-weight:900; display:grid; place-items:center; border:2px solid #1d3b2f; transform:rotate(8deg)}
+:root:not([data-theme="dark"]) .crsGrid>.crsCard.sel{outline:3px solid var(--cc); outline-offset:2px; border-color:var(--cc) !important}
+.crsCard .crsSt.ok{background:#fbe9b0 !important; color:#5a430b !important; font-weight:800}
+.crsPick input{accent-color:var(--cc,#12A150)} .crsOrd{background:var(--cc,#12A150) !important}
+.crsFilt{display:inline-flex; gap:6px; flex-wrap:wrap}
+.crsFilt button{font:700 13px/1 system-ui,sans-serif; padding:7px 12px; border-radius:999px; border:1.5px solid #1d3b2f; background:transparent; color:#1d3b2f; cursor:pointer; transition:background .15s,transform .15s}
+.crsFilt button:hover{background:#efe6c9; transform:translateY(-1px)} .crsFilt button[aria-pressed="true"]{background:#1d3b2f; color:#fffdf6}
+@media (max-width:640px){ .crsGrid{grid-template-columns:1fr !important} .crsCard .crsArt{width:56px !important; height:56px} .crsCard .crsArt svg{width:46px !important} .crsCard{grid-template-columns:auto 56px 1fr !important} }
+@media (prefers-reduced-motion: reduce){ .crsCard,.crsCard .crsArt,.crsCard .crsOne{transition:none !important} :root:not([data-theme="dark"]) .crsGrid>.crsCard:hover,:root:not([data-theme="dark"]) .crsGrid>.crsCard:focus-within{transform:none !important} .crsCard:hover .crsArt{transform:none} }
+/* Statistical Tools */
+.statsLook .toolGrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important; margin-top:6px}
+.statsLook .toolCard{position:relative; display:grid !important; grid-template-columns:auto 1fr !important; grid-template-rows:none !important; column-gap:16px; row-gap:3px; align-items:center; padding:14px 18px !important; background:#f3eddc !important; border:1.5px solid #1d3b2f !important; border-radius:6px !important; box-shadow:5px 6px 0 rgba(29,59,47,.14) !important; transition:transform .16s, box-shadow .16s}
+.statsLook .toolCard:hover,.statsLook .toolCard:focus-visible{transform:translateY(-3px) rotate(-.3deg); box-shadow:7px 9px 0 rgba(29,59,47,.2) !important}
+.statsLook .toolCard .toolIco{grid-row:1 / span 3 !important; width:104px; height:78px; border-radius:0; background:none !important; display:block}
+.statsLook .toolCard .toolIco svg{width:100%; height:100%}
+.statsLook .toolCard > b,.statsLook .toolCard > span:not(.toolIco){grid-column:2 !important} .statsLook .toolCard > b{font-family:"Fraunces",Georgia,serif; font-weight:600; font-size:19px; color:#1d3b2f; line-height:1.2}
+.statsLook .toolCard > span:not(.toolIco){font-size:14px !important; line-height:1.4; color:#3c4d44 !important}
+.statsLook .toolCard::after{content:"Open \2192"; grid-column:2; font:italic 600 15px Fraunces,Georgia,serif; color:#0B7F3A; justify-self:start; margin-top:2px}
+.statsLook .chHead{background:#f3eddc !important; border:1.5px solid #1d3b2f !important; border-radius:6px !important; box-shadow:5px 6px 0 rgba(29,59,47,.14) !important}
+.scrArt-stats{width:auto !important}
+@media (max-width:700px){ .statsLook .toolGrid{grid-template-columns:1fr !important} .statsLook .toolCard .toolIco{width:80px; height:62px} .scrArt-stats{display:none} }
+@media (prefers-reduced-motion: reduce){ .statsLook .toolCard{transition:none} .statsLook .toolCard:hover{transform:none} }
 </style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.19.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.20.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -3633,10 +3710,10 @@ const CRS_BAN={gdp:"<svg viewBox=\"0 0 640 190\" xmlns=\"http://www.w3.org/2000/
 (function(){ try{ if(!document.getElementById("inkDefs")){ const d=document.createElement("div"); d.id="inkDefs"; d.setAttribute("aria-hidden","true"); d.style.cssText="position:absolute;width:0;height:0;overflow:hidden"; d.innerHTML='<svg width="0" height="0" focusable="false">'+INK_DEFS+"</svg>"; (document.body||document.documentElement).prepend(d); } }catch(e){} })();
 function inkStage(card){ const st=el("div",{class:"inkStage"}, el("div",{class:"inkTape","aria-hidden":"true"}), el("div",{class:"inkPlate",html:INK_PLATE})); if(card) st.append(card); return st; }
 function pxCards(){ const T=modStats("train"), D=modStats("dil"), A=modStats("audit"), C=(typeof crsAll==="function"?crsAll():[]), won=C.filter(c=>c.best!==undefined&&c.best>=Math.ceil(c.total*0.8)).length;
-  return [["quiz","Quick Quiz","10 questions, then your score.","About 5 min","#random",pxProg(T.line),()=>{ rnd.sess=null; rnd.cur=null; }],
-   ["dil","Debate","A set of 5 situations: pick a resolution and compare the outcomes.","About 10 min","#dilemmas",pxProg(D.line),()=>{ dsel.mode="set"; dsel.set=null; }],
-   ["insp","Inspection","A virtual FDA inspection: the investigator follows your answers. Pass mark 80%.","20 to 40 min","#audit",pxProg(A.line),null],
-   ["crs","Training Course","A short course: right and wrong examples, golden rules and a 10-question check.","10 to 15 min","#gdp",pxProg(C.filter(c=>c.best!==undefined).length+" courses completed"),null]]; }
+  return [["quiz","Quick Quiz","Warm up your brain with 10 fast questions. Finish with a score to beat tomorrow.","About 5 min","#random",pxProg(T.line),()=>{ rnd.sess=null; rnd.cur=null; }],
+   ["dil","Debate","Make the call in 5 tough situations. See how your judgement compares with the experts.","About 10 min","#dilemmas",pxProg(D.line),()=>{ dsel.mode="set"; dsel.set=null; }],
+   ["insp","Inspection","Answer the investigator one question at a time. Walk out inspection-ready.","20 to 40 min","#audit",pxProg(A.line),null],
+   ["crs","Training Course","Study right and wrong examples, then pass the check. Earn a badge to show for it.","10 to 15 min","#gdp",pxProg(C.filter(c=>c.best!==undefined).length+" courses completed"),null]]; }
 function renderPractice(){ const m=document.getElementById("main"); m.innerHTML="";
   m.append(el("section",{class:"chHead pxHead"}, el("div",{class:"hTxt"}, el("div",{class:"eyebrow"},"Practice"), el("h2",{},"How do you want to practice today?"),
     el("p",{},"Four ways to train. Each one ends with clear feedback."))));
@@ -5032,7 +5109,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.19.0", APPDATE="07-DEC-2026";
+const APPVER="4.20.0", APPDATE="07-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Synthetic voice and credits","Course narration and the tour video use a synthetic (computer-generated) voice, not a recording of a real person. Voice model: Kokoro-82M (Apache License 2.0), run with kokoro-onnx (MIT License); the model was trained with data that includes Koniwa (tnc) and SIWIS recordings (CC BY). Tour music made with the FluidR3_GM sound font (MIT License). Where a course has no recording, your device’s own speech engine reads it."],
@@ -7266,13 +7343,13 @@ function homeSlot(host){ const {it,S}=dayPick(); const today=dayIso();
     real?el("span",{class:"dayStamp","aria-label":"Based on an FDA warning letter"},"FDA warning letter"):"",
     photo?el("img",{class:"dayPhoto",src:photo.src,alt:photo.alt||"",title:photo.credit||""}):ic,
     el("div",{class:"dayTxt"},
-      el("div",{class:"dayEye"},"Today's suggestion · "+dl),
+      el("div",{class:"dayEye"},"Today's suggestion",el("span",{class:"dayDate"}," · "+dl)),
       el("h3",{},it.title),
       el("small",{class:"dayLab"},it.lab),
-      el("p",{},real?"A real inspection story. Can you spot what went wrong before the investigator does? The real outcome is revealed at the closing meeting.":it.desc),
+      el("p",{},real?"A real inspection story. Spot what went wrong before the investigator does.":it.desc),
       el("div",{class:"dayMeta"}, ...it.meta.map(m=>el("span",{},m))),
       it.why?el("p",{class:"dayWhy"},it.why):""),
-    el("div",{class:"dayAct"}, go, el("small",{class:"dayStreak"},streak?(doneToday?"✓ Practiced today · ":"")+streak+"-day streak":"Practice today to start a streak"), el("small",{class:"dayNext"},"A new suggestion every day"))));
+    el("div",{class:"dayAct"}, go, el("small",{class:"dayStreak"},streak?(doneToday?"✓ Practiced today · ":"")+streak+"-day streak":"Practice today to start a streak"), el("small",{class:"dayNext"},"New every day"))));
   if(tc) host.append(tc);
 }
 
@@ -7598,13 +7675,13 @@ function invSimH(st){ const id=st&&st.c&&st.c.id; return id?invHash("insp|"+id):
 const INSP_AU={id:null,au:null,cur:null,un:0};
 function inspUse(id){ if(!id||typeof INSP_VOICE==="undefined"||!INSP_VOICE[id]){ INSP_AU.id=id||null; INSP_AU.au=null; return; } if(INSP_AU.id===id&&INSP_AU.au) return; INSP_AU.id=id; INSP_AU.un=0;
   try{ const a=new Audio(); a.preload="auto"; a.addEventListener("error",()=>{ if(INSP_AU.au===a) INSP_AU.au=null; }); a.src="voice/i_"+id+".mp3?v="+APPVER; INSP_AU.au=a; }catch(e){ INSP_AU.au=null; } }
-function inspUnlock(){ const a=INSP_AU.au; if(!a||INSP_AU.un) return; INSP_AU.un=1; try{ a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{ a.pause(); a.muted=false; }).catch(()=>{ a.muted=false; }); else { a.pause(); a.muted=false; } }catch(e){ a.muted=false; } }
+function inspUnlock(){ const a=INSP_AU.au; if(!a||INSP_AU.un) return; INSP_AU.un=1; try{ a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{ if(!INSP_AU.cur) a.pause(); a.muted=false; }).catch(()=>{ a.muted=false; }); else { if(!INSP_AU.cur) a.pause(); a.muted=false; } }catch(e){ a.muted=false; } }
 function inspHas(){ const id=AUD&&AUD.st&&AUD.st.c&&AUD.st.c.id; if(AUD&&AUD.st&&AUD.st.done&&typeof INSP_CLOSE!=="undefined") return true; return !!(id&&typeof INSP_VOICE!=="undefined"&&INSP_VOICE[id]); }
 /* ===== 4.18.0 Closing meeting: recorded from fixed pieces (one clip per sentence part), per investigator gender ===== */
 function invPieces(text){ return String(text).replace(/\s+/g," ").trim().split(/(?<=[.?!:;])\s+/).filter(Boolean).map(t=>({t,k:t.replace(/[.?!:;]+$/,"").trim(),end:(t.match(/[.?!:;]$/)||["."])[0]})); }
 const INSP_CA={f:null,m:null};
 function inspCloseAud(g){ if(typeof INSP_CLOSE==="undefined"||!INSP_CLOSE[g]) return null; if(INSP_CA[g]) return INSP_CA[g]; try{ const a=new Audio(); a.preload="auto"; a.addEventListener("error",()=>{ if(INSP_CA[g]===a) INSP_CA[g]=null; }); a.src="voice/i_close_"+g+".mp3?v="+APPVER; INSP_CA[g]=a; }catch(e){ INSP_CA[g]=null; } return INSP_CA[g]; }
-function inspCloseUnlock(g){ const a=inspCloseAud(g); if(!a||a._un) return; a._un=1; try{ a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{ a.pause(); a.muted=false; }).catch(()=>{ a.muted=false; }); else { a.pause(); a.muted=false; } }catch(e){ a.muted=false; } }
+function inspCloseUnlock(g){ const a=inspCloseAud(g); if(!a||a._un) return; a._un=1; try{ a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{ if(!INSP_AU.cur) a.pause(); a.muted=false; }).catch(()=>{ a.muted=false; }); else { if(!INSP_AU.cur) a.pause(); a.muted=false; } }catch(e){ a.muted=false; } }
 function inspCloseSeq(text,g){ if(typeof INSP_CLOSE==="undefined"||!INSP_CLOSE[g]) return null; const M=INSP_CLOSE[g], seq=invPieces(text).map(p=>({p,r:M[c2h(p.k)]})); return seq.length&&seq.every(x=>x.r)?seq:null; }
 function inspClose(text,g,av,id,fail){ const seq=inspCloseSeq(text,g); if(!seq) return false; const a=inspCloseAud(g); if(!a) return false;
   if(INSP_AU.cur) INSP_AU.cur.stop();
@@ -7617,7 +7694,7 @@ function inspClose(text,g,av,id,fail){ const seq=inspCloseSeq(text,g); if(!seq) 
   let k=0, iv=null, to=null, alive=true, last=-1, gapUntil=0; const rate=invPref().rate;
   const stop=()=>{ if(!alive) return; alive=false; if(iv){ clearInterval(iv); iv=null; } if(to){ clearTimeout(to); to=null; } try{ a.pause(); }catch(e){} if(av) av.classList.remove("talk"); clear(); if(INSP_AU.cur===cur) INSP_AU.cur=null; };
   const cur={stop}; INSP_AU.cur=cur;
-  const piece=()=>{ if(!alive||id!==INV_SAY) return; const r=seq[k].r; try{ a.playbackRate=rate; a.currentTime=r[0]; }catch(e){} const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{ if(k===0){ stop(); INSP_CA[g]=null; if(fail) fail(); } }); };
+  const piece=()=>{ if(!alive||id!==INV_SAY) return; const r=seq[k].r; try{ a.playbackRate=rate; a.currentTime=r[0]; }catch(e){} a.muted=false; const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{ if(k===0){ stop(); INSP_CA[g]=null; if(fail) fail(); } }); };
   const tick=()=>{ if(id!==INV_SAY||!alive){ stop(); return; } if(Date.now()<gapUntil) return; const r=seq[k].r, t=a.currentTime;
     if(t>=r[0]+r[1]-0.03||a.ended){ try{ a.pause(); }catch(e){} const gp=(seq[k].p.end===":"||seq[k].p.end===";")?200:340; k++; if(k>=seq.length){ stop(); return; } gapUntil=Date.now()+gp/rate; to=setTimeout(piece,gp/rate); return; }
     const fr=Math.max(0,Math.min(1,(t-r[0])/r[1])), f=(B[k]+fr*L[k])/LT*tot; let i=cum.findIndex(x=>x>=f); if(i<0) i=cum.length-1; if(i!==last){ last=i; mark(i); } };
@@ -7635,7 +7712,7 @@ function inspRec(text,g,av,id,fail){ const sim=AUD&&AUD.st&&AUD.st.c&&AUD.st.c.i
   const s=r[0], d=r[1]; let iv=null, alive=true, last=-1;
   const stop=()=>{ if(!alive) return; alive=false; if(iv){ clearInterval(iv); iv=null; } try{ a.pause(); }catch(e){} if(av) av.classList.remove("talk"); clear(); if(INSP_AU.cur===cur) INSP_AU.cur=null; };
   const cur={stop}; INSP_AU.cur=cur;
-  try{ a.playbackRate=invPref().rate; a.currentTime=s; }catch(e){}
+  try{ a.muted=false; a.playbackRate=invPref().rate; a.currentTime=s; }catch(e){}
   const pr=a.play();
   const start=()=>{ if(!alive||id!==INV_SAY) return; if(av) av.classList.add("talk"); if(words[0]) invFollow(words[0]);
     iv=setInterval(()=>{ if(id!==INV_SAY||!alive){ stop(); return; } const t=a.currentTime; if(t>=s+d-0.03||a.ended){ stop(); return; } const f=inspFrac(r,t-s,d)*tot; let i=cum.findIndex(c=>c>=f); if(i<0) i=cum.length-1; if(i!==last){ last=i; mark(i); } },40); };
@@ -7753,11 +7830,11 @@ function renderAudit(){ setTimeout(()=>{ try{ planMark(document.getElementById("
     m.querySelector(".hTxt").append(fltBar({pool:audPool,q:aq,setQ:v=>{ audSel.q=v; },onChange:()=>renderAudit()}));
     const hw=aq?el("div",{class:"card audHits"}, el("h3",{class:"secTitle"},hits.length?hits.length+" matching simulation"+(hits.length===1?"":"s"):"No simulation matches"), hits.length?el("div",{class:"caseGrid"},...hits):el("p",{class:"src"},"Try another topic, level or device type.")):"";
     const nC=AUD_CASES.filter(c=>audOkC(c)).length, nT=AUD_TSETS.flatMap(T=>T.scen.filter(S=>audOkS(S,T))).length;
-    const MD=[["c","Study case","Work through a complete device file, from design controls to post-market.",nC+" device cases · 20 questions each",dc],["t","QMS topic","Focus on one quality-system area, such as CAPA, suppliers or complaints.",AUD_TSETS.length+" topics · "+nT+" scenarios · 12 questions each",dt],["r","Real Event","Start from a real FDA warning letter. The real outcome is revealed at the closing meeting.",RR.length+" cases · up to 20 questions",dr]];
+    const MD=[["c","Study case","Defend a whole device file, design to post-market. Build real inspection stamina.",nC+" cases · 20 questions",dc],["t","QMS topic","Drill one area, such as CAPA or suppliers. Turn a weak spot into a strength.",AUD_TSETS.length+" topics · "+nT+" scenarios",dt],["r","Real Event","Start from a real FDA warning letter. Spot the failure before the investigator does.",RR.length+" cases · up to 20 questions",dr]];
     const mc=el("div",{class:"qModes audModes"});
     const sync=()=>{ MD.forEach(([k,,,,d])=>{ const o=audSel.open===k; d.open=o; mc.querySelector('[data-mode="'+k+'"]').setAttribute("aria-pressed",String(o)); }); };
     MD.forEach(([k,t,d,n,det])=>mc.append(el("button",{class:"qMode audMode",type:"button","data-mode":k,"aria-pressed":"false",onclick:()=>{ audSel.open=audSel.open===k?null:k; sync(); if(audSel.open) det.scrollIntoView({block:"nearest",behavior:"smooth"}); }},
-      el("span",{class:"qmIco inkIco",html:INK_AUD[k]}), el("b",{},t), el("p",{},d), el("small",{},n), el("span",{class:"qmGo"},"Choose \u2192"))));
+      el("span",{class:"qmIco inkIco",html:INK_AUD[k]}), el("b",{},t), el("p",{},d), el("small",{},n), el("span",{class:"qmGo"},"Choose \u2192"), k==="r"?el("span",{class:"modeStamp","aria-label":"Based on a real FDA warning letter"},"FDA warning letter"):null)));
     sync();
     m.append(hw, mc, dc, dt, dr);
     return;
@@ -11071,6 +11148,25 @@ function trimState(o){ if(!o||o._trim1||!TRIM_MAP) return o; const n={};
     m=k.match(/^(.+)-(\d+)$/); if(m&&TRIM_MAP[m[1]]){ const t=TRIM_MAP[m[1]].q[+m[2]]; if(t>=0) n[m[1]+"-"+t]=v; return; }
     n[k]=v; });
   n._trim1=1; return n; }
+
+/* ===== 4.20.0 courses filter + course colours, Statistical Tools look ===== */
+SCR_ART.stats="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMzAwIDEzMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiByb2xlPSJpbWciPjxkZWZzPjxmaWx0ZXIgaWQ9InciIHg9Ii0zJSIgeT0iLTMlIiB3aWR0aD0iMTA2JSIgaGVpZ2h0PSIxMDYlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMiIgbnVtT2N0YXZlcz0iMiIgc2VlZD0iMyIgcmVzdWx0PSJuIi8+PGZlRGlzcGxhY2VtZW50TWFwIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9Im4iIHNjYWxlPSIyLjQiLz48L2ZpbHRlcj48cGF0dGVybiBpZD0iaCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQwKSI+PGxpbmUgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjQiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIuNiIgb3BhY2l0eT0iLjUiLz48L3BhdHRlcm4+PHBhdHRlcm4gaWQ9ImciIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMiIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEyIDBIMFYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9Ii40IiBvcGFjaXR5PSIuMTQiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMTMwIiBmaWxsPSIjZjNlZGRjIi8+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIxMzAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI1IiB5PSI1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9IjEiLz48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjg0IiBoZWlnaHQ9IjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9Ii40Ii8+PGcgZmlsdGVyPSJ1cmwoI3cpIj48cGF0aCBkPSJNNjIgMTA0IEw2MiA2Ni40IEw2NCA2My4wIEw2NiA1OS42IEw2OCA1Ni40IEw3MCA1My40IEw3MiA1MC42IEw3NCA0OC4xIEw3NiA0Ni4wIEw3OCA0NC4zIEw4MCA0My4wIEw4MiA0Mi4zIEw4NCA0Mi4wIEw4NiA0Mi4zIEw4OCA0My4wIEw5MCA0NC4zIEw5MiA0Ni4wIEw5NCA0OC4xIEw5NiA1MC42IEw5OCA1My40IEwxMDAgNTYuNCBMMTAyIDU5LjYgTDEwNCA2My4wIEwxMDYgNjYuNCBMMTA2IDEwNFoiIGZpbGw9InVybCgjaCkiIHN0cm9rZT0ibm9uZSIvPjxwYXRoIGQ9Ik0yNCAxMDIuNSBMMjYgMTAyLjEgTDI4IDEwMS42IEwzMCAxMDEuMCBMMzIgMTAwLjIgTDM0IDk5LjMgTDM2IDk4LjMgTDM4IDk3LjAgTDQwIDk1LjYgTDQyIDk0LjAgTDQ0IDkyLjEgTDQ2IDkwLjEgTDQ4IDg3LjcgTDUwIDg1LjIgTDUyIDgyLjUgTDU0IDc5LjUgTDU2IDc2LjQgTDU4IDczLjIgTDYwIDY5LjggTDYyIDY2LjQgTDY0IDYzLjAgTDY2IDU5LjYgTDY4IDU2LjQgTDcwIDUzLjQgTDcyIDUwLjYgTDc0IDQ4LjEgTDc2IDQ2LjAgTDc4IDQ0LjMgTDgwIDQzLjAgTDgyIDQyLjMgTDg0IDQyLjAgTDg2IDQyLjMgTDg4IDQzLjAgTDkwIDQ0LjMgTDkyIDQ2LjAgTDk0IDQ4LjEgTDk2IDUwLjYgTDk4IDUzLjQgTDEwMCA1Ni40IEwxMDIgNTkuNiBMMTA0IDYzLjAgTDEwNiA2Ni40IEwxMDggNjkuOCBMMTEwIDczLjIgTDExMiA3Ni40IEwxMTQgNzkuNSBMMTE2IDgyLjUgTDExOCA4NS4yIEwxMjAgODcuNyBMMTIyIDkwLjEgTDEyNCA5Mi4xIEwxMjYgOTQuMCBMMTI4IDk1LjYgTDEzMCA5Ny4wIEwxMzIgOTguMyBMMTM0IDk5LjMgTDEzNiAxMDAuMiBMMTM4IDEwMS4wIEwxNDAgMTAxLjYgTDE0MiAxMDIuMSBMMTQ0IDEwMi41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZDNiMmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjE4IiB5MT0iMTA0IiB4Mj0iMTUyIiB5Mj0iMTA0IiBzdHJva2U9IiMxZDNiMmYiIHN0cm9rZS13aWR0aD0iMS40Ii8+PGxpbmUgeDE9Ijg0IiB5MT0iMzgiIHgyPSI4NCIgeTI9IjEwNCIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPjx0ZXh0IHg9Ijg0IiB5PSIxMTciIGZvbnQtc2l6ZT0iOC41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sU2Vnb2UgVUksUm9ib3RvLHNhbnMtc2VyaWYiIGZpbGw9IiMxZDNiMmYiID5tZWFuPC90ZXh0PjxsaW5lIHgxPSI0NiIgeTE9IjQwIiB4Mj0iNDYiIHkyPSIxMDQiIHN0cm9rZT0iI2U2Yjg0ZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjQ2IiB5PSIzNCIgZm9udC1zaXplPSI5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sU2Vnb2UgVUksUm9ib3RvLHNhbnMtc2VyaWYiIGZpbGw9IiMxZDNiMmYiIGZvbnQtd2VpZ2h0PSI3MDAiPkxTTDwvdGV4dD48bGluZSB4MT0iMTIyIiB5MT0iNDAiIHgyPSIxMjIiIHkyPSIxMDQiIHN0cm9rZT0iI2U2Yjg0ZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjEyMiIgeT0iMzQiIGZvbnQtc2l6ZT0iOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLFNlZ29lIFVJLFJvYm90byxzYW5zLXNlcmlmIiBmaWxsPSIjMWQzYjJmIiBmb250LXdlaWdodD0iNzAwIj5VU0w8L3RleHQ+PGxpbmUgeDE9IjE1OCIgeTE9IjMwIiB4Mj0iMTU4IiB5Mj0iMTEyIiBzdHJva2U9IiMxZDNiMmYiIHN0cm9rZS13aWR0aD0iLjYiIHN0cm9rZS1kYXNoYXJyYXk9IjIgNCIgb3BhY2l0eT0iLjYiLz48bGluZSB4MT0iMTY2IiB5MT0iMzgiIHgyPSIyODQiIHkyPSIzOCIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PGxpbmUgeDE9IjE2NiIgeTE9IjYyIiB4Mj0iMjg0IiB5Mj0iNjIiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48bGluZSB4MT0iMTY2IiB5MT0iODgiIHgyPSIyODQiIHkyPSI4OCIgc3Ryb2tlPSIjMWQzYjJmIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA0Ii8+PHBhdGggZD0iTTE3MC4wIDY0IEwxNzkuOCA1OCBMMTg5LjYgNjggTDE5OS40IDYwIEwyMDkuMiA3MiBMMjE5LjAgNTYgTDIyOC44IDY2IEwyMzguNiA2MyBMMjQ4LjQgNTAgTDI1OC4yIDM0IEwyNjguMCA2MCBMMjc3LjggNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxNzAuMCIgY3k9IjY0IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIxNzkuOCIgY3k9IjU4IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIxODkuNiIgY3k9IjY4IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIxOTkuNCIgY3k9IjYwIiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyMDkuMiIgY3k9IjcyIiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyMTkuMCIgY3k9IjU2IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyMjguOCIgY3k9IjY2IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyMzguNiIgY3k9IjYzIiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyNDguNCIgY3k9IjUwIiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyNTguMiIgY3k9IjM0IiByPSI0LjIiIGZpbGw9IiNlNmI4NGYiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyNjguMCIgY3k9IjYwIiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48Y2lyY2xlIGN4PSIyNzcuOCIgY3k9IjY0IiByPSIyLjgiIGZpbGw9IiNmM2VkZGMiIHN0cm9rZT0iIzFkM2IyZiIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48dGV4dCB4PSIxNjUiIHk9IjM1IiBmb250LXNpemU9IjgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLFNlZ29lIFVJLFJvYm90byxzYW5zLXNlcmlmIiBmaWxsPSIjMWQzYjJmIiA+VUNMPC90ZXh0Pjx0ZXh0IHg9IjE2NSIgeT0iNTkiIGZvbnQtc2l6ZT0iOCIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLC1hcHBsZS1zeXN0ZW0sU2Vnb2UgVUksUm9ib3RvLHNhbnMtc2VyaWYiIGZpbGw9IiMxZDNiMmYiID5DTDwvdGV4dD48dGV4dCB4PSIxNjUiIHk9Ijg1IiBmb250LXNpemU9IjgiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLFNlZ29lIFVJLFJvYm90byxzYW5zLXNlcmlmIiBmaWxsPSIjMWQzYjJmIiA+TENMPC90ZXh0PjwvZz48dGV4dCB4PSIyODYiIHk9IjIwIiBmb250LXNpemU9IjgiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksLWFwcGxlLXN5c3RlbSxTZWdvZSBVSSxSb2JvdG8sc2Fucy1zZXJpZiIgZmlsbD0iIzViNmU2MiIgbGV0dGVyLXNwYWNpbmc9IjEuNCI+U1RBVElTVElDUzwvdGV4dD48L3N2Zz4="; SCR_ART_SEL.stats=".chHead";
+const STAT_ICO={"sampling": "<svg viewBox=\"0 0 120 80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g filter=\"url(#inkWobS)\" stroke=\"#1d3b2f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><rect x=\"8\" y=\"14\" width=\"64\" height=\"48\" rx=\"4\"/><circle cx=\"20\" cy=\"26\" r=\"4.4\" fill=\"none\"/><circle cx=\"35\" cy=\"26\" r=\"4.4\" fill=\"#e6b84f\"/><circle cx=\"50\" cy=\"26\" r=\"4.4\" fill=\"none\"/><circle cx=\"65\" cy=\"26\" r=\"4.4\" fill=\"none\"/><circle cx=\"20\" cy=\"40\" r=\"4.4\" fill=\"none\"/><circle cx=\"35\" cy=\"40\" r=\"4.4\" fill=\"none\"/><circle cx=\"50\" cy=\"40\" r=\"4.4\" fill=\"#e6b84f\"/><circle cx=\"65\" cy=\"40\" r=\"4.4\" fill=\"none\"/><circle cx=\"20\" cy=\"54\" r=\"4.4\" fill=\"#e6b84f\"/><circle cx=\"35\" cy=\"54\" r=\"4.4\" fill=\"none\"/><circle cx=\"50\" cy=\"54\" r=\"4.4\" fill=\"none\"/><circle cx=\"65\" cy=\"54\" r=\"4.4\" fill=\"#e6b84f\"/><path d=\"M80 40h18M92 33l7 7-7 7\"/><path d=\"M104 30l6 8 11-14\" /></g></svg>", "bstats": "<svg viewBox=\"0 0 120 80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g filter=\"url(#inkWobS)\" stroke=\"#1d3b2f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M6 66h108\"/><path d=\"M12 66C30 66 36 14 60 14s30 52 48 52\" /><path d=\"M42 66c4-26 10-38 18-38s14 12 18 38z\" fill=\"#e6b84f\"/><path d=\"M60 10v56\" stroke-dasharray=\"3 4\"/></g></svg>", "msa": "<svg viewBox=\"0 0 120 80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g filter=\"url(#inkWobS)\" stroke=\"#1d3b2f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><rect x=\"6\" y=\"52\" width=\"96\" height=\"16\" rx=\"2\"/><path d=\"M18 52v7M30 52v10M42 52v7M54 52v10M66 52v7M78 52v10M90 52v7\"/><path d=\"M26 52V16h14v36\"/><path d=\"M70 52V26h-14\"/><rect x=\"40\" y=\"26\" width=\"16\" height=\"26\" fill=\"#e6b84f\"/></g></svg>", "grr": "<svg viewBox=\"0 0 120 80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><g filter=\"url(#inkWobS)\" stroke=\"#1d3b2f\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M10 62a46 46 0 0 1 92 0\"/><path d=\"M18 62a38 38 0 0 1 76 0\" stroke-dasharray=\"2 5\"/><path d=\"M56 62L78 30\" stroke-width=\"3\"/><circle cx=\"56\" cy=\"62\" r=\"5\" fill=\"#e6b84f\"/><path d=\"M18 40l5 4M56 20v7M94 40l-5 4\"/></g></svg>"};
+(function(){
+  const fs=window.renderGdp; if(typeof fs==="function") window.renderGdp=function(){ const r=fs.apply(this,arguments); try{ crsLook(); }catch(e){} return r; };
+  const ft=window.renderTools; if(typeof ft==="function") window.renderTools=function(w){ const r=ft.apply(this,arguments); try{ if(w==="stats") statsLook(); }catch(e){} return r; };
+})();
+function crsLook(){ const m=document.getElementById("main"); if(!m) return;
+  m.querySelectorAll(".crsCard[data-id]").forEach(c=>{ const b=CRS_BDG[c.dataset.id]; if(b) c.style.setProperty("--cc",b[1]); });
+  const bar=m.querySelector(".crsBar"); if(!bar||bar.querySelector(".crsFilt")) return;
+  const grid=m.querySelector(".crsGrid"), cards=()=>[...grid.querySelectorAll(".crsCard[data-id]")];
+  const state=c=>{ const st=c.querySelector(".crsSt"); return st&&st.classList.contains("ok")?"done":"todo"; };
+  const f=el("span",{class:"crsFilt",role:"group","aria-label":"Show courses"});
+  [["all","All"],["todo","To do"],["done","Completed"]].forEach(([k,l],i)=>f.append(el("button",{type:"button","aria-pressed":String(i===0),"data-f":k,onclick:()=>{ f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===event.currentTarget))); cards().forEach(c=>{ c.hidden=!(k==="all"||state(c)===k); }); }},l)));
+  bar.insertBefore(f,bar.querySelector(".crsGo")); }
+function statsLook(){ const m=document.getElementById("main"); if(!m||m.querySelector(".statsLook")) return;
+  const sec=m.querySelector(".chHead"); if(!sec) return; m.classList.add("statsLook"); scrArt("stats");
+  m.querySelectorAll(".toolCard[data-tool]").forEach(c=>{ const ic=STAT_ICO[c.dataset.tool], h=c.querySelector(".toolIco"); if(ic&&h) h.innerHTML=ic; const b=c.querySelector(":scope > b"); if(b&&b.textContent.includes("&")) b.innerHTML=b.textContent.replace(/&/g,'<span style="font-family:system-ui,sans-serif">&amp;</span>'); }); }
 trimContent();
 try{ const sv=document.getElementById("spVer"); if(sv) sv.textContent="Ver. "+APPVER+" ("+APPDATE+")"; }catch(e){}
 window.addEventListener("hashchange",route);

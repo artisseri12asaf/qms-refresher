@@ -1,5 +1,5 @@
 /* Qraft service worker (4.17.0): cache-first so the app opens instantly and offline; a new version waits until the user taps "Reload now" (message SKIP_WAITING); byte-range requests (audio, video) are answered from the cache. Release step: bump CACHE by one. */
-const CACHE="qms-handbook-v172";
+const CACHE="qms-handbook-v173";
 const ASSETS=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png","./icon-180.png","./qraft-icon-192.png","./qraft-icon-512.png","./qraft-icon-180.png"];
 const MAXRANGE=30e6;
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"}))))); });
