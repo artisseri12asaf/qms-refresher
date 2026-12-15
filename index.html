@@ -3651,9 +3651,30 @@ html[data-theme="dark"] .cwDot::before{background:rgba(232,239,233,.3)} html[dat
 .sqRO p{margin:.15rem 0 0;font-size:.92rem;line-height:1.35} .sqFix .sqRow{border-left:3px solid var(--q-accent,#b08a2e);grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 10px} .sqFix .sqROh{grid-column:1/-1;font-size:.95rem;line-height:1.35} .sqFix .sqROh b{display:inline-block;min-width:3.2em;margin-right:.4em;color:var(--q-accent,#8a6a1e)} @media (max-width:700px){ .sqFix .sqRow{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .crsCard{position:relative} .crsDeepTag{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:1;white-space:nowrap;padding:0 6px;border:1px solid #3f5fa8;border-radius:999px;font-size:.7rem;font-weight:700;color:#3f5fa8;background:rgba(63,95,168,.08)}
 </style>
+
+<style id="ux4380">
+/* 4.38.0 lean About Qraft, What's New, risk Regulatory links button */
+.wlc438 .wlcHead{padding:26px 22px 28px}
+.wlc438 .wlcH{margin-top:0}
+.wlc438 .wlcAct{grid-template-columns:1fr; border-top:0; padding:18px 22px 4px}
+.wlcDiscBtn{display:block; margin:8px auto 0; font-size:14px}
+.wlcFoot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 22px 6px; padding-top:12px; border-top:1px solid var(--q-line); font-size:13px; color:var(--q-muted)}
+.wnWrap{position:relative}
+.wnBtn{font:inherit; white-space:nowrap; font-size:13px; font-weight:600; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--q-line); background:var(--q-surface); color:var(--q-primary); cursor:pointer}
+.wnBtn[aria-expanded="true"]{border-color:var(--q-primary)}
+.wnPop{position:absolute; right:0; bottom:calc(100% + 8px); width:min(320px,80vw); background:var(--q-surface,#fff); color:var(--q-text); border:1px solid var(--q-line); border-radius:12px; box-shadow:0 10px 28px rgba(0,0,0,.18); padding:12px 14px; z-index:5; transform-origin:bottom right; animation:wnDrop .22s ease-out}
+.wnPop[hidden]{display:none}
+.wnPop .wnH{display:block; font-size:14px; margin-bottom:6px}
+.wnPop ul{margin:0; padding-left:18px; font-size:13.5px; line-height:1.45} .wnPop li{margin:3px 0}
+@keyframes wnDrop{from{opacity:0; transform:scale(.6) translateY(8px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .wnPop{animation:none} }
+.rmRegRow{display:flex; justify-content:flex-end; margin:4px 0 12px}
+.rmRegBtn{font:inherit; font-size:13.5px; min-height:36px; padding:0 14px; border-radius:999px; border:1px solid var(--q-line); background:var(--q-surface); color:var(--q-primary); cursor:pointer}
+.rmRegBox ul{margin:0; padding-left:20px; line-height:1.55} .rmRegBox li{margin:6px 0}
+</style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.37.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.38.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -4039,19 +4060,21 @@ function openTrailer(src){ if(document.getElementById("trlOv")) return;
   v.addEventListener("ended",()=>{ st.textContent="Thanks for watching."; });
   document.body.append(ov); document.addEventListener("keydown",esc,true);
   const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); setTimeout(()=>v.focus(),50); }
-function showLaunch(){ /* 3.19.0: one-screen welcome (Stage B Debate 3); any close counts as seen; reopen from "About Qraft" on Home */
+function showLaunch(){ /* 4.38.0: lean About Qraft (owner): statement, set-up, explore, disclaimers, version + What's New */
   try{ localStorage.setItem(LKEY,"off"); localStorage.setItem("qah-prof-asked","1"); }catch(e){}
-  const TOOLI='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
-  const rows=[[PX_ICO.quiz,"Practice","Quick quizzes, debates and virtual FDA inspections, with the reason behind every answer."],[PX_ICO.crs,"Learn","Chapters on ISO 13485, the QMSR and the EU MDR, plus short training courses."],[TOOLI,"Use the tools","Sampling plans, statistics and risk tools, QA forms with Word and PDF export, and the Regulatory Timeline."]];
-  const body=el("div",{class:"wlc"},
-    el("div",{class:"wlcHead"}, el("div",{class:"qKick"},"Welcome to Qraft"), el("h2",{class:"wlcH"},"Step into the inspection room."), el("p",{class:"wlcSub"},"Qraft is where QA/RA professionals practice the decisions that audits test, drawing on official FDA and EU sources.")),
-    el("div",{class:"wlcRows"}, ...rows.map(([ic,t,d])=>el("div",{class:"wlcRow"}, el("span",{class:"qmIco",html:ic}), el("div",{}, el("b",{},t), el("p",{},d))))),
+  const pop=el("div",{class:"wnPop",role:"dialog","aria-label":"What's New",hidden:true}, el("b",{class:"wnH"},"New in "+APPVER), el("ul",{}, ...WHATS_NEW.map(t=>el("li",{},t))));
+  const wn=el("button",{class:"wnBtn",type:"button","aria-expanded":"false",onclick:e=>{ e.stopPropagation(); const o=pop.hidden; pop.hidden=!o; wn.setAttribute("aria-expanded",String(o)); if(o) pop.scrollIntoView({block:"nearest"}); }},"What's New");
+  const body=el("div",{class:"wlc wlc438",onclick:e=>{ if(!pop.hidden&&!pop.contains(e.target)&&e.target!==wn){ pop.hidden=true; wn.setAttribute("aria-expanded","false"); } }},
+    el("div",{class:"wlcHead"}, el("h2",{class:"wlcH"},ABOUT_COPY.h), el("p",{class:"wlcSub"},ABOUT_COPY.p)),
     el("div",{class:"wlcAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ closeModal(); setTimeout(()=>planSheet("q"),60); }},"Set up in 5 taps \u2192"), el("button",{class:"cta alt",type:"button",onclick:()=>{ closeModal(); go("home"); }},"Explore first")),
-    el("p",{class:"wlcNote"},"Stored on this device only."), el("p",{class:"wlcDisc"},DOC_DISC));
-  modal("Welcome",body); const mb=document.querySelector("#ovl .mbox"); if(mb) mb.classList.add("wlcBox");
+    el("button",{class:"linkBtn wlcDiscBtn",type:"button",onclick:()=>{ closeModal(); setTimeout(()=>openNotices("Disclaimers"),60); }},"Disclaimers"),
+    el("div",{class:"wlcFoot"}, el("span",{class:"wlcVer"},"Ver. "+APPVER+" \u00b7 Effective "+APPDATE), el("div",{class:"wnWrap"}, wn, pop)));
+  modal("About Qraft",body); const mb=document.querySelector("#ovl .mbox"); if(mb) mb.classList.add("wlcBox");
   { const hd=document.querySelector("#ovl .wlcBox .mhead"), x=hd&&hd.querySelector(".mclose"); if(hd){ const lg=heroLogo(); lg.classList.add("wLogo"); hd.insertBefore(lg,x); } }
   setTimeout(()=>{ const c=document.querySelector("#ovl .wlcAct .cta"); if(c) c.focus({preventScroll:true}); },30);
 }
+const ABOUT_COPY={"h": "Regulations move. Your practice should too.", "p": "Short courses on QMS and cGMP principles, simulated inspections including Real Events from public FDA warning letters, and daily Debates and Insights that sharpen judgment. Made to help the medical device community understand the requirements and raise the bar together."};
+const WHATS_NEW=["A leaner About Qraft, with this What's New list", "Simpler menus: Edit profile now sits under your profile icon", "Risk management: Regulatory links moved into one button", "FTA and URRA are separate risk tools; FTA has its own record and PDF", "New course: Hazardous substances workshop (MDR, REACH, RoHS, Prop 65)"];
 function enterApp(btn){
   const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ov=document.getElementById("ovl");
@@ -5482,7 +5505,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.37.0", APPDATE="15-DEC-2026";
+const APPVER="4.38.0", APPDATE="15-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Synthetic voice and credits","Course narration and the tour video use a synthetic (computer-generated) voice, not a recording of a real person. Voice model: Kokoro-82M (Apache License 2.0), run with kokoro-onnx (MIT License); the model was trained with data that includes Koniwa (tnc) and SIWIS recordings (CC BY). Tour music made with the FluidR3_GM sound font (MIT License). Where a course has no recording, your device’s own speech engine reads it."],
@@ -7098,7 +7121,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"15-DEC-2026","from":"12-NOV-2026","commits":641,"sessions":51,"hours":153.7,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",8.3],["07-DEC-2026",3.8],["08-DEC-2026",3.0],["13-DEC-2026",7.1],["14-DEC-2026",15.6],["15-DEC-2026",9.7]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",2.6,11],["4.17.0",2.7,11],["4.18.0",1.1,3],["4.19.0",0.5,1],["4.20.0",0.6,4],["4.20.1",1.1,3],["4.20.2",0.5,2],["4.21.0",0.5,2],["4.21.1",0.1,2],["4.21.2",2.4,5],["4.22.0",3.7,7],["4.23.0",0.7,3],["4.24.0",3.5,8],["4.25.0",1.7,4],["4.26.0",1.7,6],["4.27.0",1.2,2],["4.28.0",2.8,3],["4.29.0",1.5,5],["4.30.0",2.0,4],["4.31.0",1.2,5],["4.32.0",1.4,6],["4.33.0",4.2,14],["4.33.1",0.9,3],["4.34.0",1.3,4],["4.35.0",2.1,4],["4.36.0",1.7,3],["4.37.0",0.6,3]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"15-DEC-2026","from":"12-NOV-2026","commits":648,"sessions":53,"hours":156.5,"days":[["12-NOV-2026",2.0],["15-NOV-2026",3.7],["16-NOV-2026",5.6],["17-NOV-2026",11.4],["18-NOV-2026",5.5],["19-NOV-2026",3.4],["20-NOV-2026",7.3],["21-NOV-2026",12.2],["22-NOV-2026",9.3],["23-NOV-2026",7.4],["27-NOV-2026",3.8],["28-NOV-2026",11.5],["29-NOV-2026",6.3],["30-NOV-2026",0.5],["04-DEC-2026",6.4],["05-DEC-2026",9.8],["06-DEC-2026",8.3],["07-DEC-2026",3.8],["08-DEC-2026",3.0],["13-DEC-2026",7.1],["14-DEC-2026",15.6],["15-DEC-2026",12.5]],"versions":[["earlier",15.1,34],["1.0.0",1.2,1],["1.1.0",0.8,2],["1.1.1",0.2,2],["1.2.0",1.2,2],["1.2.1",0.9,3],["1.3.0",1.0,4],["1.3.1",0.2,2],["1.4.0",1.4,2],["1.4.1",0.5,2],["1.4.2",0.0,2],["1.4.3",0.1,2],["1.5.0",0.5,2],["1.5.1",0.3,2],["1.6.0",0.3,2],["1.7.0",0.4,2],["1.8.0",0.3,2],["1.8.1",0.2,2],["1.9.0",0.5,2],["1.10.0",1.3,2],["1.10.1",0.2,2],["1.11.0",0.5,2],["1.11.1",0.5,2],["1.12.0",0.2,2],["1.12.1",0.2,2],["1.13.0",0.4,2],["1.13.1",0.1,2],["1.14.0",0.2,2],["2.0.0",1.5,2],["2.1.0",0.5,2],["2.2.0",0.7,2],["2.3.0",0.5,2],["2.3.1",0.1,2],["2.4.0",0.6,2],["2.5.0",0.8,4],["2.5.1",0.1,2],["2.5.2",0.5,2],["2.5.3",0.2,2],["2.6.0",1.2,3],["2.7.0",1.8,8],["2.8.0",0.2,2],["2.8.1",0.5,2],["2.9.0",0.9,3],["2.9.1",1.3,2],["2.10.0",0.5,2],["2.11.0",0.7,4],["2.12.0",0.5,3],["2.13.0",0.7,3],["2.14.0",0.6,3],["2.15.0",1.1,5],["2.16.0",3.2,7],["2.17.0",0.1,2],["2.18.0",1.6,4],["3.0.0",1.9,4],["3.1.0",1.0,3],["3.1.1",0.5,2],["3.1.2",1.0,3],["3.2.0",0.5,2],["3.2.1",0.1,2],["3.2.2",0.3,2],["3.3.0",2.1,6],["3.4.0",1.0,3],["3.4.1",0.9,4],["3.4.2",0.8,2],["3.4.3",1.2,6],["3.4.4",0.5,3],["3.5.0",0.1,4],["3.5.1",0.1,2],["3.6.0",0.5,2],["3.7.0",0.3,2],["3.8.0",0.5,2],["3.8.1",0.4,2],["3.9.0",1.1,2],["3.9.1",0.4,2],["3.10.0",0.6,2],["3.10.1",0.3,2],["3.10.2",0.1,2],["3.11.0",2.5,9],["3.12.0",0.5,2],["3.13.0",0.2,2],["3.13.1",0.1,3],["3.14.0",0.9,2],["3.15.0",0.5,2],["3.15.1",0.1,3],["3.16.0",0.6,2],["3.16.1",0.5,3],["3.17.0",2.2,19],["3.18.0",0.7,3],["3.19.0",0.6,3],["3.20.0",0.4,4],["3.20.1",0.7,3],["3.21.0",1.0,4],["3.22.0",0.6,4],["3.23.0",0.4,3],["3.24.0",0.5,3],["3.25.0",1.5,5],["3.26.0",0.4,3],["3.26.1",1.3,5],["3.27.0",0.7,5],["3.27.1",0.4,2],["3.27.2",0.8,4],["3.27.3",0.4,4],["3.27.4",1.2,3],["3.27.5",1.3,10],["3.30.0",0.7,17],["3.32.0",1.2,15],["3.32.1",0.3,5],["3.32.2",0.4,5],["3.32.3",0.8,11],["3.33.0",1.6,11],["3.35.0",1.4,12],["3.36.0",1.2,7],["3.37.0",0.8,4],["4.0.0",0.4,2],["4.1.0",0.2,2],["4.2.0",0.7,2],["4.3.0",0.2,2],["4.4.0",0.2,2],["4.5.0",0.3,2],["4.6.0",0.6,3],["4.7.0",0.3,3],["4.8.0",1.4,5],["4.9.0",0.9,12],["4.9.1",0.6,6],["4.10.0",0.8,3],["4.10.1",0.2,2],["4.11.0",0.9,3],["4.12.0",1.2,4],["4.13.0",0.7,3],["4.14.0",0.5,3],["4.14.1",1.3,2],["4.15.0",1.6,6],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",2.6,11],["4.17.0",2.7,11],["4.18.0",1.1,3],["4.19.0",0.5,1],["4.20.0",0.6,4],["4.20.1",1.1,3],["4.20.2",0.5,2],["4.21.0",0.5,2],["4.21.1",0.1,2],["4.21.2",2.4,5],["4.22.0",3.7,7],["4.23.0",0.7,3],["4.24.0",3.5,8],["4.25.0",1.7,4],["4.26.0",1.7,6],["4.27.0",1.2,2],["4.28.0",2.8,3],["4.29.0",1.5,5],["4.30.0",2.0,4],["4.31.0",1.2,5],["4.32.0",1.4,6],["4.33.0",4.2,14],["4.33.1",0.9,3],["4.34.0",1.3,4],["4.35.0",2.1,4],["4.36.0",1.7,3],["4.37.0",2.2,8],["4.38.0",1.2,2]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -7223,8 +7246,8 @@ const HELP_FEAT=[
  {r:"home",t:"Practice",s:".navGroup||Practice",h:"Quick Quiz, Debates, Inspection mode (virtual FDA inspections) and Training Courses.",k:"practice train exercise quiz test yourself",q:["what can i practice","how can i test myself","where are the exercises"]},
  {r:"home",t:"Tools",s:".navGroup||Tools",h:"QMS Forms forms, Statistical Tools, Risk management and Projects.",k:"tools work",q:["which tools are there","what tools can i use"]},
  {r:"home",t:"Glossary",s:"#hlpRoot .hlpBot",h:"Open this helper and press Open the Glossary, or just ask: what is AQL? The helper answers short definitions and opens the full Glossary on request.",k:"glossary terms abbreviations definitions acronym meaning",q:["what does this abbreviation mean","where is the glossary","how can i find a definition"]},
- {r:"home",t:"Quick Survey",s:".hBtns .svyBtn:not(.ctBtn)",h:"A short feedback form. Answers are sent only if you choose to email, share or copy them.",k:"survey feedback opinion",q:["how can i give feedback"]},
- {r:"home",t:"Contact us",s:".hBtns .ctBtn",h:"Shows how to reach us with a question or a suggestion.",k:"contact email phone support",q:["how can i contact you"]},
+ {r:"home",t:"Quick Survey",s:".mnBtn",h:"A short feedback form. Answers are sent only if you choose to email, share or copy them.",k:"survey feedback opinion",q:["how can i give feedback"]},
+ {r:"home",t:"Contact us",s:".mnBtn",h:"Shows how to reach us with a question or a suggestion.",k:"contact email phone support",q:["how can i contact you"]},
  {r:"chapter",t:"Chapter tabs",s:"#chTabs,.chTabs",h:"Switch between Best practices, Takeaways, Questions, Insights, Debates and Sources for this chapter.",k:"tabs best practices takeaways sources debates",q:["how do i switch tabs","where are the takeaways","where are the sources"]},
  {r:"chapter",t:"Chapter list",s:"#rail,#partSwitch",h:"Pick another chapter. On a phone, use the part switch and tabs at the top.",k:"chapters list menu clause navigate",q:["how do i open another chapter","where is the chapter list"]},
  {r:"chapter",t:"Chapter questions",s:"#tab-q",h:"Open the multiple-choice questions for this chapter. Pick an answer to see why it is right or wrong.",k:"questions quiz multiple choice",q:["where are the questions of this chapter"]},
@@ -7489,19 +7512,16 @@ const QM_IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 
  badge:'<circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/>',rec:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h3"/>'};
 function qMenuItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
   return [
-   [p.done?"Edit profile":"Set up profile",I("user"),()=>planSheet("q")],
-   ["Practice Your Knowledge",I("quiz"),()=>{ location.hash="#practice"; }],
-   ["Projects",I("proj"),()=>{ location.hash="#projects"; }],
    ["Plans",I("plan"),()=>planSheet("res")],
    ["Take a tour",I("tour"),()=>openTrailer("tour.mp4")], /* 4.16.1: trailer v3 (owner) */
+   ["Projects",I("proj"),()=>{ location.hash="#projects"; }], /* 4.38.0: under Take a tour (owner) */
    "sep",
    ["About Qraft",I("info"),()=>showLaunch()],
    ["Survey",I("svy"),()=>openSurvey()],
    ["Contact Us",I("mail"),()=>openContact()],
    "sep",
    ["Terms & Conditions",I("tc"),()=>openLegal("tc")],
-   ["Privacy Policy",I("pp"),()=>openLegal("pp")],
-   ["Disclaimers",I("disc"),()=>openNotices("Disclaimers")]]; }
+   ["Privacy Policy",I("pp"),()=>openLegal("pp")]]; } /* 4.38.0: Disclaimers live in About Qraft and the footer */
 /* ===== 4.17.0 Reliability: back up / restore progress, direct links ===== */
 const BK_RX=/^(qah-|sc-qmsr-)/, BK_NO=/admin|budget|issues|plan-view|plan-use|owner|pin|^qah-bk/i, BK_META="qah-bk-v1";
 function bkKeys(){ const o=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(BK_RX.test(k)&&!BK_NO.test(k)) o.push(k); } }catch(e){} return o.sort(); }
@@ -7535,7 +7555,7 @@ function deepGo(d){ try{ if(!d) return;
 function deepLink(){ const m=/^#(gdp|audit)\/([A-Za-z0-9._-]{1,24})$/.exec(location.hash||""); if(!m) return false; DEEP={k:m[1],id:m[2]}; try{ history.replaceState(null,"","#"+m[1]); }catch(e){ location.hash="#"+m[1]; } route(); const d=DEEP; DEEP=null; setTimeout(()=>deepGo(d),400); return true; }
 function qProfItems(){ const p=profGet(), I=k=>QM_I(QM_IC[k]);
   return [
-   p.done?null:["Set up profile",I("user"),()=>planSheet("q")],
+   [p.done?"Edit profile":"Set up profile",I("user"),()=>planSheet("q")], /* 4.38.0: moved here from the three-line menu (owner) */
    ["Your Path",I("path"),()=>qOpenPath()],
    ["Statistics Dashboard",I("dash"),()=>{ location.hash="#dash"; }],
    ["Scores",I("score"),()=>qOpenScores()],
@@ -7634,7 +7654,6 @@ function heroTop(show){
     el("div",{class:"qHero"}, el("div",{class:"qHeroTop"}, heroLogo(), heroTools()),
       el("div",{class:"qHeroTxt"}, el("div",{class:"qKick"},"Quality Handbook for Medical Device Experts"),
         el("h1",{class:"qH1 qH1s"}, heroRot()),
-        el("p",{class:"qSub"},"ISO 13485:2016, the FDA QMSR and EU MDR 2017/745 in one place: clear chapters and simulated FDA inspections."),
         el("div",{class:"qHeroSearch",id:"heroSearch"})),
       inkStage(null)));
   clearInterval(window.HEROT);
@@ -7654,7 +7673,7 @@ function renderHome(openExplore){
   if(innerWidth<=700) m.append(hs);
   if(typeof homeSlot==="function") homeSlot(hs);
   if(typeof profHomeCard==="function") profHomeCard(m);
-  m.append(el("div",{class:"qUtil"}, svyButton(), contactButton(), el("span",{class:"hVer"},VERLINE))); /* 4.16.0: trailers moved to the menu (Take a tour) */
+  m.append(el("div",{class:"qUtil"}, el("span",{class:"hVer"},VERLINE))); /* 4.38.0: Survey and Contact us only in the menu (owner) */ /* 4.16.0: trailers moved to the menu (Take a tour) */
   if(openExplore) setTimeout(()=>{ const i=window.NAVSEARCH&&NAVSEARCH.querySelector("input"); if(i){ i.focus({preventScroll:true}); i.scrollIntoView({block:"center"}); } },80);
 }
 function renderGlossaryHome(host,body){
@@ -9299,11 +9318,10 @@ function rmOver(p){
     el("div",{class:"twoCol"}, el("div",{}, el("b",{},"Typical hazards"), el("ul",{}, ...d.hz.map(x=>el("li",{},x)))), el("div",{}, el("b",{},"Analyzes to plan"), el("ul",{}, ...d.an.map(x=>el("li",{},x))), el("b",{},"Related standards"), el("ul",{}, ...d.std.map(x=>el("li",{},x)))))));
   const fl=el("ol",{class:"rmFlow"}); RM_PROC.forEach(([c,t,w,o,b])=>{ const det=el("details",{class:"rmStep"}, el("summary",{}, el("span",{class:"cl"},"Clause "+c), el("b",{},t)), el("p",{},w), el("p",{}, el("b",{},"Outputs: "),o), b?el("p",{class:"bp"}, el("b",{},"Best practice: "),b):""); fl.append(el("li",{},det)); });
   p.append(el("div",{class:"card"}, el("h3",{class:"secTitle"},"The ISO 14971 process, step by step"), el("p",{class:"src"},"Tap a step for what to do, what to record and the ISO/TR 24971 guidance."), fl));
-  p.append(el("div",{class:"card"}, el("h3",{class:"secTitle"},"Regulatory links"),
-    el("ul",{}, el("li",{},"EU MDR Annex I, GSPR 1–9: risks reduced as far as possible without adversely affecting the benefit-risk ratio, a risk management system across the life cycle, and the priority of risk control. EN ISO 14971:2019+A11:2021 Annex ZA maps the standard to these requirements; economic considerations cannot justify leaving a risk unreduced."),
+  p.append(el("div",{class:"rmRegRow"}, el("button",{class:"rmRegBtn",type:"button",onclick:()=>modal("Regulatory links",el("div",{class:"rmRegBox"},el("ul",{}, el("li",{},"EU MDR Annex I, GSPR 1–9: risks reduced as far as possible without adversely affecting the benefit-risk ratio, a risk management system across the life cycle, and the priority of risk control. EN ISO 14971:2019+A11:2021 Annex ZA maps the standard to these requirements; economic considerations cannot justify leaving a risk unreduced."),
       el("li",{},"MDR Article 10(2) requires manufacturers to establish, document, implement and maintain a risk management system; Annex II/III require the benefit-risk analysis and risk management in the technical documentation and PMS."),
       el("li",{},"FDA: the QMSR (21 CFR 820, effective 2 February 2026) incorporates ISO 13485:2016, whose clause 7.1 requires documented risk management. FDA recognizes ISO 14971:2019 as a consensus standard, and design validation must include risk analysis."),
-      el("li",{},"ISO 13485 links risk to supplier control (7.4), software validation (4.1.6), process validation (7.5.6), feedback and CAPA (8.2, 8.5)."))));
+      el("li",{},"ISO 13485 links risk to supplier control (7.4), software validation (4.1.6), process validation (7.5.6), feedback and CAPA (8.2, 8.5).")))) }, "Regulatory links")));
 }
 /* ---- glossary ---- */
 const RM_GLOSS=[
