@@ -12541,7 +12541,8 @@ function qxSay(text,g,done,node,keep){ if(keep){ QXA.tok++; clearInterval(QXA.iv
     clearInterval(QXA.iv); QXA.iv=setInterval(function(){ if(tok!==QXA.tok){ clearInterval(QXA.iv); return; }
       if(typed){ var f=Math.max(0,Math.min(1,(a.currentTime-t0)/Math.max(.2,t1-t0))), n=Math.min(text.length,Math.ceil(f*1.04*text.length)); if(n!==lastN){ lastN=n; qxPaint(node,text,n); } }
       if(a.currentTime>=t1-0.03||a.ended){ clearInterval(QXA.iv); try{ a.pause(); }catch(e){} QXA.cur=null; if(QXA.node===node) QXA.node=null; end(); } },40); };
-  if(a.readyState>=1) go(); else { a.addEventListener("loadedmetadata",function f(){ a.removeEventListener("loadedmetadata",f); go(); }); try{ a.load(); }catch(e){} QXA.to=setTimeout(function(){ if(tok===QXA.tok&&a.readyState<1){ QXA.cur=null; end(); } },8000); } }
+  if(a.error){ delete QXA.a[file]; QXA.cur=null; end(); return; } /* pack file missing or broken: show the text, no voice */
+  if(a.readyState>=1) go(); else { a.addEventListener("loadedmetadata",function f(){ a.removeEventListener("loadedmetadata",f); go(); }); a.addEventListener("error",function e(){ a.removeEventListener("error",e); if(tok===QXA.tok){ delete QXA.a[file]; QXA.cur=null; end(); } }); try{ a.load(); }catch(e){} QXA.to=setTimeout(function(){ if(tok===QXA.tok&&a.readyState<1){ QXA.cur=null; end(); } },8000); } }
 /* spoken feedback: the verdict, then the explanation, both typed in step with the voice */
 function qxFeedback(vNode,vText,nNode,nText,g,done){ qxStop(); QXA.fill=[]; if(vNode){ vNode.textContent=""; QXA.fill.push([vNode,vText]); } if(nNode&&nText){ nNode.textContent=""; QXA.fill.push([nNode,nText]); }
   qxSay(vText,g,function(){ QXA.fill=QXA.fill.filter(function(p){ return p[0]!==vNode; }); if(nNode&&nText) qxSay(nText,g,function(){ QXA.fill=[]; if(done) done(); },nNode,true); else { QXA.fill=[]; if(done) done(); } },vNode,true); }
