@@ -3,8 +3,8 @@
   "short_name": "Qraft",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#e9edf1",
-  "theme_color": "#e4e8ec",
+  "background_color": "#b6ae7c",
+  "theme_color": "#b6ae7c",
   "icons": [
     {
       "src": "qraft-icon-192.png",
