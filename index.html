@@ -4064,9 +4064,41 @@ html[data-theme="dark"] .hwBloom .hwCloud{color:#0d2f4a;border-color:transparent
 .hwBloom .hwCloud,.hwBloom .hwCloud:focus,.hwBloom .hwCloud:focus-visible{border-radius:50% !important;outline:none !important}
 
 </style>
+<style>
+/* 4.49.1 Interactive Menu Map + phone footer (owner 21-DEC-2026) */
+.mmLinkRow{grid-column:1/-1; margin:0 0 4px}
+html #footNav .mmLink{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:999px; border:1px solid rgba(29,59,47,.35); background:rgba(243,237,220,.55); color:#1d3b2f; font:700 14.5px/1.2 var(--body,inherit); text-decoration:none}
+html #footNav .mmLink:hover{background:#f3eddc}
+html #footNav .mmLink:focus-visible{outline:2px solid #1d3b2f; outline-offset:3px}
+.mmBox{display:grid; gap:12px}
+.mmTree{display:grid; justify-items:center; gap:22px; position:relative}
+.mmRoot{display:grid; gap:2px; text-align:center; padding:10px 22px; border-radius:12px; border:2px solid var(--q-ink,#1d3b2f); background:var(--card,#fff); color:var(--ink,#1d3b2f); cursor:pointer; position:relative}
+.mmRoot b{font-size:17px} .mmRoot small{font-size:12px; opacity:.75}
+.mmRoot::after{content:""; position:absolute; left:50%; top:100%; width:2px; height:12px; background:var(--line,#9aa79c)}
+.mmCols{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; width:100%; position:relative; padding-top:12px; border-top:2px solid var(--line,#9aa79c)}
+.mmCol{position:relative; min-width:0}
+.mmCol::before{content:""; position:absolute; left:50%; top:-12px; width:2px; height:12px; background:var(--line,#9aa79c)}
+.mmH{margin:0 0 8px; padding:7px 8px; border-radius:8px; text-align:center; font:700 13px/1.2 var(--body,inherit); letter-spacing:.06em; text-transform:uppercase; color:#fff; background:hsl(calc(150 + var(--mmI)*42) 30% 32%)}
+.mmList{list-style:none; margin:0 0 0 10px; padding:0 0 0 10px; border-left:2px solid var(--line,#c3ccc4); display:grid; gap:6px}
+.mmList li{position:relative} .mmList li::before{content:""; position:absolute; left:-10px; top:50%; width:8px; height:2px; background:var(--line,#c3ccc4)}
+.mmItem{width:100%; min-height:40px; text-align:left; padding:6px 10px; border-radius:8px; border:1px solid var(--line,#c3ccc4); background:var(--card,#fff); color:var(--ink,#1d3b2f); font:500 13.5px/1.25 var(--body,inherit); cursor:pointer}
+.mmItem:hover,.mmItem:focus-visible{border-color:var(--q-ink,#1d3b2f); background:color-mix(in srgb,var(--card,#fff) 85%,#e6b84f)}
+@media (max-width:900px){ .mmCols{grid-template-columns:repeat(3,minmax(0,1fr)); border-top:0} .mmCol::before,.mmRoot::after{display:none} }
+@media (max-width:640px){
+  .mmCols{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .mmItem{min-height:44px}
+  /* phone footer: three groups side by side, titles set apart from the links */
+  html[data-onhome="true"] #footNav.footNav{grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px 10px !important}
+  html #footNav .footCol{padding-bottom:6px; min-width:0}
+  html:root #footNav .footCol .footH{display:block; margin:0 0 6px; padding:4px 0 7px; border:0; border-bottom:1px solid rgba(255,255,255,.75); border-radius:0; background:none; color:#fffdf6 !important; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; text-align:left; text-shadow:0 1px 2px rgba(20,40,28,.55),0 0 1px rgba(20,40,28,.6)}
+  html #footNav .footLnk{min-height:44px; font-size:13px; line-height:1.2; padding:4px 0; gap:4px}
+  html #footNav .mmLinkRow{text-align:center}
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .mmH{filter:brightness(1.15)} }
+</style>
 </head>
 <body>
-<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.49.0</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
+<div id="splash" role="img" aria-label="Qraft. Crafting Quality, Engineering Excellence. Opening the handbook"><div class="spBox2"><span class="spWord">Qraft<small>Crafting Quality, Engineering Excellence</small></span><p class="spKick">Quality Handbook for Medical Device Experts</p><svg class="spDraw" viewBox="0 0 330 250" aria-hidden="true" fill="none" stroke-width="1.6"><rect class="d" x="20" y="20" width="230" height="155" rx="3"/><rect class="d" x="42" y="42" width="110" height="74"/><circle class="d" cx="206" cy="80" r="24"/><circle class="d" cx="206" cy="80" r="9"/><path class="d" d="M42 140h180M42 154h130"/><path class="m" d="M268 20v155M262 20h12M262 175h12M20 196h230M20 190v12M250 190v12"/><text x="135" y="216" font-size="10" font-family="ui-monospace,monospace" text-anchor="middle">250.0 ±0.1</text></svg><p class="spLine">Opening the handbook</p><p class="spVer" id="spVer">Ver. 4.49.1</p><div class="spBar" aria-hidden="true"><i></i></div></div></div>
 <script>(function(){ var s=document.getElementById("splash"); if(!s) return; window.SPLASH_T0=Date.now(); window.SPLASH_MS=4000; /* 3.19.0: static loading screen, removed as soon as the page is parsed (Stage B Debate 3) */
 var bye=function(){ if(!s.parentNode) return; s.classList.add("out"); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },220); }; if(navigator.webdriver&&!window.__allowSplash){ s.parentNode.removeChild(s); return; } var wait=function(){ setTimeout(bye,Math.max(60,window.SPLASH_MS-(Date.now()-window.SPLASH_T0))); }; if(document.readyState!=="loading") wait(); else document.addEventListener("DOMContentLoaded",wait); s.addEventListener("click",bye); })();</script>
 <div class="wrap">
@@ -4146,11 +4178,11 @@ function srcLine(keys){
 function selDils(){ const L=[]; CH.forEach(c=>{ const n=c.dils.length; if(!n) return; [...new Set([0,n-5,n-4,n-3,n-2,n-1].filter(v=>v>=0))].forEach(di=>L.push({c,di})); }); return L; }
 function dilRec(d){ const mm=(d.path||"").match(/Option ([ABC])\b/); if(mm) return "ABC".indexOf(mm[1]); return d.c.findIndex(x=>/^(Correct|Recommended)/.test(x[1]||"")); }
 function modStats(kind){
-  if(kind==="train"){ const s=stats(); return {acc:s.acc,cov:s.total?Math.round(s.done/s.total*100):0,line:s.done+" of "+s.total+" answered · "+s.right+" correct",keys:()=>{ const k=[]; CH.forEach(c=>c.qs.forEach((q,i)=>k.push(c.id+"-"+i))); return k; },name:"training"}; }
+  if(kind==="train"){ const s=stats(); return {acc:s.acc,cov:s.total?Math.round(s.done/s.total*100):0,line:s.done+" answered · "+s.right+" correct",keys:()=>{ const k=[]; CH.forEach(c=>c.qs.forEach((q,i)=>k.push(c.id+"-"+i))); return k; },name:"training"}; }
   if(kind==="dil"){ const L=selDils(); let done=0,match=0; L.forEach(({c,di})=>{ const p=state[c.id+"-dil-"+di]; if(p!==undefined){ done++; if(p===dilRec(c.dils[di])) match++; } });
-    return {acc:done?Math.round(match/done*100):null,cov:L.length?Math.round(done/L.length*100):0,line:done+" of "+L.length+" selected debates answered · "+match+" matched the recommended path",keys:()=>L.map(({c,di})=>c.id+"-dil-"+di),name:"dilemmas"}; }
+    return {acc:done?Math.round(match/done*100):null,cov:L.length?Math.round(done/L.length*100):0,line:done+" debates answered · "+match+" matched the recommended path",keys:()=>L.map(({c,di})=>c.id+"-dil-"+di),name:"dilemmas"}; }
   const R=audResults(); const pass=R.filter(x=>x.pass).length;
-  return {acc:R.length?Math.round(R.reduce((s,x)=>s+x.pct,0)/R.length):null,cov:Math.round(R.length/audAllIds().length*100),line:R.length+" of "+audAllIds().length+" inspections done · "+pass+" passed",keys:()=>audAllIds().map(id=>"aud-"+id),name:"inspection mode"};
+  return {acc:R.length?Math.round(R.reduce((s,x)=>s+x.pct,0)/R.length):null,cov:Math.round(R.length/audAllIds().length*100),line:R.length+" inspections done · "+pass+" passed",keys:()=>audAllIds().map(id=>"aud-"+id),name:"inspection mode"};
 }
 function moduleRing(kind){
   const M=modStats(kind);
@@ -4171,7 +4203,7 @@ function phoneBar(active){
   let bar=document.getElementById("tabBar");
   if(!bar){
     bar=el("nav",{id:"tabBar",class:"tabBar","aria-label":"Sections"});
-    [["Explore","explore"],["Search","search"],["Practice","train"],["Tools","samp"]].forEach(([g,ic])=>{
+    [["Search","search"],["Explore","explore"],["Practice","train"],["Tools","samp"]].forEach(([g,ic])=>{
       const b=el("button",{class:"tbBtn",type:"button","data-g":g,"aria-expanded":"false","aria-controls":"navRow2"}, ico(ic), el("span",{},g));
       b.addEventListener("click",()=>{ if(g==="Search"&&document.documentElement.dataset.home==="true"){ sheetSet(null); window.scrollTo({top:0}); const hi=NAVSEARCH.querySelector("input"); if(hi) setTimeout(()=>hi.focus(),60); return; } const cur=document.documentElement.dataset.sheet; sheetSet(cur===g?null:g);
         if(cur!==g) setTimeout(()=>{ const t=g==="Search"?NAVSEARCH.querySelector("input"):document.querySelector('#navRow2 .navGroup[data-g="'+g+'"] .navBtn'); if(t) t.focus({preventScroll:true}); },60); });
@@ -4398,7 +4430,7 @@ function openPerf(){
   const s=stats(); const cov=s.total?Math.round(s.done/s.total*100):0; const [lv,col]=level(s.acc);
   const body=el("div",{class:"perf"});
   const top=el("div",{class:"perfTop"}); const big=el("div",{class:"bigRing"}); big.innerHTML=ringSvg(s.acc,cov,120);
-  top.append(big, el("div",{}, el("div",{class:"lvl",style:"color:"+col},lv), el("p",{},"Outer ring: accuracy on answered questions. Inner ring: share of all questions answered."), el("p",{}, el("b",{},s.right+" correct"), " of "+s.done+" answered · "+cov+"% of "+s.total+" covered")));
+  top.append(big, el("div",{}, el("div",{class:"lvl",style:"color:"+col},lv), el("p",{},"Outer ring: accuracy on answered questions. Inner ring: share of all questions answered."), el("p",{}, el("b",{},s.right+" correct"), " of "+s.done+" answered · "+cov+"% covered")));
   body.append(top);
   const tbl=el("div",{class:"pbars"});
   PARTS.forEach(([p,l])=>{ const x=s.parts[p]; const acc=x.done?Math.round(x.right/x.done*100):null; const covp=x.total?Math.round(x.done/x.total*100):0;
@@ -4466,7 +4498,7 @@ function showLaunch(){ /* 4.38.0: lean About Qraft (owner): statement, set-up, e
   setTimeout(()=>{ const c=document.querySelector("#ovl .wlcAct .cta"); if(c) c.focus({preventScroll:true}); },30);
 }
 const ABOUT_COPY={"h": "Regulations move. Your practice should too.", "p": "Short courses on QMS and cGMP principles, simulated inspections including Real Events from public FDA warning letters, and daily Debates and Insights that sharpen judgment. Made to help the medical device community understand the requirements and raise the bar together."};
-const WHATS_NEW=["Insights now have their own screen under Explore, shown as tiles you can filter","Debates screen: debates only, no Insights tab","Home wheel: the Q turns and the choices spiral out as blue-silver bubbles","The Explore choices on the wheel now include Insights"];
+const WHATS_NEW=["Interactive Menu Map: every menu in one picture, from the Home footer","Phone footer: Explore, Practice and Tools side by side","Home wheel: the choices appear twice as fast and sit closer to the Q","Phone: Search is now first in the bottom bar, then Explore","Screens no longer show how many questions, debates or insights the library holds"];
 function enterApp(btn){
   const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ov=document.getElementById("ovl");
@@ -4756,11 +4788,11 @@ function renderDilemmas(){
   if(T.show){ const match=items.filter(x=>state[key(x)]===dilRec(x.c.dils[x.di])).length;
     m.append(el("div",{class:"card qzRes"}, el("span",{class:"qzRing",html:ringSvg(Math.round(match/N*100),100,110)}),
       el("div",{}, el("h3",{},(pathSet("dil")&&celeOnce("dil1","Debates done","Your first set of 5. Next: your first inspection.",{label:"Start the suggested inspection",fn:audStartSuggested}),match)+" of "+N+" matched the recommended path"), el("p",{},"Dilemmas have more than one defensible answer; the analysis shows the likely outcome of each choice."),
-        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ dsel.set=null; renderDilemmas(); window.scrollTo({top:0}); }},"Next 5 dilemmas"), el("button",{class:"cta alt",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all "+list.length)), upNext("dil"))));
+        el("div",{class:"qzAct"}, el("button",{class:"cta",type:"button",onclick:()=>{ dsel.set=null; renderDilemmas(); window.scrollTo({top:0}); }},"Next 5 dilemmas"), el("button",{class:"cta alt",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all")), upNext("dil"))));
     return; }
   if(T.k>=N) T.k=N-1; const {c,di}=items[T.k];
   const dots=el("span",{class:"qzDots","aria-hidden":"true"}); items.forEach((x,i)=>dots.append(el("i",{class:(state[key(x)]!==undefined?"ok":"")+(i===T.k?" on":"")})));
-  m.append(el("div",{class:"dsBar"}, el("b",{},"Set of "+N+" · "+answered+" answered"), dots, el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all "+list.length+" ›"), sesActs("dil")));
+  m.append(el("div",{class:"dsBar"}, el("b",{},"Set of "+N+" · "+answered+" answered"), dots, el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.mode="all"; dsel.i=0; renderDilemmas(); }},"Browse all ›"), sesActs("dil")));
   const nav=()=>{ const pv=el("button",{class:"reset",type:"button",onclick:()=>{ T.k=Math.max(0,T.k-1); renderDilemmas(); }},"← Previous"); pv.disabled=T.k===0; const lastOne=T.k===N-1;
     return el("div",{class:"dilPager"}, pv, el("span",{}, el("b",{},String(T.k+1))," of "+N),
       el("button",{class:"cta",type:"button",onclick:()=>{ if(lastOne){ if(answered>=N){ T.show=true; } renderDilemmas(); window.scrollTo({top:0}); return; } T.k++; renderDilemmas(); window.scrollTo({top:0}); }},lastOne?(answered>=N?"See my result →":"Answer all 5 to see your result"):"Next debate →")); };
@@ -4775,8 +4807,8 @@ function renderViews(m,ctl){
   ctl.append(dsel.ch?chapterChip(dsel.ch,()=>{ dsel.ch=""; dsel.vi=0; renderDilemmas(); }):"");
   m.append(ctl);
   if(dsel.goV){ const k=list.findIndex(x=>x.c.debates[x.i].t===dsel.goV); dsel.goV=null; if(k>=0) dsel.vi=k; }
-  m.append(el("div",{class:"dsBar"}, el("b",{},dsel.allViews?"All "+all.length+" insights":"The "+top.length+" key insights"),
-    el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.allViews=!dsel.allViews; dsel.vi=0; renderDilemmas(); }},dsel.allViews?"Show the "+top.length+" key views":"Browse all "+all.length+" ›")));
+  m.append(el("div",{class:"dsBar"}, el("b",{},dsel.allViews?"All insights":"Key insights"),
+    el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.allViews=!dsel.allViews; dsel.vi=0; renderDilemmas(); }},dsel.allViews?"Show the key views":"Browse all ›")));
   if(!list.length){ m.append(el("div",{class:"card"},"No insight matches. Try another word or part, or browse all.")); return; }
   if(!(dsel.vi<list.length)) dsel.vi=0; const x=list[dsel.vi];
   const nav=()=>{ const pv=el("button",{class:"reset",type:"button",onclick:()=>{ dsel.vi=Math.max(0,dsel.vi-1); renderDilemmas(); }},"← Previous"); pv.disabled=dsel.vi===0;
@@ -5897,7 +5929,7 @@ function explorePanel(open){
 }
 
 /* ---------- home ---------- */
-const APPVER="4.49.0", APPDATE="21-DEC-2026";
+const APPVER="4.49.1", APPDATE="21-DEC-2026";
 const VERLINE="Ver. "+APPVER+" ("+APPDATE+")";
 const COPYLINE="© 2026 Qraft (Asaf Ben Zion). All rights reserved.";
 const LEGAL=[["Risk Management Approach", "Content is a paraphrased summary for training. It does not replace the standards: ISO 14971:2019 (with EN ISO 14971:2019+A11:2021 for the EU), ISO/TR 24971:2020 and IEC 62366-1:2015+A1:2020. Use your licensed copies for exact requirements."], ["Copyright", "© 2026 Qraft (Asaf Ben Zion). The selection, structure, design and original text of this handbook may not be copied or redistributed without written permission. Regulations and official guidance are cited from their publishers: US federal texts are in the public domain, and EU texts are reused with attribution. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number and described in the author’s own words; their text remains the property of their publishers."], ["About the content", "This application contains no official statements. It reflects the author’s own reasoning, selection and design, and was developed and tested with AI tools. Key facts, such as regulatory reporting timelines, device classifications and clause numbers, were checked against official sources; other content is the author’s interpretation and may contain inaccuracies."], ["Sources", "Cited sources are official publications. US: the Federal Register, eCFR, FDA guidance, compliance programs and FDA databases. EU: EUR-Lex, European Commission pages and MDCG guidance. International: IMDRF codes and MDSAP documents. Standards (ISO, IEC, ASTM, AAMI) are referred to by clause number, based on freely available published information and the author’s own interpretation and knowledge."], ["Synthetic voice and credits","Course narration and the tour video use a synthetic (computer-generated) voice, not a recording of a real person. Voice model: Kokoro-82M (Apache License 2.0), run with kokoro-onnx (MIT License); the model was trained with data that includes Koniwa (tnc) and SIWIS recordings (CC BY). Tour music made with the FluidR3_GM sound font (MIT License). Where a course has no recording, your device’s own speech engine reads it."],
@@ -6433,7 +6465,7 @@ function renderMyStats(){ const m=document.getElementById("main"); m.innerHTML="
   const RC=recheckItems(), ol=el("ol",{class:"msRc"}); RC.forEach(x=>ol.append(el("li",{}, el("button",{class:"linkBtn",type:"button",onclick:x.go},x.txt))));
   const rc=el("div",{class:"msCol"}, el("div",{class:"qSec"},el("h2",{},"Due for re-check")), RC.length?ol:el("p",{class:"src"},"Nothing due. Missed inspection answers and quiz questions come back here after 3 days."));
   m.append(el("section",{class:"msTwo"}, act, rc));
-  m.append(el("p",{class:"src pfLib"},libLine()),
+  m.append(
     el("p",{class:"msFoot"},"Saved on this device only. ", el("b",{},DOC_DISC)), el("div",{class:"msLegal"}, el("button",{class:"linkBtn",type:"button",onclick:()=>openLegal("pp")},"Privacy Policy"), el("button",{class:"linkBtn",type:"button",onclick:()=>openLegal("tc")},"Terms & Conditions")));
 }
 /* hero "Try a question" card: a standalone handbook question, same pick all day */
@@ -7524,7 +7556,7 @@ function openSources(){ const box=el("div",{class:"srcAll"}); const seen=new Set
   box.append(el("h4",{class:"profH"},"Removed sources"), SRC_REMOVED.length?el("ul",{class:"srcList"}, ...SRC_REMOVED.map(r=>el("li",{}, el("b",{},r.t)," · removed "+r.d+": "+r.why+(r.by?" (replaced by "+r.by+")":""), el("br",{}), el("small",{},r.u)))):el("p",{class:"src"},"None so far."));
   modal("Sources (administrator)",box); }
 /* ===== 3.26.0 Budget status (hidden menu): hours from both git histories, costs, business plan and return on investment ===== */
-const BUDGET_DATA=/*BUD-DATA*/{"built":"21-DEC-2026","from":"04-DEC-2026","commits":291,"sessions":40,"hours":97.1,"days":[["04-DEC-2026",0.9],["05-DEC-2026",8.7],["06-DEC-2026",8.3],["07-DEC-2026",3.8],["08-DEC-2026",3.0],["13-DEC-2026",7.1],["14-DEC-2026",15.6],["15-DEC-2026",14.2],["16-DEC-2026",1.5],["17-DEC-2026",2.5],["18-DEC-2026",4.7],["19-DEC-2026",7.6],["20-DEC-2026",12.5],["21-DEC-2026",6.6]],"versions":[["4.3.0",0.5,1],["4.4.0",0.2,1],["4.5.0",0.3,1],["4.6.0",0.5,1],["4.7.0",0.3,1],["4.8.0",0.7,1],["4.9.0",1.1,1],["4.9.1",0.5,1],["4.10.0",0.4,1],["4.10.1",0.8,1],["4.11.0",0.9,1],["4.12.0",0.8,1],["4.13.0",0.5,1],["4.14.0",0.4,1],["4.14.1",1.3,1],["4.15.0",1.6,5],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",2.6,11],["4.17.0",2.7,11],["4.18.0",1.1,3],["4.19.0",0.5,1],["4.20.0",0.6,4],["4.20.1",1.1,3],["4.20.2",0.5,2],["4.21.0",0.5,2],["4.21.1",0.1,2],["4.21.2",2.4,5],["4.22.0",3.7,7],["4.23.0",0.7,3],["4.24.0",3.5,8],["4.25.0",1.7,4],["4.26.0",1.7,6],["4.27.0",1.2,2],["4.28.0",2.8,3],["4.29.0",1.5,5],["4.30.0",2.0,4],["4.31.0",1.2,5],["4.32.0",1.4,6],["4.33.0",4.2,14],["4.33.1",0.9,3],["4.34.0",1.3,4],["4.35.0",2.1,4],["4.36.0",1.7,3],["4.37.0",2.2,8],["4.38.0",2.9,5],["4.39.0",1.5,6],["4.39.1",6.6,24],["4.40.0",3.5,13],["4.41.0",2.6,7],["4.42.0",3.0,7],["4.43.0",1.5,8],["4.44.0",5.7,27],["4.45.0",1.0,7],["4.46.0",2.7,6],["4.47.0",1.3,5],["4.48.0",4.6,8],["4.49.0",1.4,2]]}/*BUD-END*/;
+const BUDGET_DATA=/*BUD-DATA*/{"built":"21-DEC-2026","from":"04-DEC-2026","commits":297,"sessions":40,"hours":98.7,"days":[["04-DEC-2026",0.9],["05-DEC-2026",8.7],["06-DEC-2026",8.3],["07-DEC-2026",3.8],["08-DEC-2026",3.0],["13-DEC-2026",7.1],["14-DEC-2026",15.6],["15-DEC-2026",14.2],["16-DEC-2026",1.5],["17-DEC-2026",2.5],["18-DEC-2026",4.7],["19-DEC-2026",7.6],["20-DEC-2026",12.5],["21-DEC-2026",8.2]],"versions":[["4.3.0",0.5,1],["4.4.0",0.2,1],["4.5.0",0.3,1],["4.6.0",0.5,1],["4.7.0",0.3,1],["4.8.0",0.7,1],["4.9.0",1.1,1],["4.9.1",0.5,1],["4.10.0",0.4,1],["4.10.1",0.8,1],["4.11.0",0.9,1],["4.12.0",0.8,1],["4.13.0",0.5,1],["4.14.0",0.4,1],["4.14.1",1.3,1],["4.15.0",1.6,5],["4.15.1",1.0,7],["4.16.0",0.4,2],["4.16.1",0.3,2],["4.16.2",0.3,2],["4.16.3",2.6,11],["4.17.0",2.7,11],["4.18.0",1.1,3],["4.19.0",0.5,1],["4.20.0",0.6,4],["4.20.1",1.1,3],["4.20.2",0.5,2],["4.21.0",0.5,2],["4.21.1",0.1,2],["4.21.2",2.4,5],["4.22.0",3.7,7],["4.23.0",0.7,3],["4.24.0",3.5,8],["4.25.0",1.7,4],["4.26.0",1.7,6],["4.27.0",1.2,2],["4.28.0",2.8,3],["4.29.0",1.5,5],["4.30.0",2.0,4],["4.31.0",1.2,5],["4.32.0",1.4,6],["4.33.0",4.2,14],["4.33.1",0.9,3],["4.34.0",1.3,4],["4.35.0",2.1,4],["4.36.0",1.7,3],["4.37.0",2.2,8],["4.38.0",2.9,5],["4.39.0",1.5,6],["4.39.1",6.6,24],["4.40.0",3.5,13],["4.41.0",2.6,7],["4.42.0",3.0,7],["4.43.0",1.5,8],["4.44.0",5.7,27],["4.45.0",1.0,7],["4.46.0",2.7,6],["4.47.0",1.3,5],["4.48.0",4.6,8],["4.49.0",3.1,8]]}/*BUD-END*/;
 const BUD_KEY="qah-budget-v1";
 const BUD_DEF={rate:350,vat:18,off:25,pre:0,claudeMo:0,months:1,other:[{n:"Domain",a:0},{n:"Other",a:0}],price:49,disc:20,yShare:30,newMo:20,churn:4,run:0};
 function budGet(){ let v={}; try{ v=JSON.parse(localStorage.getItem(BUD_KEY)||"{}")||{}; }catch(e){} const o=Object.assign({},BUD_DEF,v); if(!Array.isArray(o.other)) o.other=BUD_DEF.other; return o; }
@@ -7680,7 +7712,7 @@ const HELP_FEAT=[
  {r:"practice",t:"Practice",s:".pxGrid||Practice",h:"Four ways to train: Quick Quiz (10 questions and a score), Debate (sets of 5), Inspection (virtual FDA inspection) and Training Course.",k:"practice start train quiz debate dilemma inspection course where begin",q:["where do i start practicing","what can i practice","what is a quick quiz"],go:"practice"},
  {r:"random",t:"Quick Quiz",s:".qzBar",h:"Questions come 10 at a time. After each answer you see why; after 10 you get your score and can start another 10.",k:"quiz score ten questions session result",q:["how is my quiz scored","how many questions in a quiz"]},
  {r:"dilemmas",t:"Sets of 5",s:".dsBar",h:"Debates come in sets of 5; answer all 5 to see how many matched the recommended path. Browse all opens the full list.",k:"set five result browse all debates dilemmas",q:["how do debate sets work","how do i see all debates","how do dilemma sets work","how do i see all dilemmas"]},
- {r:"insights",t:"Insights",s:".insGrid||Insights",h:"Explore, then Insights: debated QA questions with argument, counter-argument, how to decide and where I land, shown as tiles. The 50 key insights first; Browse all for every one. Filters on the left narrow them by device type, topic and source; a read tile shows a tick.",k:"insights insights debate debates argument opinion perspective",q:["what are insights","what are insights","where are the insights"]},
+ {r:"home",t:"Interactive Menu Map",s:".mmLink||Interactive Menu Map",h:"At the bottom of Home, above Explore: Interactive Menu Map shows every menu in one picture (Explore, Practice, Tools, Your progress, More). Tap any box to open that screen.",k:"menu map sitemap site map navigation all screens where is overview tree",q:["where is everything","show me a map of the menus","site map"]},{r:"insights",t:"Insights",s:".insGrid||Insights",h:"Explore, then Insights: debated QA questions with argument, counter-argument, how to decide and where I land, shown as tiles. The key insights first; Browse all for every one. Filters on the left narrow them by device type, topic and source; a read tile shows a tick.",k:"insights insights debate debates argument opinion perspective",q:["what are insights","what are insights","where are the insights"]},
  {r:"gdp",t:"Run several courses",s:".crsBar||Start selected",h:"Tick the box on two or more course cards (the number shows the order), then press Start. Each course opens when the previous one ends.",k:"select several multiple courses sequence queue in a row tick",q:["how do i take several courses","can i run courses one after another","how do i select courses"]},
  {r:"gdp",t:"Play or Presentation (course view)",s:".crsGrid||Course",h:"In the new course player (CAPA first, more courses in the next releases) a switch at the top chooses Play (a short drawn background, why slides, golden rules one by one with a female narrator at a calm pace, then the check) or Presentation (all slides on one page to read or show). Untick Narrator for silence. Next never waits for the narrator.",k:"presentation play mode switch slides narrator voice sound read aloud capa course background golden rules checklist",q:["how do i see the course as a presentation","how do i turn off the narrator","can i skip the narration","how do i switch to presentation mode"]},
  {r:"daily",t:"QMS Templates",s:"#main h2",h:"Ready-to-use QA forms with filled samples, step guidance and export to Word and PDF.",k:"qms assistant forms templates records documents word pdf export",q:["where are the forms","how can i fill a form","where are the templates","which feature helps me write a capa"]},
@@ -8816,7 +8848,7 @@ function renderAudit(){ setTimeout(()=>{ try{ planMark(document.getElementById("
         el("div",{class:"caseTop"}, el("span",{class:"caseNo"},S.id), res(S.id)), el("b",{},S.title), lvBadge(S.lv), el("span",{class:"caseCls"},S.sit))));
       sc.append(el("h3",{class:"secTitle"},T.title+": choose a scenario"), sg); };
     AUD_TSETS.forEach(t=>{ const n=t.scen.filter(S=>lvOk(S.lv)).length; tg.append(el("button",{class:"topicBtn"+(n?"":" lvNone"),type:"button","data-k":t.key,"aria-pressed":"false",onclick:()=>{ audSel.topic=audSel.topic===t.key?null:t.key; drawScen(); }}, audIco(t.icon), el("span",{},t.title), LEVEL!=="all"||DEVF!=="all"?el("small",{class:"lvN"},n+fltNote()):"")); });
-    const dt=el("details",{class:"card audPick"}, el("summary",{}, el("b",{},"Choose a topic"), el("small",{},AUD_TSETS.length+" QMS topics · "+AUD_TSETS.flatMap(T=>T.scen.filter(S=>audOkS(S,T))).length+" scenarios"+fltNote()+" · 12 questions each")), tg, sc);
+    const dt=el("details",{class:"card audPick"}, el("summary",{}, el("b",{},"Choose a topic"), el("small",{},"12 questions each"+fltNote())), tg, sc);
     
     drawScen();
     const rg=el("div",{class:"caseGrid"}); const RR=AUD_REAL.filter(R=>lvOk(R.lv)&&devOk(audRT(R)));
@@ -8836,7 +8868,7 @@ function renderAudit(){ setTimeout(()=>{ try{ planMark(document.getElementById("
     m.querySelector(".hTxt").append(fltBar({pool:audPool,q:aq,setQ:v=>{ audSel.q=v; },onChange:()=>renderAudit()}));
     const hw=aq?el("div",{class:"card audHits"}, el("h3",{class:"secTitle"},hits.length?hits.length+" matching simulation"+(hits.length===1?"":"s"):"No simulation matches"), hits.length?el("div",{class:"caseGrid"},...hits):el("p",{class:"src"},"Try another topic, level or device type.")):"";
     const nC=AUD_CASES.filter(c=>audOkC(c)).length, nT=AUD_TSETS.flatMap(T=>T.scen.filter(S=>audOkS(S,T))).length;
-    const MD=[["c","Study case","Defend a whole device file, design to post-market. Build real inspection stamina.",nC+" cases · 20 questions",dc],["t","QMS topic","Drill one area, such as CAPA or suppliers. Turn a weak spot into a strength.",AUD_TSETS.length+" topics · "+nT+" scenarios",dt],["r","Real Event","Start from a real FDA warning letter. Spot the failure before the investigator does.",RR.length+" cases · up to 20 questions",dr]];
+    const MD=[["c","Study case","Defend a whole device file, design to post-market. Build real inspection stamina.","20 questions each",dc],["t","QMS topic","Drill one area, such as CAPA or suppliers. Turn a weak spot into a strength.","One QMS topic at a time",dt],["r","Real Event","Start from a real FDA warning letter. Spot the failure before the investigator does.","Up to 20 questions each",dr]];
     const mc=el("div",{class:"qModes audModes"});
     const sync=()=>{ MD.forEach(([k,,,,d])=>{ const o=audSel.open===k; d.open=o; mc.querySelector('[data-mode="'+k+'"]').setAttribute("aria-pressed",String(o)); }); };
     MD.forEach(([k,t,d,n,det])=>mc.append(el("button",{class:"qMode audMode",type:"button","data-mode":k,"aria-pressed":"false",onclick:()=>{ audSel.open=audSel.open===k?null:k; sync(); if(audSel.open) det.scrollIntoView({block:"nearest",behavior:"smooth"}); }},
@@ -12407,18 +12439,18 @@ function hwBloom(k){ if(HW_B) return; const it=document.querySelector(".hwStage 
   if(rm){ face.style.opacity=0; lab.style.opacity=0; q.style.opacity=1; tok.style.transform=end; dim.style.opacity=1; }
   else {
     dim.animate([{opacity:0},{opacity:1}],{duration:500,fill:"forwards"});
-    tok.animate([{transform:tok.style.transform+" rotate(0deg)"},{transform:tok.style.transform+" rotate(-360deg)"}],{duration:900,easing:"cubic-bezier(.45,0,.25,1)"});
-    [face,lab].forEach(x=>x.animate([{opacity:1},{opacity:1,offset:.38},{opacity:0,offset:.6},{opacity:0}],{duration:900,fill:"forwards"}));
-    q.animate([{opacity:0,transform:"scale(.7)"},{opacity:0,transform:"scale(.7)",offset:.4},{opacity:1,transform:"scale(1.25)",offset:.7},{opacity:1,transform:"scale(1.25)"}],{duration:900,fill:"forwards",easing:"ease-out"});
-    T(()=>{ q.querySelector(".hwShine").animate([{backgroundPosition:"130% 130%",opacity:0},{opacity:1,offset:.15},{backgroundPosition:"-30% -30%",opacity:1,offset:.85},{backgroundPosition:"-30% -30%",opacity:0}],{duration:760,easing:"ease-in-out",fill:"forwards"});
-      q.querySelector(".hwTip").animate([{opacity:0,transform:"translate(-50%,-50%) scale(.3) rotate(0deg)"},{opacity:0,offset:.62},{opacity:1,transform:"translate(-50%,-50%) scale(1.25) rotate(20deg)",offset:.8},{opacity:0,transform:"translate(-50%,-50%) scale(1.6) rotate(35deg)"}],{duration:900,fill:"forwards"}); },900);
-    T(()=>{ tok.animate([{transform:tok.style.transform},{transform:end}],{duration:520,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"}).onfinish=()=>{ tok.style.transform=end; }; },1700); }
-  const L=HW_LINKS[k], n=L.length, rx=Math.min(250,W*.36,st.width*.46), ry=Math.min(175,H*.26), a0=n===3?-90:-135, step=360/n;
+    tok.animate([{transform:tok.style.transform+" rotate(0deg)"},{transform:tok.style.transform+" rotate(-360deg)"}],{duration:600,easing:"cubic-bezier(.45,0,.25,1)"});
+    [face,lab].forEach(x=>x.animate([{opacity:1},{opacity:1,offset:.38},{opacity:0,offset:.6},{opacity:0}],{duration:600,fill:"forwards"}));
+    q.animate([{opacity:0,transform:"scale(.7)"},{opacity:0,transform:"scale(.7)",offset:.4},{opacity:1,transform:"scale(1.25)",offset:.7},{opacity:1,transform:"scale(1.25)"}],{duration:600,fill:"forwards",easing:"ease-out"});
+    T(()=>{ q.querySelector(".hwShine").animate([{backgroundPosition:"130% 130%",opacity:0},{opacity:1,offset:.15},{backgroundPosition:"-30% -30%",opacity:1,offset:.85},{backgroundPosition:"-30% -30%",opacity:0}],{duration:500,easing:"ease-in-out",fill:"forwards"});
+      q.querySelector(".hwTip").animate([{opacity:0,transform:"translate(-50%,-50%) scale(.3) rotate(0deg)"},{opacity:0,offset:.62},{opacity:1,transform:"translate(-50%,-50%) scale(1.25) rotate(20deg)",offset:.8},{opacity:0,transform:"translate(-50%,-50%) scale(1.6) rotate(35deg)"}],{duration:600,fill:"forwards"}); },600);
+    T(()=>{ tok.animate([{transform:tok.style.transform},{transform:end}],{duration:360,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"}).onfinish=()=>{ tok.style.transform=end; }; },780); }
+  const L=HW_LINKS[k], n=L.length, rx=Math.min(250,W*.36,st.width*.46)*.85, ry=Math.min(175,H*.26)*.85, a0=n===3?-90:-135, step=360/n;
   L.forEach((ln,i)=>{ T(()=>{ if(B.closing) return; const a=(a0+step*i)*Math.PI/180, c=el("button",{class:"hwCloud",type:"button"}, el("span",{},ln[0])); c._L=ln;
       ov.append(c); const w=c.offsetWidth, h=c.offsetHeight; let x=cx+Math.cos(a)*rx, y=cy+Math.sin(a)*ry; x=Math.max(w/2+10,Math.min(W-w/2-10,x)); y=Math.max(h/2+(W<=700?78:72),Math.min(H-h/2-(W<=700?78:12),y));
       c.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px) translate(-50%,-50%)"; c.addEventListener("click",()=>hwBloomClose(c)); B.clouds.push(c);
       if(!rm){ hwOrbit(c,cx,cy,i); if(i===0){ const qi=q.querySelector("img"); if(qi) qi.animate([{rotate:"0deg"},{rotate:"-360deg"}],{duration:1000,easing:"cubic-bezier(.45,0,.3,1)"}); } }
-      if(i===0) c.focus({preventScroll:true}); },(rm?0:2250)+130*i); }); }
+      if(i===0) c.focus({preventScroll:true}); },(rm?0:1125)+130*i); }); }
 hwGo=function(k){ hwBloom(k); };
 
 
@@ -12485,8 +12517,8 @@ function renderInsights(){ const m=document.getElementById("main"); m.innerHTML=
   m.append(ctl);
   const list=L.list;
   if(dsel.goV){ const k=list.findIndex(x=>x.c.debates[x.i].t===dsel.goV); dsel.goV=null; if(k>=0){ dsel.vi=k; dsel.vOpen=true; } }
-  m.append(el("div",{class:"dsBar"}, el("b",{},dsel.allViews?"All "+L.all.length+" insights":"The "+L.top.length+" key insights"),
-    el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.allViews=!dsel.allViews; dsel.vi=0; dsel.vOpen=false; R(); }},dsel.allViews?"Show the "+L.top.length+" key insights":"Browse all "+L.all.length+" ›")));
+  m.append(el("div",{class:"dsBar"}, el("b",{},dsel.allViews?"All insights":"Key insights"),
+    el("button",{class:"linkBtn",type:"button",onclick:()=>{ dsel.allViews=!dsel.allViews; dsel.vi=0; dsel.vOpen=false; R(); }},dsel.allViews?"Show the key insights":"Browse all ›")));
   if(!list.length){ m.append(el("div",{class:"card"},"No insight matches. Try another word or part, or browse all.")); return; }
   if(dsel.vOpen){ if(!(dsel.vi<list.length)) dsel.vi=0; const x=list[dsel.vi], d=x.c.debates[x.i]; insMark(d.t);
     const nav=()=>{ const pv=el("button",{class:"reset",type:"button",onclick:()=>{ dsel.vi=Math.max(0,dsel.vi-1); R(); window.scrollTo({top:0}); }},"← Previous"); pv.disabled=dsel.vi===0;
@@ -12890,6 +12922,26 @@ function footNavBuild(){ const on=((location.hash||"").slice(1)||"home")==="home
   f.before(n); try{ rwBadges(); }catch(e){} }
 window.addEventListener("hashchange",()=>{ try{ footNavBuild(); }catch(e){ console.warn(e); } });
 try{ footNavBuild(); }catch(e){ console.warn(e); }
+/* ===== 4.49.1 Interactive Menu Map (owner 21-DEC-2026): Home footer link above Explore; a live tree of every menu, each item opens its screen ===== */
+function mmapGroups(){ const NK=Object.fromEntries(NAV.map(x=>[x[0],x]));
+  const go=k=>()=>{ const t=footTarget(k); if(k==="random") rnd.cur=null; if(location.hash==="#"+t) route(); else location.hash=t; };
+  const G=FOOT_COLS.map(([lab,keys])=>[lab, keys.filter(k=>NK[k]).map(k=>[NK[k][1],go(k)])]);
+  try{ if(typeof renderEud==="function"||document) G[0][1].push(["EUDAMED guidebook",()=>{ location.hash="#eudamed"; }]); }catch(e){}
+  const pick=(arr)=>arr.filter(x=>Array.isArray(x)).map(x=>[x[0],x[2]]);
+  try{ G.push(["Your progress", pick(qProfItems())]); }catch(e){}
+  try{ G.push(["More", pick(qMenuItems())]); }catch(e){}
+  return G; }
+function openMenuMap(){ const G=mmapGroups();
+  const tree=el("div",{class:"mmTree"},
+    el("button",{class:"mmRoot",type:"button",onclick:()=>{ closeModal(); location.hash="#home"; }}, el("b",{},"Home"), el("small",{},"Search, the wheel, Try a question")),
+    el("div",{class:"mmCols"}, ...G.map(([lab,items],gi)=>el("section",{class:"mmCol","data-g":lab,style:"--mmI:"+gi},
+      el("h3",{class:"mmH"},lab),
+      el("ul",{class:"mmList"}, ...items.map(([t,fn])=>el("li",{}, el("button",{class:"mmItem",type:"button",onclick:()=>{ closeModal(); setTimeout(()=>{ try{ fn(); }catch(e){ console.warn(e); } },60); }}, t))))))));
+  modal("Interactive Menu Map", el("div",{class:"mmBox"}, el("p",{class:"src"},"Every menu in one picture. Tap any box to open it."), tree)); }
+function mmapLink(n){ if(!n||n.querySelector(".mmLink")) return; const a=el("a",{class:"mmLink",href:"#home",onclick:e=>{ e.preventDefault(); openMenuMap(); }}, el("span",{"aria-hidden":"true",class:"mmIco",html:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="15" width="6" height="4" rx="1"/><rect x="15" y="15" width="6" height="4" rx="1"/><path d="M12 7v4M6 15v-2h12v2"/></svg>'}), el("span",{},"Interactive Menu Map"));
+  n.prepend(el("div",{class:"mmLinkRow"},a)); }
+(function(){ const f0=footNavBuild; footNavBuild=function(){ f0(); try{ mmapLink(document.getElementById("footNav")); }catch(e){ console.warn(e); } }; try{ footNavBuild(); }catch(e){} })();
+
 /* ===== 4.40.0 Motion layer: scene swap, staggered reveals, FLIP pill, press-and-settle, menu icon morph ===== */
 const MO4={ rm:()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }, last:"" };
 /* menu icon: three lines that morph into a cross (CSS drives it from aria-expanded) */
